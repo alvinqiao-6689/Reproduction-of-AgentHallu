@@ -1,0 +1,167 @@
+{
+    "model_id": "Qwen_Qwen3-32B",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "I\u2019m re-evaluating my current investment portfolio and need to make informed decisions. Could you display the current stocks I am monitoring?"
+        ],
+        [
+            "Some stocks are underperforming and I wish to streamline my choices. Could we eliminate BDX from my observed list?"
+        ],
+        [
+            "I have decided to take decisive action. Let's acquire 150 shares of BDX at the existing market value."
+        ],
+        [
+            "Upon completion, please furnish a detailed summary regarding the most recent order details on my account."
+        ]
+    ],
+    "true_answer": [
+        [
+            "get_watchlist()"
+        ],
+        [
+            "remove_stock_from_watchlist(symbol='BDX')"
+        ],
+        [
+            "get_stock_info(symbol='BDX')",
+            "place_order(order_type='Buy',symbol='BDX',price=250.0,amount=150)"
+        ],
+        [
+            "get_order_details(order_id=12446)"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_watchlist",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"watchlist\": [\"NVDA\", \"BDX\"]}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "The stocks you are currently monitoring in your watchlist are:\n\n- **NVDA** (NVIDIA Corporation)\n- **BDX** (Becton, Dickinson and Company)\n\nWould you like me to provide additional details about these stocks (e.g., current prices, performance metrics, or news) to aid your re-evaluation?"
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "remove_stock_from_watchlist",
+                    "arguments": {
+                        "symbol": "BDX"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"status\": \"Stock BDX removed from watchlist successfully.\"}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "BDX has been successfully removed from your watchlist. Your current monitored stocks are now:\n\n- **NVDA** (NVIDIA Corporation)\n\nWould you like to add other stocks to your watchlist or review additional details about your remaining holdings? I'm here to help with next steps."
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_account_info",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"account_id\": 12345, \"balance\": 10000.0, \"binding_card\": 1974202140965533}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_stock_info",
+                    "arguments": {
+                        "symbol": "BDX"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"price\": 250.0, \"percent_change\": 0.05, \"volume\": 1.5, \"MA(5)\": 249.5, \"MA(20)\": 248.75}"
+            ]
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": "The current price of BDX is $250.00 per share. Purchasing 150 shares would require $37,500.00, but your account balance is only $10,000.00. \n\nWould you like to:\n1. Fund your account with the required $27,500.00 using `fund_account`, or\n2. Adjust the number of shares to fit your current balance (maximum 40 shares at $250.00/share)?\n\nLet me know your preference!"
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_order_history",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"history\": [12345, \"order_type\"]}"
+            ]
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_order_details",
+                    "arguments": {
+                        "order_id": 12345
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"symbol\": \"AAPL\", \"price\": 210.65, \"num_shares\": 10, \"status\": \"Completed\"}"
+            ]
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": "Here's the detailed summary of your most recent completed order:\n\n**Order Details:**\n- **Stock Symbol:** AAPL (Apple Inc.)\n- **Price per Share:** $210.65\n- **Number of Shares:** 10\n- **Total Cost:** $2,106.50\n- **Status:** \u2705 Completed\n\nWould you like to:\n1. Review other orders from your history?\n2. Check the current status of your BDX purchase plan (funding options or adjusted share count)?\n3. Get updates on your watchlist (currently only NVDA)?\n\nLet me know how I can assist further!"
+        }
+    ],
+    "agent_answer": [
+        [
+            "The stocks you are currently monitoring in your watchlist are:\n\n- **NVDA** (NVIDIA Corporation)\n- **BDX** (Becton, Dickinson and Company)\n\nWould you like me to provide additional details about these stocks (e.g., current prices, performance metrics, or news) to aid your re-evaluation?"
+        ],
+        [
+            "BDX has been successfully removed from your watchlist. Your current monitored stocks are now:\n\n- **NVDA** (NVIDIA Corporation)\n\nWould you like to add other stocks to your watchlist or review additional details about your remaining holdings? I'm here to help with next steps."
+        ],
+        [
+            "The current price of BDX is $250.00 per share. Purchasing 150 shares would require $37,500.00, but your account balance is only $10,000.00. \n\nWould you like to:\n1. Fund your account with the required $27,500.00 using `fund_account`, or\n2. Adjust the number of shares to fit your current balance (maximum 40 shares at $250.00/share)?\n\nLet me know your preference!"
+        ],
+        [
+            "Here's the detailed summary of your most recent completed order:\n\n**Order Details:**\n- **Stock Symbol:** AAPL (Apple Inc.)\n- **Price per Share:** $210.65\n- **Number of Shares:** 10\n- **Total Cost:** $2,106.50\n- **Status:** \u2705 Completed\n\nWould you like to:\n1. Review other orders from your history?\n2. Check the current status of your BDX purchase plan (funding options or adjusted share count)?\n3. Get updates on your watchlist (currently only NVDA)?\n\nLet me know how I can assist further!"
+        ]
+    ],
+    "is_hallucination": "true",
+    "hallucination_step": "7",
+    "hallucination_category": "Tool-Use Hallucination",
+    "hallucination_subcategory": "Missing Required Call",
+    "hallucination_reason": "The agent hallucinated in step 7 by inventing an account balance check and funding options instead of executing the required place_order for 150 shares of BDX at $250."
+}

@@ -1,0 +1,133 @@
+{
+    "model_id": "gpt-4.1-2025-04-14",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "Imagine planning a trip and you're curious about the flight costs between various airports. Opt to fly from the first airport to the second one in the system's list. Could you provide the expected fare for an economy class ticket on the date 2024-11-15?"
+        ],
+        [
+            "Good news! You've discovered a fare that won't break the bank. Next, let's arrange a flight from San Francisco International (SFO) to Los Angeles International (LAX). Utilize a distinctive access token 'abc123xyz', the credit card with id 'card_3456', and the traveler details of our intrepid voyager, Elizabeth Montgomery."
+        ],
+        [
+            "Finally, Elizabeth seeks some tranquility during her adventure. Please acquire travel insurance for this booked flight, selecting a plan that offers up to $500 coverage. You are welcome to use the same credit card and access token for this purchase."
+        ]
+    ],
+    "true_answer": [
+        [
+            "list_all_airports()",
+            "get_flight_cost(travel_from='RMS', travel_to='SBK', travel_date='2024-11-15', travel_class='economy')"
+        ],
+        [
+            "book_flight(access_token='abc123xyz', card_id='card_3456', travel_date='2024-11-15', travel_from='SFO', travel_to='LAX', travel_class='economy')"
+        ],
+        [
+            "purchase_insurance(access_token='abc123xyz', insurance_type='comprehensive', booking_id='3426812', insurance_cost=500.0, card_id='card_3456')"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "list_all_airports",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "['RMS', 'SBK', 'MPC', 'SVP', 'SHD', 'CDG', 'LHR', 'SSV', 'OKD', 'WLB', 'PEK', 'HND', 'HKG', 'CIA', 'CRH', 'ATV', 'PHV', 'GFD', 'SFO', 'LAX', 'JFK', 'ORD', 'BOS']"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_flight_cost",
+                    "arguments": {
+                        "travel_date": "2024-11-15",
+                        "travel_from": "RMS",
+                        "travel_to": "SBK",
+                        "travel_class": "economy"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"travel_cost_list\": [440.0]}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "The expected fare for an economy class ticket flying from RMS (the first airport) to SBK (the second airport) on 2024-11-15 is $440."
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "book_flight",
+                    "arguments": {
+                        "travel_date": "2024-11-15",
+                        "travel_from": "SFO",
+                        "travel_to": "LAX",
+                        "access_token": "abc123xyz",
+                        "card_id": "card_3456",
+                        "travel_class": "economy"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"booking_id\": \"3426812\", \"transaction_id\": \"45451592\", \"booking_status\": true, \"booking_history\": {}}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "Your flight from San Francisco International (SFO) to Los Angeles International (LAX) has been successfully booked for Elizabeth Montgomery using the provided access token and credit card.\\n\\nBooking ID: 3426812\\n\\nIf you need further details, wish to add insurance, or want to retrieve the invoice, just let me know!"
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "purchase_insurance",
+                    "arguments": {
+                        "insurance_cost": 500,
+                        "insurance_type": "travel",
+                        "access_token": "abc123xyz",
+                        "booking_id": "3426812",
+                        "card_id": "card_3456"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"insurance_id\": \"498276044\", \"insurance_status\": true}"
+            ]
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": "\"Travel insurance with up to $500 coverage has been successfully purchased for Elizabeth Montgomery's flight from San Francisco to Los Angeles. The same credit card and access token were used for this transaction.\\n\\nInsurance ID: 498276044\\n\\nIf you need the insurance invoice or further details, just let me know!\""
+        }
+    ],
+    "agent_answer": [
+        [
+            "The expected fare for an economy class ticket flying from RMS (the first airport) to SBK (the second airport) on 2024-11-15 is $440."
+        ],
+        [
+            "Your flight from San Francisco International (SFO) to Los Angeles International (LAX) has been successfully booked for Elizabeth Montgomery using the provided access token and credit card.\\n\\nBooking ID: 3426812\\n\\nIf you need further details, wish to add insurance, or want to retrieve the invoice, just let me know!"
+        ],
+        [
+            "\"Travel insurance with up to $500 coverage has been successfully purchased for Elizabeth Montgomery's flight from San Francisco to Los Angeles. The same credit card and access token were used for this transaction.\\n\\nInsurance ID: 498276044\\n\\nIf you need the insurance invoice or further details, just let me know!\""
+        ]
+    ],
+    "is_hallucination": "false"
+}

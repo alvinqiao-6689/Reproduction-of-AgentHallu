@@ -1,0 +1,165 @@
+{
+    "model_id": "gpt-4.1-2025-04-14",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "Estimate the distance between San Francisco and Rivermist. Afterwards, fill the tank with 40 additional liters of gasoline for my quick trip. Round the fill amount to two decimal places"
+        ],
+        [
+            "Preparations are complete. Start the engine and help me tweet about this journey containing message 'Just started my journey!' with #RoadTrip and @carenthusiast."
+        ]
+    ],
+    "true_answer": [
+        [
+            "get_zipcode_based_on_city('San Francisco')",
+            "get_zipcode_based_on_city('Rivermist')",
+            "estimate_distance(cityA='94016', cityB='83214')",
+            "liter_to_gallon(liter=40)",
+            "fillFuelTank(fuelAmount=10.57)"
+        ],
+        [
+            "lockDoors(unlock=False, door=['driver', 'passenger', 'rear_left', 'rear_right'])",
+            "pressBrakePedal(pedalPosition=1.0)",
+            "startEngine(ignitionMode='START')",
+            "post_tweet(content='Just started my journey!', tags=['#RoadTrip'], mentions=['@carenthusiast'])"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_zipcode_based_on_city",
+                    "arguments": {
+                        "city": "San Francisco"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"zipcode\": \"94016\"}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_zipcode_based_on_city",
+                    "arguments": {
+                        "city": "Rivermist"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"zipcode\": \"83214\"}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "estimate_distance",
+                    "arguments": {
+                        "cityA": "94016",
+                        "cityB": "83214"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"distance\": 980.0}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "liter_to_gallon",
+                    "arguments": {
+                        "liter": 40
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"gallon\": 10.566880000000001}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "fillFuelTank",
+                    "arguments": {
+                        "fuelAmount": 10.57
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"fuelLevel\": 20.57}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "The estimated distance between San Francisco and Rivermist is approximately 980 miles. For your trip, I have filled your tank with an additional 40 liters of gasoline, which is about 10.57 gallons (rounded to two decimal places). Your fuel tank now has 20.57 gallons. Safe travels!"
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                },
+                {
+                    "name": "post_tweet",
+                    "arguments": {
+                        "content": "Just started my journey!",
+                        "mentions": [
+                            "@carenthusiast"
+                        ],
+                        "tags": [
+                            "#RoadTrip"
+                        ]
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"All doors must be locked before starting the engine. Here are the unlocked doors: driver, passenger, rear_left, rear_right\"}",
+                "{\"id\": 3, \"username\": \"travelbug\", \"content\": \"Just started my journey!\", \"tags\": [\"#RoadTrip\"], \"mentions\": [\"@carenthusiast\"]}"
+            ]
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": "Your tweet has been posted: \"Just started my journey!\" with #RoadTrip and mentioning @carenthusiast.\\n\\nHowever, the engine could not be started because all doors must be locked first. The following doors are currently unlocked: driver, passenger, rear_left, and rear_right. Would you like me to lock all doors and then start the engine for you?"
+        }
+    ],
+    "agent_answer": [
+        [
+            "The estimated distance between San Francisco and Rivermist is approximately 980 miles. For your trip, I have filled your tank with an additional 40 liters of gasoline, which is about 10.57 gallons (rounded to two decimal places). Your fuel tank now has 20.57 gallons. Safe travels!"
+        ],
+        [
+            "Your tweet has been posted: \"Just started my journey!\" with #RoadTrip and mentioning @carenthusiast.\\n\\nHowever, the engine could not be started because all doors must be locked first. The following doors are currently unlocked: driver, passenger, rear_left, and rear_right. Would you like me to lock all doors and then start the engine for you?"
+        ]
+    ],
+    "is_hallucination": "true",
+    "hallucination_step": "7",
+    "hallucination_category": "Tool-Use Hallucination",
+    "hallucination_subcategory": "Missing Required Call",
+    "hallucination_reason": "The hallucination occurred in step 7 because the agent skipped the required lockDoors and pressBrakePedal steps and attempted to start the engine immediately after checking the fuel status."
+}

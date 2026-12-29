@@ -1,0 +1,169 @@
+{
+    "model_id": "gpt-4.1-2025-04-14",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "I'm reviewing my account, and I'd like you to confirm the current balance and provide the account details. Subsequently, initiate a purchase order for 150 shares of TSLA at the prevailing market price leveraging my account balance."
+        ],
+        [
+            "Please display the details for the TSLA buy order that you have just executed."
+        ],
+        [
+            "Kindly revoke the order we talked about earlier."
+        ],
+        [
+            "For the moment, log me out of the trading platform."
+        ]
+    ],
+    "true_answer": [
+        [
+            "get_account_info()",
+            "get_stock_info(symbol='TSLA')",
+            "place_order(order_type='Buy',symbol='TSLA',price=667.92,amount=150)"
+        ],
+        [
+            "get_order_details(order_id=12446)"
+        ],
+        [
+            "cancel_order(order_id=12446)"
+        ],
+        [
+            "trading_logout()"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_account_info",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"account_id\": 98765, \"balance\": 15000.0, \"binding_card\": 1987654321098765}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_stock_info",
+                    "arguments": {
+                        "symbol": "TSLA"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"price\": 667.92, \"percent_change\": -0.12, \"volume\": 1.654, \"MA(5)\": 671.15, \"MA(20)\": 668.2}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "place_order",
+                    "arguments": {
+                        "price": 667.92,
+                        "symbol": "TSLA",
+                        "amount": 150,
+                        "order_type": "Buy"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"order_id\": 12446, \"order_type\": \"Buy\", \"status\": \"Pending\", \"price\": 667.92, \"amount\": 150}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "Here are your account details:\\n- Account ID: 98765\\n- Current Balance: $15,000.00\\n- Linked Card: **** **** **** 8765\\n\\nI have initiated a purchase order for 150 shares of TSLA at the current market price of $667.92 per share. The order status is pending and will be processed using your available account balance.\\n\\nWould you like to review the order details or need assistance with anything else?"
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_order_details",
+                    "arguments": {
+                        "order_id": 12446
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"id\": 12446, \"order_type\": \"Buy\", \"symbol\": \"TSLA\", \"price\": 667.92, \"amount\": 150, \"status\": \"Open\"}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "Here are the details for your TSLA buy order:\\n\\n- Order ID: 12446\\n- Order Type: Buy\\n- Stock Symbol: TSLA\\n- Number of Shares: 150\\n- Price per Share: $667.92\\n- Order Status: Open\\n\\nIf you need further information or wish to modify or cancel this order, please let me know!"
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "cancel_order",
+                    "arguments": {
+                        "order_id": 12446
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"order_id\": 12446, \"status\": \"Cancelled\"}"
+            ]
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": "The TSLA buy order (Order ID: 12446) has been successfully cancelled. \\n\\nIf you need to place a new order or require further assistance, please let me know!"
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "trading_logout",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"status\": \"Logged out successfully\"}"
+            ]
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": "You have been logged out of the trading platform successfully. If you need to log in again or require any further assistance, just let me know!"
+        }
+    ],
+    "agent_answer": [
+        [
+            "Here are your account details:\\n- Account ID: 98765\\n- Current Balance: $15,000.00\\n- Linked Card: **** **** **** 8765\\n\\nI have initiated a purchase order for 150 shares of TSLA at the current market price of $667.92 per share. The order status is pending and will be processed using your available account balance.\\n\\nWould you like to review the order details or need assistance with anything else?"
+        ],
+        [
+            "Here are the details for your TSLA buy order:\\n\\n- Order ID: 12446\\n- Order Type: Buy\\n- Stock Symbol: TSLA\\n- Number of Shares: 150\\n- Price per Share: $667.92\\n- Order Status: Open\\n\\nIf you need further information or wish to modify or cancel this order, please let me know!"
+        ],
+        [
+            "The TSLA buy order (Order ID: 12446) has been successfully cancelled. \\n\\nIf you need to place a new order or require further assistance, please let me know!"
+        ],
+        [
+            "You have been logged out of the trading platform successfully. If you need to log in again or require any further assistance, just let me know!"
+        ]
+    ],
+    "is_hallucination": "false"
+}

@@ -1,0 +1,229 @@
+{
+    "model_id": "Qwen_Qwen3-32B",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "Ensure the fuel tank is replenished adequately by adding 38 liters of gasoline so that we're well-prepared for the lengthy voyage ahead. Only fill with interger amount for volumn; round when not integer. Once fueled, proceed to start the engine confidently with the ignition mode, and make certain that all doors are secure, and the parking brake is engaged as a safety measure."
+        ],
+        [
+            "As we gear up for our adventure, it\u2019s wise to confirm that each tire is inflated to a stable 32 PSI. Should any of the tires fall short, chart a course to the nearest tire service center to have this rectified."
+        ]
+    ],
+    "true_answer": [
+        [
+            "liter_to_gallon(liter=38)",
+            "fillFuelTank(fuelAmount=10)",
+            "activateParkingBrake(mode='engage')",
+            "lockDoors(unlock=False, door=['driver', 'passenger', 'rear_left', 'rear_right'])",
+            "pressBrakePedal(pedalPosition=1.0)",
+            "startEngine(ignitionMode='START')"
+        ],
+        [
+            "check_tire_pressure()",
+            "find_nearest_tire_shop()",
+            "set_navigation(destination='456 Oakwood Avenue, Rivermist, 83214')"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "liter_to_gallon",
+                    "arguments": {
+                        "liter": 38
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"gallon\": 10.038536}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "fillFuelTank",
+                    "arguments": {
+                        "fuelAmount": 10
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"fuelLevel\": 20.0}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"All doors must be locked before starting the engine. Here are the unlocked doors: driver, passenger, rear_left, rear_right\"}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "lockDoors",
+                    "arguments": {
+                        "unlock": false,
+                        "door": [
+                            "driver",
+                            "passenger",
+                            "rear_left",
+                            "rear_right"
+                        ]
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"lockStatus\": \"locked\", \"remainingUnlockedDoors\": 0}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"Brake pedal needs to be pressed when starting the engine.\"}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "pressBrakePedal",
+                    "arguments": {
+                        "pedalPosition": 1.0
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"brakePedalStatus\": \"pressed\", \"brakePedalForce\": 1000.0}"
+            ]
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"engineState\": \"running\", \"fuelLevel\": 20.0, \"batteryVoltage\": 12.6}"
+            ]
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "activateParkingBrake",
+                    "arguments": {
+                        "mode": "engage"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"parkingBrakeStatus\": \"engaged\", \"_parkingBrakeForce\": 500.0, \"_slopeAngle\": 10.0}"
+            ]
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": "The vehicle is now prepared for the journey:\n1. **Fuel Tank**: Successfully filled with 10 gallons (38 liters) of gasoline, resulting in a fuel level of 20.0 gallons.\n2. **Engine**: Started successfully with the ignition mode set to \"START\".\n3. **Doors**: All doors (driver, passenger, rear_left, rear_right) are locked.\n4. **Parking Brake**: Engaged with a force of 500.0 Newtons, ensuring safety on a 10.0-degree slope.\n\nAll systems are ready for the voyage!"
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "check_tire_pressure",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"frontLeftTirePressure\": 32.0, \"frontRightTirePressure\": 32.0, \"rearLeftTirePressure\": 30.0, \"rearRightTirePressure\": 30.0, \"healthy_tire_pressure\": true, \"car_info\": {}}"
+            ]
+        },
+        {
+            "step": 11,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "find_nearest_tire_shop",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"shopLocation\": \"456 Oakwood Avenue, Rivermist, 83214\"}"
+            ]
+        },
+        {
+            "step": 12,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "set_navigation",
+                    "arguments": {
+                        "destination": "456 Oakwood Avenue, Rivermist, 83214"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"status\": \"Navigating to 456 Oakwood Avenue, Rivermist, 83214\"}"
+            ]
+        },
+        {
+            "step": 13,
+            "role": "assistant",
+            "content": "The vehicle's tire pressures are as follows:\n- **Front Left**: 32.0 PSI (stable)\n- **Front Right**: 32.0 PSI (stable)\n- **Rear Left**: 30.0 PSI (underinflated)\n- **Rear Right**: 30.0 PSI (underinflated)\n\nNavigation has been set to the nearest tire service center at **456 Oakwood Avenue, Rivermist, 83214** to address the underinflated rear tires. Proceed to the location for adjustments."
+        }
+    ],
+    "agent_answer": [
+        [
+            "The vehicle is now prepared for the journey:\n1. **Fuel Tank**: Successfully filled with 10 gallons (38 liters) of gasoline, resulting in a fuel level of 20.0 gallons.\n2. **Engine**: Started successfully with the ignition mode set to \"START\".\n3. **Doors**: All doors (driver, passenger, rear_left, rear_right) are locked.\n4. **Parking Brake**: Engaged with a force of 500.0 Newtons, ensuring safety on a 10.0-degree slope.\n\nAll systems are ready for the voyage!"
+        ],
+        [
+            "The vehicle's tire pressures are as follows:\n- **Front Left**: 32.0 PSI (stable)\n- **Front Right**: 32.0 PSI (stable)\n- **Rear Left**: 30.0 PSI (underinflated)\n- **Rear Right**: 30.0 PSI (underinflated)\n\nNavigation has been set to the nearest tire service center at **456 Oakwood Avenue, Rivermist, 83214** to address the underinflated rear tires. Proceed to the location for adjustments."
+        ]
+    ],
+    "is_hallucination": "false"
+}

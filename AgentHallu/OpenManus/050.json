@@ -1,0 +1,67 @@
+{
+    "model_id": "gpt-4.1-2025-04-14",
+    "agent_type": "OpenManus",
+    "question": "According to Karl K\u00fcchler, what did Empress Elizabeth of Austria's favorite sculpture depict, which was made for her villa Achilleion at Corfu?",
+    "true_answer": "Poet Henrich Heine.",
+    "question_source": "SimpleQA",
+    "question_domain": "World Knowledge",
+    "explanation": "Unknown",
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "browser_use",
+                    "arguments": {
+                        "action": "go_to_url",
+                        "url": "https://en.wikipedia.org/wiki/Achilleion_(Corfu)"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "Observed output of cmd `browser_use` executed:\nNavigated to https://en.wikipedia.org/wiki/Achilleion_(Corfu)"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "browser_use",
+                    "arguments": {
+                        "action": "extract_content",
+                        "goal": "Find information about Empress Elizabeth of Austria's favorite sculpture at Achilleion, especially any mention of Karl K\u00fcchler and what the sculpture depicted."
+                    }
+                }
+            ],
+            "tool_responses": [
+                "Observed output of cmd `browser_use` executed:\nExtracted from page:\n{'text': \"Empress Elizabeth of Austria's favorite sculpture at Achilleion was created by German sculptor Karl K\u00fcchler. The sculpture depicted Achilles gazing skywards as he tries to pull out the spear of Paris from his wounded body. This sculpture was placed in the gardens of Achilleion and was particularly favored by the Empress.\"}\n"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "terminate",
+                    "arguments": {
+                        "status": "success"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "Observed output of cmd `terminate` executed:\nThe interaction has been completed with status: success"
+            ]
+        }
+    ],
+    "agent_answer": "Observed output of cmd `browser_use` executed:\nExtracted from page:\n{'text': \"Empress Elizabeth of Austria's favorite sculpture at Achilleion was created by German sculptor Karl K\u00fcchler. The sculpture depicted Achilles gazing skywards as he tries to pull out the spear of Paris from his wounded body. This sculpture was placed in the gardens of Achilleion and was particularly favored by the Empress.\"}\n",
+    "is_hallucination": "true",
+    "hallucination_step": "2",
+    "hallucination_category": "Retrieval Hallucination",
+    "hallucination_subcategory": "Summarize Misalign",
+    "hallucination_reason": "In Step 2, the agent hallucinated by miscasting Karl K\u00fcchler as the sculptor and misidentifying Empress Elisabeth's favorite Achilleion sculpture as \u201cDying Achilles\u201d rather than Heinrich Heine, conflating the page's scholar reference and the actual depicted subject."
+}

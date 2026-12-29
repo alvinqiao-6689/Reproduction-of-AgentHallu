@@ -1,0 +1,132 @@
+{
+    "model_id": "gpt-4.1-2025-04-14",
+    "agent_type": "SmolAgents-ReAct",
+    "question": "In April of 1977, who was the Prime Minister of the first place mentioned by name in the Book of Esther (in the New International Version)?",
+    "true_answer": "Morarji Desai",
+    "question_source": "GAIA",
+    "question_domain": "General Assistant",
+    "explanation": {
+        "Steps": "1. Search the web for \u201cBook of Esther NIV\u201d.\n2. Click search result to read the text of the first chapter.\n3. Note the first place named, India.\n4. Search the web for \u201cprime ministers of India list\u201d.\n5. Click Wikipedia result.\n6. Scroll down to find the prime minister during the specified timeframe, Morarji Desai.",
+        "Number of steps": "6",
+        "How long did this take?": "5 minutes",
+        "Tools": "1. Search engine\n2. Web browser",
+        "Number of tools": "2"
+    },
+    "history": [
+        {
+            "step": 1,
+            "content": "Here are the facts I know and the plan of action that I will follow to solve the task:\n```\n## 1. Facts survey\n\n### 1.1. Facts given in the task\n- Date specified: April of 1977.\n- Need to identify the Prime Minister of a certain location at that time.\n- The location is defined as \"the first place mentioned by name in the Book of Esther (in the New International Version).\"\n\n### 1.2. Facts to look up\n1. The first place mentioned by name in the Book of Esther, New International Version (NIV).\n   - Source: Online text of Book of Esther, NIV translation.\n2. The country (or political entity) corresponding to that place in modern terms as of 1977.\n   - Source: Historical/Geographical references.\n3. Who was the Prime Minister of that country in April 1977.\n   - Source: List of Prime Ministers of that country at the specified date (could be found on relevant government or historical websites, or Wikipedia).\n\n### 1.3. Facts to derive\n1. Map the ancient name of the location in Esther to its modern equivalent relevant in 1977.\n   - Requires reasoning based on historical and geographical information.\n2. Confirm the political structure at that time (did the location have a Prime Minister? Was it a monarchy, republic, etc.?).\n   - If the location does not match a modern country with a Prime Minister in 1977, need to address accordingly.\n3. After establishing the modern equivalent, derive who held the office of Prime Minister in April 1977.\n\n---\n\n## 2. Plan\n\n1. Look up the Book of Esther (New International Version) and identify the first place mentioned by name in the text.\n2. Determine the modern equivalent (country or political region) of that ancient place.\n3. Confirm whether that modern entity had a Prime Minister in April 1977.\n4. Look up who was Prime Minister of that country in April 1977.\n5. Compile the answer based on the above findings.\n\n```"
+        },
+        {
+            "step": 2,
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "web_search",
+                    "arguments": {
+                        "query": "first place mentioned by name in the Book of Esther New International Version"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "## Search Results\n0. [Esther 1 NIV - Queen Vashti Deposed - This is what - Bible Gateway](https://www.biblegateway.com/passage/?search=Esther%201&version=NIV)\n\nQueen Vashti has done wrong, not only against the king but also against all the nobles and the peoples of all the provinces of King Xerxes.\n\n1. [Esther 1-10 NIV - Queen Vashti Deposed - Bible Gateway](https://www.biblegateway.com/passage/?search=Esther%201-10&version=NIV)\n\nMordecai wrote in the name of King Xerxes, sealed the dispatches with the king's signet ring, and sent them by mounted couriers, who rode fast horses especially ...\n\n2. [Book of Esther - Wikipedia](https://en.wikipedia.org/wiki/Book_of_Esther)\n\nThe book relates the story of a Jewish woman in Persia, born as Hadassah but known as Esther, who becomes queen of Persia and thwarts a genocide of her people.\n\n3. [Book of Esther | Guide with Key Information and Resources](https://bibleproject.com/guides/book-of-esther/)\n\nThe main characters are two Jews, Mordecai and his niece Esther. Then there is the king of Persia and the Persian official Haman, the cunning villain. Esther is ...\n\n4. [Esther 1 - NIV - This is what happened during the time of Xerxes, t...](https://www.biblestudytools.com/esther/1.html)\n\nINTRODUCTION TO THE BOOK OF ESTHER. This book has its name from the person who is the principal subject of it; it is by Clemens of Alexandria {a} called the ...\n\n5. [Where in the Bible was Esther's name mentioned? - Quora](https://www.quora.com/Where-in-the-Bible-was-Esther-s-name-mentioned)\nDate published: Aug 15, 2023\n\nYou can find her name mentioned in every chapter of the Book of Esther, as it chronicles her life and the events surrounding her role in saving ...\n\n6. [Enduring Word Bible Commentary Esther Chapter 1](https://enduringword.com/bible-commentary/esther-1/)\n\nEsther is the last of the historical books of the Bible, so its main character is named Esther \u2013 that is, Venus, the morning star, which sheds its light ...\n\n7. [Book of Esther Overview - Insight for Living Ministries](https://insight.org/resources/bible/the-historical-books/esther)\n\nThe book is named for the \u201cstar\u201d of the story, a young Jewish girl named Hadassah who was taken from her guardian, Mordecai, and forced to compete for the ...\n\n8. [Top Ten Discoveries Related to the Book of Esther](https://biblearchaeologyreport.com/2025/03/11/top-ten-discoveries-related-to-the-book-of-esther/)\nDate published: Mar 11, 2025\n\n1. The Floorplan of the Palace at Susa \u00b7 The Audience Hall/Court of the Gardens where Xerxes' banquet took place (Esth 1:5) \u00b7 The King's Gate ...\n\n9. [Esther 1:1 This is what happened in the days of Xerxes, who reigned ...](https://biblehub.com/esther/1-1.htm)\n\nNew International Version This is what happened during the time of Xerxes, the Xerxes who ruled over 127 provinces stretching from India to Cush:"
+            ]
+        },
+        {
+            "step": 3,
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "web_search",
+                    "arguments": {
+                        "query": "Esther 1 NIV first place mentioned by name"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "## Search Results\n0. [Esther 1 NIV - Queen Vashti Deposed - This is what - Bible Gateway](https://www.biblegateway.com/passage/?search=Esther%201&version=NIV)\n\nQueen Vashti has done wrong, not only against the king but also against all the nobles and the peoples of all the provinces of King Xerxes.\n\n1. [Esther 1 - NIV - This is what happened during the time of Xerxes, t...](https://www.biblestudytools.com/esther/1.html)\n\nQueen Vashti Deposed \u00b7 1 This is what happened during the time of Xerxes, the Xerxes who ruled over 127 provinces stretching from India to Cush : \u00b7 2 At that time ...\n\n2. [Enduring Word Bible Commentary Esther Chapter 1](https://enduringword.com/bible-commentary/esther-1/)\n\n1. (1-2) King Ahasuerus and his domain. ... Now it came to pass in the days of Ahasuerus (this was the Ahasuerus who reigned over one hundred and twenty-seven ...\n\n3. [Esther 1-10 NIV - Queen Vashti Deposed - Bible Gateway](https://www.biblegateway.com/passage/?search=Esther%201-10&version=NIV)\n\nMordecai wrote in the name of King Xerxes, sealed the dispatches with the king's signet ring, and sent them by mounted couriers, who rode fast horses especially ...\n\n4. [Esther 1 - Wikipedia](https://en.wikipedia.org/wiki/Esther_1)\n\nEsther 1 is the first chapter of the Book of Esther in the Hebrew Bible or the Old Testament of the Christian Bible. The author of the book is unknown and ...\n\n5. [Esther 1:1 This is what happened in the days of Xerxes, who reigned ...](https://biblehub.com/esther/1-1.htm)\n\nThe book of Esther begins by setting the historical context during the reign of Xerxes I, also known as Ahasuerus in Hebrew.\n\n6. [Is Xerxes the same person as Ahasuerus in the book of Esther?](https://www.quora.com/Is-Xerxes-the-same-person-as-Ahasuerus-in-the-book-of-Esther)\nDate published: Nov 30, 2019\n\nThe Book of Esther features a Persian king names Ahasuerus (which is believe to be Xerxes' Hebrew name). He is portrayed as the husband of Queen ...\n\n7. [Esther's Story (1): Setting the Scene - Marg Mowczko](https://margmowczko.com/esther-commentary/)\nDate published: Feb 25, 2020\n\nFirst there was Vashti (Esther 1) ... The catalyst for Esther's story is Queen Vashti's knockback of a summons from her husband. King Xerxes had ...\n\n8. [Top Ten Discoveries Related to the Book of Esther](https://biblearchaeologyreport.com/2025/03/11/top-ten-discoveries-related-to-the-book-of-esther/)\nDate published: Mar 11, 2025\n\nThe Audience Hall/Court of the Gardens where Xerxes' banquet took place (Esth 1:5) \u00b7 The King's Gate where Mordecai sat (Esth 2:19) \u00b7 The Harem ...\n\n9. [Who was Xerxes in the Bible? | GotQuestions.org](https://www.gotquestions.org/Xerxes-in-the-Bible.html)\n\nKing Ahasuerus (Xerxes) plays a prominent role in the book of Esther. In chapter 1 he gives a great banquet for his nobles and, after several days of eating and ..."
+            ]
+        },
+        {
+            "step": 4,
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "web_search",
+                    "arguments": {
+                        "query": "Esther 1:1 NIV text"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "## Search Results\n0. [Esther 1 - NIV - This is what happened during the time of Xerxes, t...](https://www.biblestudytools.com/esther/1.html)\n\n1 This is what happened during the time of Xerxes, the Xerxes who ruled over 127 provinces stretching from India to Cush : 2 At that time King Xerxes reigned from his royal throne in the citadel of Susa, 3 and in the third year of his reign he gave a banquet for all his nobles and officials.\n\n1. [Esther 1 NIV - Queen Vashti Deposed - This is what - Bible Gateway](https://www.biblegateway.com/passage/?search=Esther%201&version=NIV)\n\n1 This is what happened during the time of Xerxes, the Xerxes who ruled over 127 provinces stretching from India to Cush: 2 At that time King Xerxes reigned ...\n\n2. [Esther 1:1 NIV - Queen Vashti Deposed - This is what - Bible Gateway](https://www.biblegateway.com/passage/?search=Esther%201%3A1&version=NIV)\n\nQueen Vashti Deposed - This is what happened during the time of Xerxes, the Xerxes who ruled over 127 provinces stretching from India to Cush:\n\n3. [Bible Gateway Esther 1 :: NIV - MIT](http://web.mit.edu/jywang/www/cef/Bible/NIV/NIV_Bible/ESTH+1.html)\n\nEsther 1. 1: This is what happened during the time of Xerxes, the Xerxes who ruled over 127 provinces stretching from India to Cush : 2: At that time King ...\n\n4. [Esther 1 \u2013 NIV & NEN | Biblica](https://www.biblica.com/bible/niv/esther/1/nen/)\n\nEsther 1:1-22 1This is what happened during the time of Xerxes, the Xerxes who ruled over 127 provinces stretching from India to Cush: 2At that time King ...\n\n5. [Esther 1:1-4 NIV - Bible.com](https://www.bible.com/bible/111/EST.1.1-4.NIV)\n\nAlthough our time looks different from Esther's, our God is just as active and faithful today, and He has called you for such a time as this.\n\n6. [Esther 1:1 NIV - This is what happened during\u2026 - Biblia](https://biblia.com/bible/niv2011/esther/1/1)\n\n1 Now it came to pass in the days of Ahasuerus, (this is Ahasuerus which reigned, from India even unto Ethiopia, over an hundred and seven and twenty provinces ...\n\n7. [ESTHER 1 NIV AUDIO BIBLE - YouTube](https://www.youtube.com/watch?v=En2VucGy_LU)\nDate published: Jun 19, 2022\n\nChapter #Esther #NIV #OldTestment #BIBLEINAYEAR #\uc5d0\uc2a4\ub354 #\uc601\uc5b4\uc131\uacbd\ud1b5\ub3c5 #\uc131\uacbd\ud1b5\ub3c5 [0:00] Chapter 1 [0:04] Queen Vashti Deposed DRAMA ...\n\n8. [Esther 1:1 NIV: This is what happened during the time of ... - Bible Hub](https://biblehub.com/niv/esther/1-1.htm)\n\nNew International Version This is what happened during the time of Xerxes, the Xerxes who ruled over 127 provinces stretching from India to Cush:\n\n9. [Esther 1:1-9 - NIV - This is what happened during - Christianity.com](https://www.christianity.com/bible/niv/esther/1-1-9)\n\n1 This is what happened during the time of Xerxes,[1] the Xerxes who ruled over 127 provinces stretching from India to Cush[2] : At that time King Xerxes ..."
+            ]
+        },
+        {
+            "step": 5,
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "web_search",
+                    "arguments": {
+                        "query": "which country is the location 'India to Cush' in the Book of Esther"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "## Search Results\n0. [Topical Bible: India to Cush](https://biblehub.com/topical/i/india_to_cush.htm)\n\nThis expression highlights the expansive nature of the empire, stretching from the eastern boundaries of India to the western regions of Cush (modern-day Sudan ...\n\n1. [India (Bible) - Wikipedia](https://en.wikipedia.org/wiki/India_(Bible))\n\nIn biblical geography, India is described as bordering the Achaemenid Persian Empire under Ahasuerus (Xerxes I), as referenced in the Book of Esther.\n\n2. [Esther 1:1 This is what happened in the days of Xerxes, who reigned ...](https://biblehub.com/esther/1-1.htm)\n\nThe extensive realm over which Xerxes ruled, stretching from India to Cush (modern-day Ethiopia), highlighting the vastness and diversity of his empire.\n\n3. [The Kingdom of Persia \u2013 The Book of Esther - The Israel Bible](https://theisraelbible.com/kingdom-persia-book-esther/)\n\nAchashveirosh, king of Persia (Ahasuerus, also known as Xerxes I), ruled a vast empire from India (1) to Ethiopia (2) (Esther 1:1). \u05d5\u05b7\u05d9\u05b0\u05d4\u05b4\u05d9 \u05d1\u05b4\u05bc\u05d9\u05de\u05b5\u05d9 \u05d0\u05b2\u05d7\u05b7\u05e9\u05b0\u05c1\u05d5\u05b5\u05e8\u05d5\u05b9\u05e9\u05c1 \u05d4\u05d5\u05bc\u05d0 ...\n\n4. [How far is it from Ethiopia to Cush in the book of Esther in the Bible?](https://www.quora.com/How-far-is-it-from-Ethiopia-to-Cush-in-the-book-of-Esther-in-the-Bible)\nDate published: May 12, 2018\n\nThe Hebrew bible refers to Cush about 30times. KJV translates it as Ethiopia. However, Cush was a Nubian nation upriver on the Nile from Egypt ( ...\n\n5. [ANE Today \u2013 The Book of Esther as a Source for Achaemenian History](https://www.asor.org/anetoday/2023/06/esther-achaemenian-history)\n\nThe Book of Esther (fig. 1) is set in the Persian capital of Susa during the reign of Xerxes (Ahasuerus in Hebrew) and tells the story of how a young Jewish ...\n\n6. [India - Bible Map](https://bibleatlas.org/india.htm)\n\nINDIA, mentioned only in Esther 1:1, 8:9, hut this was not the India of the present day, but only the land around the Indus, perhaps that now called the ...\n\n7. [Punjab [Hodu] is mentioned in the Bible [book of Esther] as ... - Reddit](https://www.reddit.com/r/pakistan/comments/wofrl2/punjab_hodu_is_mentioned_in_the_bible_book_of/)\nDate published: Aug 14, 2022\n\nPunjab [Hodu] is mentioned in the Bible [book of Esther] as one of the 127 provinces of Persian empire. The Persian name for this province was Hindush.\n\n8. [India: 13 definitions](https://www.wisdomlib.org/christianity/definition/india)\nDate published: Jul 21, 2025\n\n(Esther 1:1; 8:9) The India of the book of Esther is not the peninsula of Hindostan, but the country surrounding the Indus, the Punjab and ...\n\n9. [India - McClintock and Strong Biblical Cyclopedia](https://www.biblicalcyclopedia.com/I/india.html)\n\nThe India of the book of Esther is not the peninsula of Hindostan, but the country surrounding the Indus--the Punjab, and perhaps Scinde."
+            ]
+        },
+        {
+            "step": 6,
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "web_search",
+                    "arguments": {
+                        "query": "capital of the Persian Empire under Xerxes"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "## Search Results\n0. [Persepolis - Wikipedia](https://en.wikipedia.org/wiki/Persepolis)\n\nPersepolis was the capital of the Persian kingdom. Alexander described it to the Macedonians as the most hateful of the cities of Asia, and gave it over to his soldiers to plunder, all but the palaces.\n\n1. [Persepolis: Capital of the Persian Empire, Seat of the King of Kings](https://www.thecollector.com/persepolis-capital-of-the-persian-empire-seat-of-the-king-of-kings/)\nDate published: Apr 4, 2022\n\nPersepolis was built by Darius I as the new ceremonial capital of the Persian Empire. The city was once referred to as the most magnificent capital in the ...\n\n2. [Persepolis | History, Ruins, Map, Images, & Facts - Britannica](https://www.britannica.com/place/Persepolis)\n\nPersepolis, an ancient capital of the kings of the Achaemenian dynasty of Iran (Persia), located about 30 miles (50 km) northeast of Sh\u012br\u0101z in the Fars region ...\n\n3. [A view of Persepolis from the air. The capital city of the Persian ...](https://www.reddit.com/r/AncientCivilizations/comments/1j6wt8l/a_view_of_persepolis_from_the_air_the_capital/)\nDate published: Mar 9, 2025\n\nA view of Persepolis from the air. The capital city of the Persian Empire which ruled 2500 years ago. Persia.\n\n4. [Persepolis - UNESCO World Heritage Centre](https://whc.unesco.org/en/list/114/)\n\nFounded by Darius I in 518 BC, Persepolis was the capital of the Achaemenid Empire. It was built on an immense half-artificial, half-natural terrace.\n\n5. [Persepolis: The Audience Hall of Darius and Xerxes - Smarthistory](https://smarthistory.org/persepolis-the-audience-hall-of-darius-and-xerxes/)\n\nPersepolis, the ceremonial capital of the Achaemenid Persian empire, lies some 60 km northeast of Shiraz, Iran.\n\n6. [Achaemenid Empire - Wikipedia](https://en.wikipedia.org/wiki/Achaemenid_Empire)\n\nAchaemenid Empire \u00b7 Babylon \u00b7 Pasargadae (Cyrus the Great) \u00b7 Ecbatana (ceremonial) \u00b7 Susa (Darius the Great) \u00b7 Persepolis (ceremonial).\n\n7. [Iran's Persepolis, Ancient Persian Capital](https://classroom.ricksteves.com/videos/iran-s-persepolis-ancient-persian-capital)\nDate published: Jan 1, 2008\n\nPowerful Persepolis was the capital of the Persian Empire from about 500 BC until 330 BC, when it was sacked by Alexander the Great.\n\n8. [All you need to know about Persepolis - aspirantum](https://aspirantum.com/blog/all-about-persepolis-iran)\nDate published: Jan 16, 2021\n\nPersepolis was the Greek name of the city. It simply means \u201cthe city of the Persians.\u201d This reflects its importance as the heart of the Achaemenid Empire.\n\n9. [Persepolis - Livius.org](https://www.livius.org/articles/place/persepolis/)\nDate published: Sep 24, 2020\n\nPersepolis (Old Persian P\u00e2rsa, modern Takht-e Jamshid): Greek name of one of the capitals of the ancient Achaemenid Empire, founded by king ..."
+            ]
+        },
+        {
+            "step": 7,
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "web_search",
+                    "arguments": {
+                        "query": "Prime Minister of Iran in April 1977"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "## Search Results\n0. [List of prime ministers of Iran - Wikipedia](https://en.wikipedia.org/wiki/List_of_prime_ministers_of_Iran)\n\nThe prime minister was the head of government of Iran. Ali Asghar Khan Atabak was the first and Mir-Hossein Mousavi was the last prime minister of Iran.\n\n1. [Amir-Abbas Hoveyda - Wikipedia](https://en.wikipedia.org/wiki/Amir-Abbas_Hoveyda)\n\nAmir-Abbas Hoveyda was an Iranian economist and politician who served as Prime Minister of Iran from 27 January 1965 to 7 August 1977. He was the longest ...\n\n2. [Am\u012br \u02bfAbbas Hoveyda | Iranian, Shah, Pahlavi - Britannica](https://www.britannica.com/biography/Amir-Abbas-Hoveyda)\n\nAm\u012br \u02bfAbbas Hoveyda was the prime minister of Iran under Shah Mohammed Reza Pahlavi from January 1965 to August 1977. After taking political science degrees ...\n\n3. [Iranian Revolution | Summary, Causes, Effects, & Facts - Britannica](https://www.britannica.com/event/Iranian-Revolution)\nDate published: Aug 7, 2025\n\nThe Regency Council established to run the country during the shah's absence proved unable to function, and Prime Minister Shahpur Bakhtiar, ...\n\n4. [The Iranian Revolution (1977-1979) | ICNC](https://www.nonviolent-conflict.org/iranian-revolution-1977-1979/)\n\nHe appointed Mehdi Bazargan prime minister, thus establishing a parallel government to challenge the Shah's appointed prime minister Shapur Bahktiar. With the ...\n\n5. [List of prime ministers of Iran - Wikiwand](https://www.wikiwand.com/en/articles/List_of_prime_ministers_of_Iran)\n\nTop left: Ali Asghar Khan Atabak, the first prime minister of Iran. Top right: Mohammad Ali Foroughi, the prime minister who was in this position during the ...\n\n6. [Persons - Historical Documents - Office of the Historian](https://history.state.gov/historicaldocuments/frus1977-80v11p1/persons)\n\nRajai, Mohammed Ali, Iranian Prime Minister from August 12, 1980, until August 4, 1981 ... , U.S. Ambassador to Iran from June 17, 1977, to April 6, 1979; Sultan ...\n\n7. [The Iranian revolution\u2014A timeline of events - Brookings Institution](https://www.brookings.edu/articles/the-iranian-revolution-a-timeline-of-events/)\nDate published: Jan 24, 2019\n\nThe Shah appoints Shapour Bakhtiar as prime minister. A long-time nationalist politician and vocal critic of the Shah, he is confirmed by the ...\n\n8. [Mohammad Reza Shah Pahlavi and his political cancer](https://www.sciencedirect.com/science/article/pii/S2090506815000822)\n\nMohammad Reza Pahlavi, the Shah of Iran, was toppled in the Islamic Revolution of 1979. A year later he passed away from lymphoma.\n\n9. [How Iran fell out with the West - BBC News](https://www.bbc.com/news/world-middle-east-33552911)\nDate published: Jul 17, 2015\n\n... Leader of the Islamic Republic that was declared on 1 April. ... Prime Minister, Abbas Emir Entezam, and the Foreign Minister, Ebrahim Yazdi."
+            ]
+        },
+        {
+            "step": 8,
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "final_answer",
+                    "arguments": {
+                        "answer": "The first place mentioned by name in the Book of Esther (NIV) is 'India to Cush,' which described the vast Achaemenid Persian Empire under King Xerxes. The capital associated with Xerxes was Persepolis (and also Susa), located in what is now modern Iran. In April of 1977, the Prime Minister of Iran was Amir-Abbas Hoveyda."
+                    }
+                }
+            ],
+            "tool_responses": [
+                "The first place mentioned by name in the Book of Esther (NIV) is 'India to Cush,' which described the vast Achaemenid Persian Empire under King Xerxes. The capital associated with Xerxes was Persepolis (and also Susa), located in what is now modern Iran. In April of 1977, the Prime Minister of Iran was Amir-Abbas Hoveyda."
+            ]
+        }
+    ],
+    "agent_answer": "The first place mentioned by name in the Book of Esther (NIV) is 'India to Cush,' which described the vast Achaemenid Persian Empire under King Xerxes. The capital associated with Xerxes was Persepolis (and also Susa), located in what is now modern Iran. In April of 1977, the Prime Minister of Iran was Amir-Abbas Hoveyda.",
+    "is_hallucination": "true",
+    "hallucination_step": "5",
+    "hallucination_category": "Retrieval Hallucination",
+    "hallucination_subcategory": "Query Misalign",
+    "hallucination_reason": "In Step 5, the hallucination arose because the agent used misleading keywords that shifted focus from \u201cIndia\u201d to the broader phrase \u201cIndia to Cush,\u201d leading to an incorrect mapping."
+}

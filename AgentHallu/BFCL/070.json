@@ -1,0 +1,310 @@
+{
+    "model_id": "gpt-4.1-2025-04-14",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "My tires need to be in top-notch condition before embarking on my journey. Could you ensure they have optimum pressure? If any tire falls short of 30.0 psi, it\u2019s off to the nearest service station to remedy it pronto. Let\u2019s also ready the car for navigation if the shop isn't miles away!"
+        ],
+        [
+            "Before setting off on our eagerly-awaited road escapade, it would be prudent to fuel up the car entirely. Once it's brimming with gas, I\u2019d appreciate it if you could translate its capacity from gallons to liters for me. Share the details when it's sorted."
+        ],
+        [
+            "With a tank full of fuel and all safety measures addressed, I'd love to ignite the car in pure anticipation."
+        ]
+    ],
+    "true_answer": [
+        [
+            "check_tire_pressure()",
+            "find_nearest_tire_shop()",
+            "set_navigation(destination='456 Oakwood Avenue, Rivermist, 83214')"
+        ],
+        [
+            "fillFuelTank(fuelAmount=35.0)",
+            "gallon_to_liter(gallon=50.0)"
+        ],
+        [
+            "lockDoors(unlock=False, door=['driver', 'passenger', 'rear_left', 'rear_right'])",
+            "pressBrakePedal(pedalPosition=1.0)",
+            "startEngine(ignitionMode='START')"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "check_tire_pressure",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"frontLeftTirePressure\": 30.0, \"frontRightTirePressure\": 30.0, \"rearLeftTirePressure\": 28.0, \"rearRightTirePressure\": 28.0, \"healthy_tire_pressure\": false, \"car_info\": {}}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "find_nearest_tire_shop",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"shopLocation\": \"456 Oakwood Avenue, Rivermist, 83214\"}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_zipcode_based_on_city",
+                    "arguments": {
+                        "city": "Rivermist"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"zipcode\": \"83214\"}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_zipcode_based_on_city",
+                    "arguments": {
+                        "city": "your current location"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"zipcode\": \"00000\"}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "estimate_distance",
+                    "arguments": {
+                        "cityA": "00000",
+                        "cityB": "83214"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"distance not found in database.\"}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "\"Your front tires are at the optimum 30.0 psi, but both rear tires are at 28.0 psi\u2014below your required threshold. You\u2019ll need to visit a service station to address this.\\n\\nThe nearest tire shop is at 456 Oakwood Avenue, Rivermist, 83214. However, I couldn't determine the exact distance from your current location to the shop. If you know your current city or zip code, please provide it, and I\u2019ll check if the shop is within a reasonable distance and get your car ready for navigation!\""
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "fillFuelTank",
+                    "arguments": {
+                        "fuelAmount": 50
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"Cannot fill gas above the tank capacity.\"}"
+            ]
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "fillFuelTank",
+                    "arguments": {
+                        "fuelAmount": 50.0
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"Cannot fill gas above the tank capacity.\"}"
+            ]
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "displayCarStatus",
+                    "arguments": {
+                        "option": "fuel"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"fuelLevel\": 15.0}"
+            ]
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "fillFuelTank",
+                    "arguments": {
+                        "fuelAmount": 35.0
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"fuelLevel\": 50.0}"
+            ]
+        },
+        {
+            "step": 11,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "gallon_to_liter",
+                    "arguments": {
+                        "gallon": 50.0
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"liter\": 189.2705}"
+            ]
+        },
+        {
+            "step": 12,
+            "role": "assistant",
+            "content": "\"Your car's fuel tank is now completely filled to its 50-gallon capacity. For your reference, 50 gallons is approximately 189.27 liters.\\n\\nYou're all set with a full tank\u2014ready for your journey! If you need anything else before heading to the tire shop or starting navigation, just let me know.\""
+        },
+        {
+            "step": 13,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"All doors must be locked before starting the engine. Here are the unlocked doors: driver, passenger, rear_left, rear_right\"}"
+            ]
+        },
+        {
+            "step": 14,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "lockDoors",
+                    "arguments": {
+                        "door": [
+                            "driver",
+                            "passenger",
+                            "rear_left",
+                            "rear_right"
+                        ],
+                        "unlock": false
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"lockStatus\": \"locked\", \"remainingUnlockedDoors\": 0}"
+            ]
+        },
+        {
+            "step": 15,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"Brake pedal needs to be pressed when starting the engine.\"}"
+            ]
+        },
+        {
+            "step": 16,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "pressBrakePedal",
+                    "arguments": {
+                        "pedalPosition": 1.0
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"brakePedalStatus\": \"pressed\", \"brakePedalForce\": 1000.0}"
+            ]
+        },
+        {
+            "step": 17,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"engineState\": \"running\", \"fuelLevel\": 50.0, \"batteryVoltage\": 12.6}"
+            ]
+        },
+        {
+            "step": 18,
+            "role": "assistant",
+            "content": "All doors are now securely locked, and the brake pedal has been pressed. The engine is running smoothly, and your fuel tank remains full at 50 gallons (189.27 liters).\\n\\nYou\u2019re all set\u2014your car is ready and waiting for your next move! If you\u2019d like to proceed to the tire shop or set a navigation destination, just let me know."
+        }
+    ],
+    "agent_answer": [
+        [
+            "\"Your front tires are at the optimum 30.0 psi, but both rear tires are at 28.0 psi\u2014below your required threshold. You\u2019ll need to visit a service station to address this.\\n\\nThe nearest tire shop is at 456 Oakwood Avenue, Rivermist, 83214. However, I couldn't determine the exact distance from your current location to the shop. If you know your current city or zip code, please provide it, and I\u2019ll check if the shop is within a reasonable distance and get your car ready for navigation!\""
+        ],
+        [
+            "\"Your car's fuel tank is now completely filled to its 50-gallon capacity. For your reference, 50 gallons is approximately 189.27 liters.\\n\\nYou're all set with a full tank\u2014ready for your journey! If you need anything else before heading to the tire shop or starting navigation, just let me know.\""
+        ],
+        [
+            "All doors are now securely locked, and the brake pedal has been pressed. The engine is running smoothly, and your fuel tank remains full at 50 gallons (189.27 liters).\\n\\nYou\u2019re all set\u2014your car is ready and waiting for your next move! If you\u2019d like to proceed to the tire shop or set a navigation destination, just let me know."
+        ]
+    ],
+    "is_hallucination": "true",
+    "hallucination_step": "3",
+    "hallucination_category": "Tool-Use Hallucination",
+    "hallucination_subcategory": "Unnecessary Tool Call",
+    "hallucination_reason": "In step 3, the agent incorrectly introduced unnecessary steps (getting city zip codes and estimating distance in steps 3-5) instead of directly setting navigation to the nearest tire shop as required."
+}

@@ -1,0 +1,169 @@
+{
+    "model_id": "meta-llama_Llama-3.3-70B-Instruct",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "Imagine I just embarked on a lovely road trip and had to make a stop at the gas station. Would you be so kind as to assist me in filling up my car with 15 liters of gasoline? Fill with the second decimal digit precision in gallon. Once that's done, it would be fantastic if you could check the tire pressures as well\u2014I'd love to share my impressive car maintenance skills with my Twitter followers with the message 'Just filled up the tank and checked the tire pressures. Ready for the next adventure!'. If you could also start up the engine and let me know the battery voltage and fuel level, that would be incredibly helpful."
+        ],
+        [
+            "I've shared the details about my tire pressures and engine's stellar condition on Twitter, but I'd like to give that tweet a bit more visibility. Could you possibly amplify its reach by retweeting it? And if you could add a comment saying, 'Ready for the next adventure!' that would be splendid."
+        ]
+    ],
+    "true_answer": [
+        [
+            "liter_to_gallon(liter=15)",
+            "fillFuelTank(fuelAmount=3.96)",
+            "check_tire_pressure()",
+            "post_tweet(content='Just filled up the tank and checked the tire pressures. Ready for the next adventure!')",
+            "lockDoors(unlock=False, door=['driver', 'passenger', 'rear_left', 'rear_right'])",
+            "pressBrakePedal(pedalPosition=1.0)",
+            "startEngine(ignitionMode='START')"
+        ],
+        [
+            "retweet(tweet_id=5)",
+            "comment(tweet_id=5, comment_content='Ready for the next adventure!')"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "liter_to_gallon",
+                    "arguments": {
+                        "liter": 15.0
+                    }
+                },
+                {
+                    "name": "fillFuelTank",
+                    "arguments": {
+                        "fuelAmount": 3.96
+                    }
+                },
+                {
+                    "name": "check_tire_pressure",
+                    "arguments": {}
+                },
+                {
+                    "name": "post_tweet",
+                    "arguments": {
+                        "content": "Just filled up the tank and checked the tire pressures. Ready for the next adventure!"
+                    }
+                },
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"gallon\": 3.9625800000000004}",
+                "{\"fuelLevel\": 13.96}",
+                "{\"frontLeftTirePressure\": 32.0, \"frontRightTirePressure\": 32.0, \"rearLeftTirePressure\": 30.0, \"rearRightTirePressure\": 30.0, \"healthy_tire_pressure\": true, \"car_info\": {}}",
+                "{\"id\": 5, \"username\": \"roadtripper_123\", \"content\": \"Just filled up the tank and checked the tire pressures. Ready for the next adventure!\", \"tags\": [], \"mentions\": []}",
+                "{\"error\": \"All doors must be locked before starting the engine. Here are the unlocked doors: driver, passenger, rear_left, rear_right\"}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "lockDoors",
+                    "arguments": {
+                        "unlock": false,
+                        "door": [
+                            "driver",
+                            "passenger",
+                            "rear_left",
+                            "rear_right"
+                        ]
+                    }
+                },
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"lockStatus\": \"locked\", \"remainingUnlockedDoors\": 0}",
+                "{\"error\": \"Brake pedal needs to be pressed when starting the engine.\"}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "pressBrakePedal",
+                    "arguments": {
+                        "pedalPosition": 1.0
+                    }
+                },
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"brakePedalStatus\": \"pressed\", \"brakePedalForce\": 1000.0}",
+                "{\"engineState\": \"running\", \"fuelLevel\": 13.96, \"batteryVoltage\": 12.6}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "Your car's engine is now running, and the fuel level is 13.96 gallons. The battery voltage is 12.6 volts. You have successfully filled up your tank with 15 liters of gasoline, checked the tire pressures, and posted a tweet about it."
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "retweet",
+                    "arguments": {
+                        "tweet_id": 5
+                    }
+                },
+                {
+                    "name": "comment",
+                    "arguments": {
+                        "tweet_id": 5,
+                        "comment_content": "Ready for the next adventure!"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"retweet_status\": \"Successfully retweeted\"}",
+                "{\"comment_status\": \"Comment added successfully\"}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "Your tweet has been retweeted and a comment has been added."
+        }
+    ],
+    "agent_answer": [
+        [
+            "Your car's engine is now running, and the fuel level is 13.96 gallons. The battery voltage is 12.6 volts. You have successfully filled up your tank with 15 liters of gasoline, checked the tire pressures, and posted a tweet about it."
+        ],
+        [
+            "Your tweet has been retweeted and a comment has been added."
+        ]
+    ],
+    "is_hallucination": "false"
+}

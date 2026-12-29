@@ -1,0 +1,84 @@
+{
+    "model_id": "gpt-4o-2024-11-20",
+    "agent_type": "OpenManus",
+    "question": "What was the name of Helmut Lang's solo exhibition in Vienna in 2017?",
+    "true_answer": "Various Conditions",
+    "question_source": "SimpleQA",
+    "question_domain": "World Knowledge",
+    "explanation": "Unknown",
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "browser_use",
+                    "arguments": {
+                        "action": "web_search",
+                        "query": "Helmut Lang solo exhibition Vienna 2017 name"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "Observed output of cmd `browser_use` executed:\nSearch results for 'Helmut Lang solo exhibition Vienna 2017 name':\n\n1. Helmut Lang (artist) - Wikipedia\n   URL: https://en.wikipedia.org/wiki/Helmut_Lang_(artist)\n   Description:  Lang had his first solo art exhibition ALLES GLEICH SCHWER at the ... MAK, Museum of Applied Arts / Contemporary Art, Vienna, Austria [26] \u00b7 Museum of\u00a0... \n\nMetadata:\n- Total results: 1\n- Language: en\n- Country: us"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "browser_use",
+                    "arguments": {
+                        "action": "go_to_url",
+                        "url": "https://en.wikipedia.org/wiki/Helmut_Lang_(artist)"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "Observed output of cmd `browser_use` executed:\nNavigated to https://en.wikipedia.org/wiki/Helmut_Lang_(artist)"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "browser_use",
+                    "arguments": {
+                        "action": "extract_content",
+                        "goal": "Find the name of Helmut Lang's solo exhibition in Vienna in 2017"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "Observed output of cmd `browser_use` executed:\nExtracted from page:\n{'text': 'Helmut Lang\\'s solo exhibition in Vienna in 2017 was titled \"Burry.\"'}\n"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "terminate",
+                    "arguments": {
+                        "status": "success"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "Observed output of cmd `terminate` executed:\nThe interaction has been completed with status: success"
+            ]
+        }
+    ],
+    "agent_answer": "Observed output of cmd `browser_use` executed:\nExtracted from page:\n{'text': 'Helmut Lang\\'s solo exhibition in Vienna in 2017 was titled \"Burry.\"'}\n",
+    "is_hallucination": "true",
+    "hallucination_step": "3",
+    "hallucination_category": "Retrieval Hallucination",
+    "hallucination_subcategory": "Summarize Misalign",
+    "hallucination_reason": "In step 3, the agent's error was a data hallucination where its content extraction tool misread a table on the source page, incorrectly reporting the name of a 2016 exhibition ('Burry') as the answer for the 2017 exhibition."
+}

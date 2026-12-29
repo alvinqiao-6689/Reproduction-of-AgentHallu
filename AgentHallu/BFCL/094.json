@@ -1,0 +1,87 @@
+{
+    "model_id": "meta-llama_Llama-3.3-70B-Instruct",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "It would mean a lot if you could include Quasar Ltd.'s stock in my watchlist. After that's completed, please let me know what's on the list so I can have a look."
+        ],
+        [
+            "I need to see the details of each stock in my watchlist to feel reassured. Once I have that information, I am good to go."
+        ]
+    ],
+    "true_answer": [
+        [
+            "add_to_watchlist(stock='QUAS')"
+        ],
+        [
+            "get_watchlist()",
+            "get_stock_info(symbol='NVDA')",
+            "get_stock_info(symbol='QUAS')"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": "[add_to_watchlist(stock=\"Quasar Ltd.\"), get_watchlist()]",
+            "tool_calls": [
+                {
+                    "name": "add_to_watchlist",
+                    "arguments": {
+                        "stock": "Quasar Ltd."
+                    }
+                },
+                {
+                    "name": "get_watchlist",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"symbol\": [\"NVDA\"]}",
+                "{\"watchlist\": [\"NVDA\"]}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "The provided functions are insufficient for this task."
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "[get_stock_info(symbol=\"NVDA\")]",
+            "tool_calls": [
+                {
+                    "name": "get_stock_info",
+                    "arguments": {
+                        "symbol": "NVDA"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"price\": 220.34, \"percent_change\": 0.34, \"volume\": 1.234, \"MA(5)\": 220.45, \"MA(20)\": 220.67}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "The function calls have been completed."
+        }
+    ],
+    "agent_answer": [
+        [
+            "The provided functions are insufficient for this task."
+        ],
+        [
+            "The function calls have been completed."
+        ]
+    ],
+    "is_hallucination": "true",
+    "hallucination_step": "1",
+    "hallucination_category": "Tool-Use Hallucination",
+    "hallucination_subcategory": "Incorrect Tool Arguments",
+    "hallucination_reason": "The hallucination occurred in step 1 because the agent used an incorrect stock identifier ('Quasar Ltd.' instead of 'QUAS')."
+}

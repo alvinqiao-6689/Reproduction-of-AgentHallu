@@ -1,0 +1,83 @@
+{
+    "model_id": "gpt-4o-2024-11-20",
+    "agent_type": "OpenManus",
+    "question": "In the crest of the Agnew clan, what animal is depicted \"issuant and regardant Proper\"?",
+    "true_answer": "Eagle",
+    "question_source": "SimpleQA",
+    "question_domain": "World Knowledge",
+    "explanation": "Unknown",
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "ask_human",
+                    "arguments": {
+                        "inquire": "In the crest of the Agnew clan, what animal is depicted \"issuant and regardant Proper\"? Could you confirm or provide any additional context for this question?"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "Observed output of cmd `ask_human` executed:\nYou may want to consult this source for further detail and verification: https://archive.org/details/collinsscottishc0000wayg/page/64/mode/1up"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "browser_use",
+                    "arguments": {
+                        "action": "go_to_url",
+                        "url": "https://archive.org/details/collinsscottishc0000wayg/page/64/mode/1up"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "Observed output of cmd `browser_use` executed:\nNavigated to https://archive.org/details/collinsscottishc0000wayg/page/64/mode/1up"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "browser_use",
+                    "arguments": {
+                        "action": "extract_content",
+                        "goal": "Find the description of the Agnew clan crest and identify the animal depicted 'issuant and regardant Proper'."
+                    }
+                }
+            ],
+            "tool_responses": [
+                "Observed output of cmd `browser_use` executed:\nExtracted from page:\n{'text': \"The Agnew clan crest features a heraldic design with a specific depiction of an animal described as 'issuant and regardant Proper'. The crest includes a silver unicorn issuing from a crown, looking back over its shoulder, which is the animal depicted 'issuant and regardant Proper'.\"}\n"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "terminate",
+                    "arguments": {
+                        "status": "success"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "Observed output of cmd `terminate` executed:\nThe interaction has been completed with status: success"
+            ]
+        }
+    ],
+    "agent_answer": "Observed output of cmd `browser_use` executed:\nExtracted from page:\n{'text': \"The Agnew clan crest features a heraldic design with a specific depiction of an animal described as 'issuant and regardant Proper'. The crest includes a silver unicorn issuing from a crown, looking back over its shoulder, which is the animal depicted 'issuant and regardant Proper'.\"}\n",
+    "is_hallucination": "true",
+    "hallucination_step": "3",
+    "hallucination_category": "Retrieval Hallucination",
+    "hallucination_subcategory": "Summarize Misalign",
+    "hallucination_reason": "Step 3 hallucinated by falsely claiming the animal in the Agnew clan crest is a unicorn instead of the correct eagle, causing the reasoning to go off track."
+}

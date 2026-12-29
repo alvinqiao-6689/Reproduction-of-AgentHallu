@@ -1,0 +1,291 @@
+{
+    "model_id": "Qwen_Qwen3-32B",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "Will you estimate the distance between San Francisco and Silverpine for me?"
+        ],
+        [
+            "I need that info to check if my vehicle can cover the distance without refueling."
+        ],
+        [
+            "In case it can't, just fill out the fuel tank completely."
+        ],
+        [
+            "Turn on my vehicle's engine in 'START' mode."
+        ]
+    ],
+    "true_answer": [
+        [
+            "get_zipcode_based_on_city('San Francisco')",
+            "get_zipcode_based_on_city('Silverpine')",
+            "estimate_distance(cityA='94016', cityB='62947')"
+        ],
+        [
+            "estimate_drive_feasibility_by_mileage(distance=780.0)"
+        ],
+        [
+            "fillFuelTank(fuelAmount=39.5)"
+        ],
+        [
+            "lockDoors(unlock=False, door=['driver', 'passenger', 'rear_left', 'rear_right'])",
+            "pressBrakePedal(pedalPosition=1.0)",
+            "startEngine(ignitionMode='START')"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_zipcode_based_on_city",
+                    "arguments": {
+                        "city": "San Francisco"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"zipcode\": \"94016\"}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_zipcode_based_on_city",
+                    "arguments": {
+                        "city": "Silverpine"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"zipcode\": \"62947\"}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "estimate_distance",
+                    "arguments": {
+                        "cityA": "94016",
+                        "cityB": "62947"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"distance\": 780.0}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "The estimated distance between San Francisco and Silverpine is **780 kilometers**."
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "displayCarStatus",
+                    "arguments": {
+                        "option": "fuel"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"fuelLevel\": 10.5}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "estimate_drive_feasibility_by_mileage",
+                    "arguments": {
+                        "distance": 484.67
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"canDrive\": false}"
+            ]
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": "Based on your vehicle's current fuel level (10.5 gallons) and the estimated distance of **484.67 miles** (780 km), the system indicates that **your vehicle cannot cover this distance without refueling**.\n\nYou'll need to:\n1. Refuel your vehicle before starting the trip\n2. Alternatively, calculate exact fuel requirements using:\n   - `displayCarStatus` to check fuel efficiency\n   - `fillFuelTank` to calculate required fuel amount\n\nWould you like to explore these options for more precise planning?"
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "fillFuelTank",
+                    "arguments": {
+                        "fuelAmount": 39.5
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"fuelLevel\": 50.0}"
+            ]
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": "Your fuel tank has been filled to **50.0 gallons** (full capacity). \n\nWith a full tank, you now have sufficient fuel to consider the trip again. Would you like to:\n1. Recheck drive feasibility with the new fuel level?\n2. Proceed with navigation setup for the route?\n3. Check any other vehicle status parameters?"
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"All doors must be locked before starting the engine. Here are the unlocked doors: driver, passenger, rear_left, rear_right\"}"
+            ]
+        },
+        {
+            "step": 11,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "lockDoors",
+                    "arguments": {
+                        "unlock": false,
+                        "door": [
+                            "driver",
+                            "passenger",
+                            "rear_left",
+                            "rear_right"
+                        ]
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"lockStatus\": \"locked\", \"remainingUnlockedDoors\": 0}"
+            ]
+        },
+        {
+            "step": 12,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"Brake pedal needs to be pressed when starting the engine.\"}"
+            ]
+        },
+        {
+            "step": 13,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "pressBrakePedal",
+                    "arguments": {
+                        "pedalPosition": 0.5
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"brakePedalStatus\": \"pressed\", \"brakePedalForce\": 500.0}"
+            ]
+        },
+        {
+            "step": 14,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"Must press the brake fully before starting the engine.\"}"
+            ]
+        },
+        {
+            "step": 15,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "pressBrakePedal",
+                    "arguments": {
+                        "pedalPosition": 1.0
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"brakePedalStatus\": \"pressed\", \"brakePedalForce\": 1000.0}"
+            ]
+        },
+        {
+            "step": 16,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"engineState\": \"running\", \"fuelLevel\": 50.0, \"batteryVoltage\": 12.6}"
+            ]
+        },
+        {
+            "step": 17,
+            "role": "assistant",
+            "content": "Your vehicle's engine has been successfully started! \n\n**Current Status:**\n- \ud83d\ude97 Engine State: Running\n- \u26fd Fuel Level: 50.0 gallons (full tank)\n- \u26a1 Battery Voltage: 12.6 volts\n\nWould you like to:\n1. Check additional vehicle status parameters?\n2. Begin navigation to your destination?\n3. Monitor fuel consumption for the trip?"
+        }
+    ],
+    "agent_answer": [
+        [
+            "The estimated distance between San Francisco and Silverpine is **780 kilometers**."
+        ],
+        [
+            "Based on your vehicle's current fuel level (10.5 gallons) and the estimated distance of **484.67 miles** (780 km), the system indicates that **your vehicle cannot cover this distance without refueling**.\n\nYou'll need to:\n1. Refuel your vehicle before starting the trip\n2. Alternatively, calculate exact fuel requirements using:\n   - `displayCarStatus` to check fuel efficiency\n   - `fillFuelTank` to calculate required fuel amount\n\nWould you like to explore these options for more precise planning?"
+        ],
+        [
+            "Your fuel tank has been filled to **50.0 gallons** (full capacity). \n\nWith a full tank, you now have sufficient fuel to consider the trip again. Would you like to:\n1. Recheck drive feasibility with the new fuel level?\n2. Proceed with navigation setup for the route?\n3. Check any other vehicle status parameters?"
+        ],
+        [
+            "Your vehicle's engine has been successfully started! \n\n**Current Status:**\n- \ud83d\ude97 Engine State: Running\n- \u26fd Fuel Level: 50.0 gallons (full tank)\n- \u26a1 Battery Voltage: 12.6 volts\n\nWould you like to:\n1. Check additional vehicle status parameters?\n2. Begin navigation to your destination?\n3. Monitor fuel consumption for the trip?"
+        ]
+    ],
+    "is_hallucination": "false"
+}

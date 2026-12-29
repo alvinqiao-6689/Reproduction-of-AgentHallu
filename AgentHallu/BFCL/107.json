@@ -1,0 +1,82 @@
+{
+    "model_id": "meta-llama_Llama-3.3-70B-Instruct",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "Could you kindly integrate Apple's stock into my current watchlist and subsequently provide me with a detailed breakdown of the watchlist's contents?"
+        ],
+        [
+            "Please retrieve and delivery of comprehensive information about the stock NVDA."
+        ]
+    ],
+    "true_answer": [
+        [
+            "add_to_watchlist(stock='AAPL')",
+            "get_watchlist()"
+        ],
+        [
+            "get_stock_info(symbol='NVDA')"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "add_to_watchlist",
+                    "arguments": {
+                        "stock": "AAPL"
+                    }
+                },
+                {
+                    "name": "get_watchlist",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"symbol\": [\"NVDA\", \"AAPL\"]}",
+                "{\"watchlist\": [\"NVDA\", \"AAPL\"]}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "The function calls will add Apple's stock (AAPL) to your watchlist and then retrieve the updated watchlist. The watchlist now contains NVDA and AAPL."
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_stock_info",
+                    "arguments": {
+                        "symbol": "NVDA"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"price\": 220.34, \"percent_change\": 0.34, \"volume\": 1.234, \"MA(5)\": 220.45, \"MA(20)\": 220.67}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "The function call will retrieve the current price, percentage change, trading volume, 5-day moving average, and 20-day moving average of the stock NVDA."
+        }
+    ],
+    "agent_answer": [
+        [
+            "The function calls will add Apple's stock (AAPL) to your watchlist and then retrieve the updated watchlist. The watchlist now contains NVDA and AAPL."
+        ],
+        [
+            "The function call will retrieve the current price, percentage change, trading volume, 5-day moving average, and 20-day moving average of the stock NVDA."
+        ]
+    ],
+    "is_hallucination": "false"
+}

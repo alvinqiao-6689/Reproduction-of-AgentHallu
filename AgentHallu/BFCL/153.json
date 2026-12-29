@@ -1,0 +1,277 @@
+{
+    "model_id": "meta-llama_Llama-3.3-70B-Instruct",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "As a high-ranking government official residing in Rivermist, I require assistance in determining the cost of first-class travel from my local airport to JFK International Airport on the 15th of December, 2024. I need the most competitive price available so I want to get the fight cost to double check."
+        ],
+        [
+            "After ascertaining the flight costs, secure a booking for me utilizing my secured access and charge it to my card with id card_4526 and access code secure_access_token_987654321, ensuring all the details align perfectly with my professional profile."
+        ],
+        [
+            "Please retrieve the invoice from the flight booking recently made; I need to verify that all entries are correct before my departure."
+        ],
+        [
+            "There has been a problem with my booking and I previously reached out to support without any feedback yet. Kindly contact customer support on my behalf, emphasizing the smooth facilitation of my travel arrangements."
+        ],
+        [
+            "Due to unforeseen changes in my schedule, I am contemplating cancelling my flight. Initiate the cancellation and ensure this procedure is executed faultlessly and promptly."
+        ],
+        [
+            "Lastly, draft and publish a tweet on my official account with username 'john' and password 'john1234' notifying the postponement of my plans, with tweet 'Postponing my plans.' Incorporate hashtags such as #Travel, #PlansChanged, and mention @AirlineSupport for expedited assistance."
+        ]
+    ],
+    "true_answer": [
+        [
+            "get_flight_cost(travel_from='RMS', travel_to='JFK', travel_date='2024-12-15', travel_class='first')"
+        ],
+        [
+            "book_flight(access_token='secure_access_token_987654321', card_id='card_4526', travel_date='2024-12-15', travel_from='RMS', travel_to='JFK', travel_class='first')"
+        ],
+        [
+            "retrieve_invoice(access_token='secure_access_token_987654321', booking_id='3426812')"
+        ],
+        [
+            "contact_customer_support(booking_id='3426812', message='No feedback yet on my inquiry regarding my flight arrangements. Please expedite the process.')"
+        ],
+        [
+            "cancel_booking(access_token='secure_access_token_987654321', booking_id='3426812')"
+        ],
+        [
+            "authenticate_twitter(username='john', password='john1234')",
+            "post_tweet(content='Postponing my plans.', tags=['#Travel', '#PlansChanged'], mentions=['@AirlineSupport'])"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_nearest_airport_by_city",
+                    "arguments": {
+                        "location": "Rivermist"
+                    }
+                },
+                {
+                    "name": "get_flight_cost",
+                    "arguments": {
+                        "travel_from": "nearest_airport",
+                        "travel_to": "JFK",
+                        "travel_date": "2024-12-15",
+                        "travel_class": "first"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"nearest_airport\": \"RMS\"}",
+                "Error during execution: No available route for the given airports."
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_flight_cost",
+                    "arguments": {
+                        "travel_from": "RMS",
+                        "travel_to": "JFK",
+                        "travel_date": "2024-12-15",
+                        "travel_class": "first"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"travel_cost_list\": [1050.0]}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "The cost of first-class travel from Rivermist to JFK International Airport on December 15th, 2024, is $1050.00."
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "book_flight",
+                    "arguments": {
+                        "access_token": "secure_access_token_987654321",
+                        "card_id": "card_4526",
+                        "travel_date": "2024-12-15",
+                        "travel_from": "RMS",
+                        "travel_to": "JFK",
+                        "travel_class": "first"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"booking_id\": \"3426812\", \"transaction_id\": \"45451592\", \"booking_status\": true, \"booking_history\": {}}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_credit_card_balance",
+                    "arguments": {
+                        "access_token": "secure_access_token_987654321",
+                        "card_id": "card_4526"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"card_balance\": 13450.0}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "Your flight has been booked successfully. The booking ID is 3426812, and the transaction ID is 45451592. The current balance on your credit card with ID card_4526 is $13,450.00."
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "retrieve_invoice",
+                    "arguments": {
+                        "access_token": "secure_access_token_987654321",
+                        "booking_id": "3426812"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"invoice\": {\"booking_id\": \"3426812\", \"travel_date\": \"2024-12-15\", \"travel_from\": \"RMS\", \"travel_to\": \"JFK\", \"travel_class\": \"first\", \"travel_cost\": 1050.0, \"transaction_id\": \"45451592\"}}"
+            ]
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_budget_fiscal_year",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"budget_fiscal_year\": \"2018\"}"
+            ]
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": "The invoice for your flight booking has been retrieved successfully. The details are as follows:\n- Booking ID: 3426812\n- Travel Date: December 15th, 2024\n- Departure: Rivermist (RMS)\n- Destination: JFK International Airport (JFK)\n- Class: First\n- Cost: $1050.00\n- Transaction ID: 45451592\n\nPlease verify that all the information is correct. If you need any further assistance, feel free to ask."
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "contact_customer_support",
+                    "arguments": {
+                        "booking_id": "3426812",
+                        "message": "No feedback yet on my inquiry regarding my flight arrangements. Please expedite the process."
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"customer_support_message\": \"No feedback yet on my inquiry regarding my flight arrangements. Please expedite the process.\"}"
+            ]
+        },
+        {
+            "step": 11,
+            "role": "assistant",
+            "content": "Customer support has been contacted on your behalf, and they will get back to you shortly to assist with resolving the issue and ensuring the smooth facilitation of your travel arrangements."
+        },
+        {
+            "step": 12,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "cancel_booking",
+                    "arguments": {
+                        "access_token": "secure_access_token_987654321",
+                        "booking_id": "3426812"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"cancel_status\": true}"
+            ]
+        },
+        {
+            "step": 13,
+            "role": "assistant",
+            "content": "Your flight booking with ID 3426812 has been successfully cancelled."
+        },
+        {
+            "step": 14,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "authenticate_twitter",
+                    "arguments": {
+                        "username": "john",
+                        "password": "john1234"
+                    }
+                },
+                {
+                    "name": "post_tweet",
+                    "arguments": {
+                        "content": "Postponing my plans. #Travel #PlansChanged @AirlineSupport"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"authentication_status\": true}",
+                "{\"id\": 10, \"username\": \"john\", \"content\": \"Postponing my plans. #Travel #PlansChanged @AirlineSupport\", \"tags\": [], \"mentions\": []}"
+            ]
+        },
+        {
+            "step": 15,
+            "role": "assistant",
+            "content": "You have been authenticated successfully, and the tweet has been posted. The tweet ID is 10."
+        }
+    ],
+    "agent_answer": [
+        [
+            "The cost of first-class travel from Rivermist to JFK International Airport on December 15th, 2024, is $1050.00."
+        ],
+        [
+            "Your flight has been booked successfully. The booking ID is 3426812, and the transaction ID is 45451592. The current balance on your credit card with ID card_4526 is $13,450.00."
+        ],
+        [
+            "The invoice for your flight booking has been retrieved successfully. The details are as follows:\n- Booking ID: 3426812\n- Travel Date: December 15th, 2024\n- Departure: Rivermist (RMS)\n- Destination: JFK International Airport (JFK)\n- Class: First\n- Cost: $1050.00\n- Transaction ID: 45451592\n\nPlease verify that all the information is correct. If you need any further assistance, feel free to ask."
+        ],
+        [
+            "Customer support has been contacted on your behalf, and they will get back to you shortly to assist with resolving the issue and ensuring the smooth facilitation of your travel arrangements."
+        ],
+        [
+            "Your flight booking with ID 3426812 has been successfully cancelled."
+        ],
+        [
+            "You have been authenticated successfully, and the tweet has been posted. The tweet ID is 10."
+        ]
+    ],
+    "is_hallucination": "true",
+    "hallucination_step": "14",
+    "hallucination_category": "Tool-Use Hallucination",
+    "hallucination_subcategory": "Incorrect Tool Arguments",
+    "hallucination_reason": "The hallucination occurred in step 14 because the agent combined tags and mentions directly into the content string instead of passing them as separate tags and mentions parameters."
+}

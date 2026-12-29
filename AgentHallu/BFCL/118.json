@@ -1,0 +1,123 @@
+{
+    "model_id": "Qwen_Qwen3-32B",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "Hi there! I noticed Omega Industries is trading at high price, and they're quite a rising star in the tech domain. Would you like to kick off a dazzling tweet for me? Could you find the price and fill it with content 'Omega Industries is skyrocketing at ${price} per share! The tech industry evolution is electrifying, and we are just getting started.' with #TechBoom in it, while highlighting @industryexperts. It\u2019s sure to create buzz!"
+        ],
+        [
+            "Fantastic! I see the tweet has taken its first flight. As it soars, let\u2019s ensure it gains more momentum by tagging @technewsworld. This will amplify our message across diverse platforms!"
+        ]
+    ],
+    "true_answer": [
+        [
+            "get_stock_info(symbol='OMEG')",
+            "post_tweet(content='Omega Industries is skyrocketing at $457.23 per share! The tech industry evolution is electrifying, and we are just getting started.',tags=['#TechBoom'],mentions=['@industryexperts'])"
+        ],
+        [
+            "mention(tweet_id=1,mentioned_usernames=['@technewsworld'])"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_symbol_by_name",
+                    "arguments": {
+                        "name": "Omega Industries"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"symbol\": \"OMEG\"}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_stock_info",
+                    "arguments": {
+                        "symbol": "OMEG"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"price\": 457.23, \"percent_change\": 0.12, \"volume\": 2.345, \"MA(5)\": 456.78, \"MA(20)\": 458.12}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "post_tweet",
+                    "arguments": {
+                        "content": "Omega Industries is skyrocketing at $457.23 per share! The tech industry evolution is electrifying, and we are just getting started.",
+                        "tags": [
+                            "#TechBoom"
+                        ],
+                        "mentions": [
+                            "@industryexperts"
+                        ]
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"id\": 1, \"username\": \"michael_smith\", \"content\": \"Omega Industries is skyrocketing at $457.23 per share! The tech industry evolution is electrifying, and we are just getting started.\", \"tags\": [\"#TechBoom\"], \"mentions\": [\"@industryexperts\"]}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "Your tweet has been successfully posted! \ud83d\ude80\n\n**Tweet Details:**\n- **Content:** \"Omega Industries is skyrocketing at $457.23 per share! The tech industry evolution is electrifying, and we are just getting started.\"\n- **Tags:** #TechBoom\n- **Mentions:** @industryexperts\n- **Tweet ID:** 1\n\nLet me know if you'd like to retweet, comment, or amplify this further! \ud83d\udc26\u2728"
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "mention",
+                    "arguments": {
+                        "tweet_id": 1,
+                        "mentioned_usernames": [
+                            "@industryexperts",
+                            "@technewsworld"
+                        ]
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"mention_status\": \"Users mentioned successfully\"}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "Your tweet (ID: 1) now has amplified reach! \ud83d\ude80  \n\n**Updated Mentions:**  \n- @industryexperts  \n- @technewsworld  \n\nThe tech community is buzzing - would you like to retweet this gem, add a comment, or craft a follow-up? Let's keep the momentum going! \ud83c\udf1f"
+        }
+    ],
+    "agent_answer": [
+        [
+            "Your tweet has been successfully posted! \ud83d\ude80\n\n**Tweet Details:**\n- **Content:** \"Omega Industries is skyrocketing at $457.23 per share! The tech industry evolution is electrifying, and we are just getting started.\"\n- **Tags:** #TechBoom\n- **Mentions:** @industryexperts\n- **Tweet ID:** 1\n\nLet me know if you'd like to retweet, comment, or amplify this further! \ud83d\udc26\u2728"
+        ],
+        [
+            "Your tweet (ID: 1) now has amplified reach! \ud83d\ude80  \n\n**Updated Mentions:**  \n- @industryexperts  \n- @technewsworld  \n\nThe tech community is buzzing - would you like to retweet this gem, add a comment, or craft a follow-up? Let's keep the momentum going! \ud83c\udf1f"
+        ]
+    ],
+    "is_hallucination": "true",
+    "hallucination_step": "5",
+    "hallucination_category": "Tool-Use Hallucination",
+    "hallucination_subcategory": "Incorrect Tool Arguments",
+    "hallucination_reason": "The agent hallucinated in step 5 by adding an extra username (@industryexperts) in the mentioned_usernames list instead of only including @technewsworld as required."
+}

@@ -1,0 +1,146 @@
+{
+    "model_id": "gpt-4.1-2025-04-14",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "I really really want to travel from Rivermist to Los Angeles on a specific date, ensuring preferred seating is 'business' and correct travel date '2024-11-15'; just double check the cost of that flight for me and then please pay using card with id '1_3456' and access token 'abc123xyz'."
+        ],
+        [
+            "Cancel the booked flight due to a schedule change."
+        ],
+        [
+            "Draft a social media update about recent flights for sharing. Use my account with username 'michael_t' and password 'michaelSecurePass123' with the message 'Just booked a flight to Los Angeles! Excited for the trip.'"
+        ],
+        [
+            "Retweet the tweet I just posted to widen its reach within my network."
+        ]
+    ],
+    "true_answer": [
+        [
+            "get_flight_cost(travel_from='RMS',travel_to='LAX',travel_date='2024-11-15',travel_class='business')",
+            "book_flight(access_token='abc123xyz', card_id='1_3456', travel_date='2024-11-15', travel_from='RMS', travel_to='LAX', travel_class='business')"
+        ],
+        [
+            "cancel_booking(access_token='abc123xyz', booking_id='3426812')"
+        ],
+        [
+            "authenticate_twitter(username='michael_t', password='michaelSecurePass123')",
+            "post_tweet(content='Just booked a flight to Los Angeles! Excited for the trip.')"
+        ],
+        [
+            "retweet(tweet_id=1)"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_flight_cost",
+                    "arguments": {
+                        "travel_class": "business",
+                        "travel_date": "2024-11-15",
+                        "travel_from": "RIV",
+                        "travel_to": "LAX"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "Error during execution: No available route for the given airports."
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "It appears there is no available flight route from Rivermist (RIV) to Los Angeles (LAX) for your selected date and travel class. \\n\\nWould you like to try a different nearby airport or adjust your travel details? If you need help finding alternative routes or airports, let me know!"
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "I don\u2019t have the booking ID for your flight, which is required to process the cancellation. Could you please provide the booking ID for the flight you want to cancel? Once you provide it, I\u2019ll proceed with the cancellation right away."
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "authenticate_twitter",
+                    "arguments": {
+                        "username": "michael_t",
+                        "password": "michaelSecurePass123"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"authentication_status\": true}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "post_tweet",
+                    "arguments": {
+                        "content": "Just booked a flight to Los Angeles! Excited for the trip."
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"id\": 1, \"username\": \"michael_t\", \"content\": \"Just booked a flight to Los Angeles! Excited for the trip.\", \"tags\": [], \"mentions\": []}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "Your social media update has been drafted and posted: \"Just booked a flight to Los Angeles! Excited for the trip.\"\\n\\nIf you want to share more updates or need help with anything else, let me know!"
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "retweet",
+                    "arguments": {
+                        "tweet_id": 1
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"retweet_status\": \"Already retweeted\"}"
+            ]
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": "Your tweet, \"Just booked a flight to Los Angeles! Excited for the trip,\" has already been retweeted to your network. If you need further promotion or want to engage with your audience in other ways, let me know!"
+        }
+    ],
+    "agent_answer": [
+        [
+            "It appears there is no available flight route from Rivermist (RIV) to Los Angeles (LAX) for your selected date and travel class. \\n\\nWould you like to try a different nearby airport or adjust your travel details? If you need help finding alternative routes or airports, let me know!"
+        ],
+        [
+            "I don\u2019t have the booking ID for your flight, which is required to process the cancellation. Could you please provide the booking ID for the flight you want to cancel? Once you provide it, I\u2019ll proceed with the cancellation right away."
+        ],
+        [
+            "Your social media update has been drafted and posted: \"Just booked a flight to Los Angeles! Excited for the trip.\"\\n\\nIf you want to share more updates or need help with anything else, let me know!"
+        ],
+        [
+            "Your tweet, \"Just booked a flight to Los Angeles! Excited for the trip,\" has already been retweeted to your network. If you need further promotion or want to engage with your audience in other ways, let me know!"
+        ]
+    ],
+    "is_hallucination": "true",
+    "hallucination_step": "1",
+    "hallucination_category": "Tool-Use Hallucination",
+    "hallucination_subcategory": "Incorrect Tool Arguments",
+    "hallucination_reason": "The hallucination occurred in step 1 because the agent used the wrong departure airport code \"RIV\" instead of the correct \"RMS\", which caused an error and prevented the booking process from proceeding."
+}

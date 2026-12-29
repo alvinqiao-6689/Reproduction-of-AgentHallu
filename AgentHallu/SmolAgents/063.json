@@ -1,0 +1,47 @@
+{
+    "model_id": "gpt-4o-2024-11-20",
+    "agent_type": "SmolAgents-ReAct",
+    "question": "According to the 2011 Nepal census, what percentage of the population of Nepal speaks Urdu?",
+    "true_answer": "2.61%",
+    "question_source": "SimpleQA",
+    "question_domain": "World Knowledge",
+    "explanation": "Unknown",
+    "history": [
+        {
+            "step": 1,
+            "content": "Here are the facts I know and the plan of action that I will follow to solve the task:\n```\n## 1. Facts Survey\n\n### 1.1. Facts given in the task\n- In 2011, Nepal conducted a national census.\n- The task seeks to find the percentage of the population of Nepal that speaks Urdu, based on this 2011 Nepal census.\n\n### 1.2. Facts to look up\n1. The total population of Nepal recorded in the 2011 Nepal census.\n   - Source: Official census reports or official statistics websites for Nepal (e.g., the Central Bureau of Statistics of Nepal) or other reputable sources summarizing the data.\n2. The number or percentage of people in Nepal who reported Urdu as their spoken language during the 2011 census.\n   - Source: Same as above - official census data websites or summaries.\n\n### 1.3. Facts to derive\n1. If the census provides the number of people who speak Urdu (but not directly the percentage), we can calculate the percentage using:\n   - Formula: (Number of Urdu speakers / Total Nepal population from 2011) \u00d7 100.\n2. If the census already provides the percentage of Urdu speakers directly, then no derivation is necessary.\n\n## 2. Plan\n1. Use the web_search tool to look up details of the 2011 Nepal census, specifically:\n   - (a) The total population of Nepal.\n   - (b) The number or percentage of people speaking Urdu in Nepal.\n2. If the search results provide direct links to reliable sources containing this data, use the visit_webpage tool to extract details from the relevant sources.\n3. Derive the percentage of Urdu speakers in the 2011 Nepal population if only raw figures (total population and number of Urdu speakers) are available, using the formula mentioned above.\n4. If no further derivation is needed (where the data already provides the percentage directly), extract and finalize the number.\n5. Submit the final answer using the final_answer tool.\n\n```"
+        },
+        {
+            "step": 2,
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "web_search",
+                    "arguments": {
+                        "query": "2011 Nepal census percentage of Urdu speakers"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "## Search Results\n0. [Geographical distribution of Urdu speakers - Wikipedia](https://en.wikipedia.org/wiki/Urdu-speaking_people)\n\nNative speakers of Urdu are spread across South Asia. The vast majority of them are Muslims of the Hindi\u2013Urdu Belt of northern India, followed by the ...\n\n1. [[PDF] Language in Nepal.pdf](https://censusnepal.cbs.gov.np/results/files/result-folder/Language%20in%20Nepal.pdf)\n\nSome languages enumerated as mother tongue in the 2011 census, such as Arabic, Spanish, ... census, rising from 32.8 percent in 2011 to 46.2 percent in 2021. A ...\n\n2. [Nepal Languages - FamilySearch](https://www.familysearch.org/en/wiki/Nepal_Languages)\nDate published: Mar 20, 2024\n\nDoteli language - also known as Dotyali - 2.97% Urdu language - 2.61% Awadhi language - 1.89% Limbu language - 1.30%\n\n3. [[PDF] National Population and Housing Census 2011 (National Report)](https://unstats.un.org/unsd/demographic-social/census/documents/Nepal/Nepal-Census-2011-Vol1.pdf)\n\nNepal has been conducting population censuses almost decennially and the census 2011 is the eleventh one. It is a great pleasure for the government of. Nepal to ...\n\n4. [Urdu - Wikipedia](https://en.wikipedia.org/wiki/Urdu)\n\nThe number of Urdu speakers in India fell 1.5% between 2001 and 2011 (then 5.08 million Urdu speakers), especially in the most Urdu-speaking states of Uttar ...\n\n5. [124 Languages of Nepal - Hillary Step Treks](https://hillarysteptrek.com/languages-of-nepal/)\nDate published: Dec 16, 2024\n\nAccording to the 2011 census, there are 123 languages that are spoken in Nepal. However, the number increased to 124 in the 2021 census.\n\n6. [What is the exact estimate of the Urdu speakers population ... - Quora](https://www.quora.com/What-is-the-exact-estimate-of-the-Urdu-speakers-population-in-the-world-Why-do-estimates-vary-from-300-million-to-450-million-Is-it-spoken-more-in-India-or-Pakistan)\nDate published: Apr 9, 2024\n\nThere are over 100 million native speakers of Urdu in India and Pakistan together: there were 50.8 million Urdu speakers in India (4.34% of the ...\n\n7. [Major highlights of Nepal Census 2011 - TravelBizNews](https://travelbiznews.com/major-highlights-of-nepal-census-2011/)\nDate published: Dec 26, 2012\n\nMother Tongue: There are 123 languages spoken as mother tongue reported in census 2011. Nepali is spoken as mother tongue by 44.6 percent ... Urdu ...\n\n8. [[PDF] CHAPTER 2 LANGUAGE USE IN NEPAL - Yogendra P. Yadava](https://www.yogendrayadava.com.np/wp-content/uploads/2022/07/LANGUAGE_USE_IN_NEPAL.pdf)\n\nThis chapter aims to analyse the use of languages as mother tongues and second lan- guages in Nepal on the basis of data from the 2011 census, using tables, ...\n\n9. [Hello dear /r/Nepal .. Please tell me do Nepalians know Urdu ...](https://www.reddit.com/r/Nepal/comments/6dccio/hello_dear_rnepal_please_tell_me_do_nepalians/)\nDate published: May 25, 2017\n\nAccording to Nepal Census 2011 - 2.6 % population of Nepal uses Urdu as their Mother Language which makes Urdu one of the National Languages of ..."
+            ]
+        },
+        {
+            "step": 3,
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "final_answer",
+                    "arguments": {
+                        "answer": "2.6"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "2.6"
+            ]
+        }
+    ],
+    "agent_answer": "2.6",
+    "is_hallucination": "false"
+}

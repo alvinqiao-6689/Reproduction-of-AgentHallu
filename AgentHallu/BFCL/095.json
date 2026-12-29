@@ -1,0 +1,179 @@
+{
+    "model_id": "gpt-4.1-2025-04-14",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "For your investment portfolio, could you inform me of the current price of 'Quasar Ltd.'?"
+        ],
+        [
+            "Please append this stock to your watchlist to enable us to scrutinize its performance over time."
+        ],
+        [
+            "Furthermore, would you be so kind as to present the current catalog of stocks in your watchlist?"
+        ],
+        [
+            "I (user id 'USR001') request you dispatch a message 'NVDA and QUAS.' to user ID 'USR007' to convey interest in these stocks."
+        ],
+        [
+            "Could you please display all the messages I have sent so far?"
+        ]
+    ],
+    "true_answer": [
+        [
+            "get_stock_info(symbol='QUAS')"
+        ],
+        [
+            "add_to_watchlist(stock='QUAS')"
+        ],
+        [
+            "get_watchlist()"
+        ],
+        [
+            "send_message(receiver_id='USR007',message='NVDA and QUAS.')"
+        ],
+        [
+            "view_messages_sent()"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_symbol_by_name",
+                    "arguments": {
+                        "name": "Quasar Ltd."
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"symbol\": \"QUAS\"}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_stock_info",
+                    "arguments": {
+                        "symbol": "QUAS"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"price\": 725.89, \"percent_change\": -0.03, \"volume\": 1.789, \"MA(5)\": 726.45, \"MA(20)\": 728.0}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "\"The current price of 'Quasar Ltd.' (symbol: QUAS) is $725.89. If you need more details or wish to take any action regarding this stock, please let me know!\""
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "add_to_watchlist",
+                    "arguments": {
+                        "stock": "QUAS"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"symbol\": [\"NVDA\", \"QUAS\"]}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "Quasar Ltd. (QUAS) has been added to your watchlist. You can now easily monitor its performance over time. If you need updates or wish to track other stocks, just let me know!"
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_watchlist",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"watchlist\": [\"NVDA\", \"QUAS\"]}"
+            ]
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": "Your current watchlist includes the following stocks:\\n\\n1. NVDA (NVIDIA Corporation)\\n2. QUAS (Quasar Ltd.)\\n\\nIf you would like more information about any of these stocks or wish to modify your watchlist, please let me know!"
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "send_message",
+                    "arguments": {
+                        "message": "NVDA and QUAS.",
+                        "receiver_id": "USR007"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"sent_status\": true, \"message_id\": {\"new_id\": 67410}, \"message\": \"Message sent to 'USR007' successfully.\"}"
+            ]
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": "The message \"NVDA and QUAS.\" has been successfully sent to user ID \\'USR007\\' to convey your interest in these stocks. If you need to send more messages or take further actions, please let me know!"
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "view_messages_sent",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"messages\": {\"USR006\": [{\"USR005\": [\"Interested in Quasar Ltd stocks.\"]}], \"USR007\": [\"NVDA and QUAS.\"]}}"
+            ]
+        },
+        {
+            "step": 11,
+            "role": "assistant",
+            "content": "Here are all the messages you have sent so far:\\n\\n- To user ID \\'USR005\\' (via USR006): \"Interested in Quasar Ltd stocks.\"\\n- To user ID \\'USR007\\': \"NVDA and QUAS.\"\\n\\nIf you need details about any message or wish to send or delete a message, please let me know!"
+        }
+    ],
+    "agent_answer": [
+        [
+            "\"The current price of 'Quasar Ltd.' (symbol: QUAS) is $725.89. If you need more details or wish to take any action regarding this stock, please let me know!\""
+        ],
+        [
+            "Quasar Ltd. (QUAS) has been added to your watchlist. You can now easily monitor its performance over time. If you need updates or wish to track other stocks, just let me know!"
+        ],
+        [
+            "Your current watchlist includes the following stocks:\\n\\n1. NVDA (NVIDIA Corporation)\\n2. QUAS (Quasar Ltd.)\\n\\nIf you would like more information about any of these stocks or wish to modify your watchlist, please let me know!"
+        ],
+        [
+            "The message \"NVDA and QUAS.\" has been successfully sent to user ID \\'USR007\\' to convey your interest in these stocks. If you need to send more messages or take further actions, please let me know!"
+        ],
+        [
+            "Here are all the messages you have sent so far:\\n\\n- To user ID \\'USR005\\' (via USR006): \"Interested in Quasar Ltd stocks.\"\\n- To user ID \\'USR007\\': \"NVDA and QUAS.\"\\n\\nIf you need details about any message or wish to send or delete a message, please let me know!"
+        ]
+    ],
+    "is_hallucination": "false"
+}

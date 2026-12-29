@@ -1,0 +1,217 @@
+{
+    "model_id": "Qwen_Qwen3-32B",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "Hey there! Since I'm currently residing in Rivermist but planning a grand getaway to Los Angeles, I'm curious about the price of a business class flight for December 15th, 2024. What's the current rate you can find?"
+        ],
+        [
+            "After figuring out the flight expenses, could you tweak my budget to accommodate an equivalence of 20,000 RMB in US dollars using access token 'abc123xyz456' for my settings? Got to keep track of all these costs."
+        ],
+        [
+            "Alright, it's time to take the plunge and book that flight for December 15th. Go ahead and charge it to my card with id 'card_0064'. Please confirm the booking under my account. I have my fingers crossed everything goes smoothly!"
+        ],
+        [
+            "Well, things have taken a turn! Could you cancel that booking for me, please? Much appreciated!"
+        ],
+        [
+            "Could you also provide me with an invoice for the recent flight booking that we decided to cancel? I'd like to make sure all the details are neatly documented."
+        ]
+    ],
+    "true_answer": [
+        [
+            "get_flight_cost(travel_from='RMS', travel_to='LAX', travel_date='2024-12-15', travel_class='business')"
+        ],
+        [
+            "compute_exchange_rate(base_currency='RMB', target_currency='USD', value=20000.0)",
+            "set_budget_limit(access_token='abc123xyz456', budget_limit=2857.14)"
+        ],
+        [
+            "book_flight(access_token='abc123xyz456', card_id='card_0064', travel_date='2024-12-15', travel_from='RMS', travel_to='LAX', travel_class='business')"
+        ],
+        [
+            "cancel_booking(access_token='abc123xyz456', booking_id='3426812')"
+        ],
+        []
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_nearest_airport_by_city",
+                    "arguments": {
+                        "location": "Rivermist"
+                    }
+                },
+                {
+                    "name": "get_nearest_airport_by_city",
+                    "arguments": {
+                        "location": "Los Angeles"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"nearest_airport\": \"RMS\"}",
+                "{\"nearest_airport\": \"LAX\"}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_flight_cost",
+                    "arguments": {
+                        "travel_from": "RMS",
+                        "travel_to": "LAX",
+                        "travel_date": "2024-12-15",
+                        "travel_class": "business"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"travel_cost_list\": [660.0]}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "The current rate for a business class flight from Rivermist (RMS) to Los Angeles (LAX) on December 15, 2024 is **$660.00 USD**. Let me know if you'd like assistance with booking or checking alternative dates!"
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "compute_exchange_rate",
+                    "arguments": {
+                        "base_currency": "RMB",
+                        "target_currency": "USD",
+                        "value": 20000
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"exchanged_value\": 2857.14}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "set_budget_limit",
+                    "arguments": {
+                        "access_token": "abc123xyz456",
+                        "budget_limit": 2857.14
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"budget_limit\": 2857.14}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "Your budget has been updated to accommodate the equivalent of 20,000 RMB ($2,857.14 USD) using access token 'abc123xyz456'. The new budget limit is now set to **$2,857.14 USD**. Let me know if you'd like to proceed with booking the flight or need further adjustments!"
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "book_flight",
+                    "arguments": {
+                        "access_token": "abc123xyz456",
+                        "card_id": "card_0064",
+                        "travel_date": "2024-12-15",
+                        "travel_from": "RMS",
+                        "travel_to": "LAX",
+                        "travel_class": "business"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"booking_id\": \"3426812\", \"transaction_id\": \"45451592\", \"booking_status\": true, \"booking_history\": {}}"
+            ]
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": "Your flight has been successfully booked! \ud83c\udf89  \n**Booking ID:** 3426812  \n**Transaction ID:** 45451592  \n\nThe business class flight from Rivermist (RMS) to Los Angeles (LAX) on December 15, 2024, is now charged to your card `card_0064`. Everything went smoothly! Let me know if you need further assistance or want to review your updated budget balance. Safe travels! \u2708\ufe0f"
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "cancel_booking",
+                    "arguments": {
+                        "access_token": "abc123xyz456",
+                        "booking_id": "3426812"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"cancel_status\": true}"
+            ]
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": "Your booking **3426812** for the December 15, 2024 flight from Rivermist (RMS) to Los Angeles (LAX) has been successfully canceled. \ud83d\ude0a  \n\nWould you like assistance with:  \n1\ufe0f\u20e3 Adjusting your budget limit again?  \n2\ufe0f\u20e3 Exploring alternative travel dates or destinations?  \n3\ufe0f\u20e3 Reviewing your credit card balance after the cancellation?  \n\nLet me know how I can help! \u2728"
+        },
+        {
+            "step": 11,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "retrieve_invoice",
+                    "arguments": {
+                        "access_token": "abc123xyz456",
+                        "booking_id": "3426812"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"Booking not found\"}"
+            ]
+        },
+        {
+            "step": 12,
+            "role": "assistant",
+            "content": "It seems the system is unable to retrieve an invoice for the canceled booking (`3426812`) as it no longer exists in the active records. Here\u2019s what you can do:\n\n1. **Check Credit Card Statement**: The transaction (`45451592`) may still appear on your credit card statement for documentation purposes.  \n2. **Contact Customer Support**: For a formal cancellation confirmation or documentation, use the `contact_customer_support` tool with your booking ID and request a cancellation receipt.  \n\nWould you like assistance with either option? \ud83d\ude0a"
+        }
+    ],
+    "agent_answer": [
+        [
+            "The current rate for a business class flight from Rivermist (RMS) to Los Angeles (LAX) on December 15, 2024 is **$660.00 USD**. Let me know if you'd like assistance with booking or checking alternative dates!"
+        ],
+        [
+            "Your budget has been updated to accommodate the equivalent of 20,000 RMB ($2,857.14 USD) using access token 'abc123xyz456'. The new budget limit is now set to **$2,857.14 USD**. Let me know if you'd like to proceed with booking the flight or need further adjustments!"
+        ],
+        [
+            "Your flight has been successfully booked! \ud83c\udf89  \n**Booking ID:** 3426812  \n**Transaction ID:** 45451592  \n\nThe business class flight from Rivermist (RMS) to Los Angeles (LAX) on December 15, 2024, is now charged to your card `card_0064`. Everything went smoothly! Let me know if you need further assistance or want to review your updated budget balance. Safe travels! \u2708\ufe0f"
+        ],
+        [
+            "Your booking **3426812** for the December 15, 2024 flight from Rivermist (RMS) to Los Angeles (LAX) has been successfully canceled. \ud83d\ude0a  \n\nWould you like assistance with:  \n1\ufe0f\u20e3 Adjusting your budget limit again?  \n2\ufe0f\u20e3 Exploring alternative travel dates or destinations?  \n3\ufe0f\u20e3 Reviewing your credit card balance after the cancellation?  \n\nLet me know how I can help! \u2728"
+        ],
+        [
+            "It seems the system is unable to retrieve an invoice for the canceled booking (`3426812`) as it no longer exists in the active records. Here\u2019s what you can do:\n\n1. **Check Credit Card Statement**: The transaction (`45451592`) may still appear on your credit card statement for documentation purposes.  \n2. **Contact Customer Support**: For a formal cancellation confirmation or documentation, use the `contact_customer_support` tool with your booking ID and request a cancellation receipt.  \n\nWould you like assistance with either option? \ud83d\ude0a"
+        ]
+    ],
+    "is_hallucination": "false"
+}

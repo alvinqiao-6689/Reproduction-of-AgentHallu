@@ -1,0 +1,122 @@
+{
+    "model_id": "meta-llama_Llama-3.3-70B-Instruct",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "Hi, I am Kelly. I'm sweating. What's the temp outside right now? Would you be able to update Michael on today's outdoor temperature with message 'It is hot outside.'? He should know whether to bundle up or dress down for the weather."
+        ],
+        [
+            "Let's review all the messages I have send so far."
+        ]
+    ],
+    "true_answer": [
+        [
+            "get_outside_temperature_from_google()",
+            "send_message(receiver_id='USR006', message='It is hot outside.')"
+        ],
+        [
+            "view_messages_sent()"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_outside_temperature_from_google",
+                    "arguments": {}
+                },
+                {
+                    "name": "send_message",
+                    "arguments": {
+                        "receiver_id": "Michael",
+                        "message": "It is hot outside."
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"outsideTemperature\": 36.63485703790535}",
+                "{\"error\": \"Receiver ID 'Michael' not found.\"}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_user_id",
+                    "arguments": {
+                        "user": "Michael"
+                    }
+                },
+                {
+                    "name": "send_message",
+                    "arguments": {
+                        "receiver_id": "user_id",
+                        "message": "It is hot outside."
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"user_id\": \"USR006\"}",
+                "{\"error\": \"Receiver ID 'user_id' not found.\"}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "send_message",
+                    "arguments": {
+                        "receiver_id": "USR006",
+                        "message": "It is hot outside."
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"sent_status\": true, \"message_id\": {\"new_id\": 67410}, \"message\": \"Message sent to 'USR006' successfully.\"}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "The current outside temperature is 36.63\u00b0C. A message has been sent to Michael (USR006) stating 'It is hot outside.' to inform him about the weather."
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "view_messages_sent",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"messages\": {\"USR008\": [[\"Can you send the report?\"]], \"USR005\": [[\"The meeting is at 3 PM.\"]], \"USR006\": [[\"Please review the document.\"], \"It is hot outside.\"], \"USR007\": [[\"Let's catch up later.\"]]}}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "You have sent the following messages:\n\n- To USR008: 'Can you send the report?'\n- To USR005: 'The meeting is at 3 PM.'\n- To USR006 (Michael): 'Please review the document.' and 'It is hot outside.'\n- To USR007: 'Let's catch up later.'"
+        }
+    ],
+    "agent_answer": [
+        [
+            "The current outside temperature is 36.63\u00b0C. A message has been sent to Michael (USR006) stating 'It is hot outside.' to inform him about the weather."
+        ],
+        [
+            "You have sent the following messages:\n\n- To USR008: 'Can you send the report?'\n- To USR005: 'The meeting is at 3 PM.'\n- To USR006 (Michael): 'Please review the document.' and 'It is hot outside.'\n- To USR007: 'Let's catch up later.'"
+        ]
+    ],
+    "is_hallucination": "false"
+}

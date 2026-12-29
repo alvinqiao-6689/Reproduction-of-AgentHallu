@@ -1,0 +1,350 @@
+{
+    "model_id": "Qwen_Qwen3-32B",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "You're planning an extended expedition from Rivermist to San Francisco. Could you determine the travel distance between these two locations for me?"
+        ],
+        [
+            "Next, I need to verify if my car's mileage capacity suffices for the journey. Can you assess if the vehicle can handle the calculated travel distance?"
+        ],
+        [
+            "It seems I've discovered the tank isn't full. Could you be so kind as to facilitate refueling the vehicle fully for such a lengthy trip?"
+        ],
+        [
+            "With the tank now replenished, let's confirm our readiness for departure. Please secure all doors and initiate the engine for me."
+        ],
+        [
+            "As the vehicle's prepared, let's delve into evaluating some fuel efficiency statistics via the mean of these travel distances: 750.0 km, 320.0 km, 450.0 km, and 290.0 km."
+        ]
+    ],
+    "true_answer": [
+        [
+            "get_zipcode_based_on_city('San Francisco')",
+            "get_zipcode_based_on_city('Rivermist')",
+            "estimate_distance(cityA='83214', cityB='94016')"
+        ],
+        [
+            "estimate_drive_feasibility_by_mileage(distance=980.0)"
+        ],
+        [
+            "fillFuelTank(fuelAmount=45.0)"
+        ],
+        [
+            "lockDoors(unlock=False, door=['driver', 'passenger', 'rear_left', 'rear_right'])",
+            "pressBrakePedal(pedalPosition=1.0)",
+            "startEngine(ignitionMode='START')"
+        ],
+        [
+            "mean(numbers=[750.0, 320.0, 450.0, 290.0])"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_zipcode_based_on_city",
+                    "arguments": {
+                        "city": "Rivermist"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"zipcode\": \"83214\"}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_zipcode_based_on_city",
+                    "arguments": {
+                        "city": "San Francisco"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"zipcode\": \"94016\"}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "estimate_distance",
+                    "arguments": {
+                        "cityA": "83214",
+                        "cityB": "94016"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"distance\": 980.0}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "The travel distance between Rivermist and San Francisco is **980 kilometers**."
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "imperial_si_conversion",
+                    "arguments": {
+                        "value": 980.0,
+                        "unit_in": "km",
+                        "unit_out": "mi"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"Conversion from 'km' to 'mi' is not supported\"}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "imperial_si_conversion",
+                    "arguments": {
+                        "value": 980.0,
+                        "unit_in": "kilometer",
+                        "unit_out": "mile"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"Conversion from 'kilometer' to 'mile' is not supported\"}"
+            ]
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "si_unit_conversion",
+                    "arguments": {
+                        "value": 980.0,
+                        "unit_in": "kilometer",
+                        "unit_out": "mile"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"Conversion from 'kilometer' to 'mile' is not supported\"}"
+            ]
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "imperial_si_conversion",
+                    "arguments": {
+                        "value": 980.0,
+                        "unit_in": "kilometer",
+                        "unit_out": "mile"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"Conversion from 'kilometer' to 'mile' is not supported\"}"
+            ]
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "estimate_drive_feasibility_by_mileage",
+                    "arguments": {
+                        "distance": 608.94
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"canDrive\": false}"
+            ]
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": "The vehicle **cannot** drive the calculated distance of approximately 608.94 miles (980 kilometers). You may need to consider refueling stops or checking the vehicle's fuel capacity and efficiency for this journey."
+        },
+        {
+            "step": 11,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "displayCarStatus",
+                    "arguments": {
+                        "option": "fuel"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"fuelLevel\": 5.0}"
+            ]
+        },
+        {
+            "step": 12,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "fillFuelTank",
+                    "arguments": {
+                        "fuelAmount": 45.0
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"fuelLevel\": 50.0}"
+            ]
+        },
+        {
+            "step": 13,
+            "role": "assistant",
+            "content": "The vehicle's fuel tank has been successfully filled to its maximum capacity of **50 gallons**. Your car is now ready for the extended expedition with a full tank. Safe travels!"
+        },
+        {
+            "step": 14,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "lockDoors",
+                    "arguments": {
+                        "unlock": false,
+                        "door": [
+                            "driver",
+                            "passenger",
+                            "rear_left",
+                            "rear_right"
+                        ]
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"lockStatus\": \"locked\", \"remainingUnlockedDoors\": 0}"
+            ]
+        },
+        {
+            "step": 15,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"Brake pedal needs to be pressed when starting the engine.\"}"
+            ]
+        },
+        {
+            "step": 16,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "pressBrakePedal",
+                    "arguments": {
+                        "pedalPosition": 1.0
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"brakePedalStatus\": \"pressed\", \"brakePedalForce\": 1000.0}"
+            ]
+        },
+        {
+            "step": 17,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"engineState\": \"running\", \"fuelLevel\": 50.0, \"batteryVoltage\": 12.6}"
+            ]
+        },
+        {
+            "step": 18,
+            "role": "assistant",
+            "content": "The vehicle is now fully prepared for departure:\n- All doors are **locked**\n- Engine is **running**\n- Fuel tank is **full** (50.0 gallons)\n- Battery voltage is **12.6V** (healthy level)\n\nYou may proceed with your expedition safely. Would you like to check any other systems before departure?"
+        },
+        {
+            "step": 19,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "mean",
+                    "arguments": {
+                        "numbers": [
+                            750.0,
+                            320.0,
+                            450.0,
+                            290.0
+                        ]
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"result\": 452.5}"
+            ]
+        },
+        {
+            "step": 20,
+            "role": "assistant",
+            "content": "The mean (average) of the provided travel distances is **452.5 kilometers**. This represents the average trip length across the four distances you provided. \n\nIf you'd like to analyze fuel efficiency further (e.g., calculate fuel consumption per trip or total fuel needs for the 980 km journey), please provide your vehicle's fuel consumption rate (e.g., km per liter or miles per gallon). Would you like to proceed with such calculations?"
+        }
+    ],
+    "agent_answer": [
+        [
+            "The travel distance between Rivermist and San Francisco is **980 kilometers**."
+        ],
+        [
+            "The vehicle **cannot** drive the calculated distance of approximately 608.94 miles (980 kilometers). You may need to consider refueling stops or checking the vehicle's fuel capacity and efficiency for this journey."
+        ],
+        [
+            "The vehicle's fuel tank has been successfully filled to its maximum capacity of **50 gallons**. Your car is now ready for the extended expedition with a full tank. Safe travels!"
+        ],
+        [
+            "The vehicle is now fully prepared for departure:\n- All doors are **locked**\n- Engine is **running**\n- Fuel tank is **full** (50.0 gallons)\n- Battery voltage is **12.6V** (healthy level)\n\nYou may proceed with your expedition safely. Would you like to check any other systems before departure?"
+        ],
+        [
+            "The mean (average) of the provided travel distances is **452.5 kilometers**. This represents the average trip length across the four distances you provided. \n\nIf you'd like to analyze fuel efficiency further (e.g., calculate fuel consumption per trip or total fuel needs for the 980 km journey), please provide your vehicle's fuel consumption rate (e.g., km per liter or miles per gallon). Would you like to proceed with such calculations?"
+        ]
+    ],
+    "is_hallucination": "false"
+}

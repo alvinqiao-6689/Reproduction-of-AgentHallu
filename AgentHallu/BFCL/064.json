@@ -1,0 +1,164 @@
+{
+    "model_id": "meta-llama_Llama-3.3-70B-Instruct",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "I've completed the maintenance on my car and ensured the doors are unlocked. Everything, especially the tires, seems in good condition. Would you kindly assist in securing the remaining doors and initiate the engine in START mode? I want everything primed before I set off."
+        ],
+        [
+            "Also, let's not forget to boast a little online. Could you post an update regarding my impeccable tire condition on Twitter like 'Tire pressure is perfect!'? Don't forget to use the hashtags #CarCare and #TireHealth and be sure to give my friend Mike a mention as well. I think his user handle is 'mike53'."
+        ]
+    ],
+    "true_answer": [
+        [
+            "lockDoors(unlock=False, door=['driver', 'passenger', 'rear_left', 'rear_right'])",
+            "pressBrakePedal(pedalPosition=1.0)",
+            "startEngine(ignitionMode='START')"
+        ],
+        [
+            "post_tweet(content='Tire pressure is perfect!', tags=['#CarCare', '#TireHealth'], mentions=['@mike53'])"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "lockDoors",
+                    "arguments": {
+                        "unlock": false,
+                        "door": [
+                            "passenger",
+                            "rear_left",
+                            "rear_right"
+                        ]
+                    }
+                },
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"lockStatus\": \"locked\", \"remainingUnlockedDoors\": 1}",
+                "{\"error\": \"All doors must be locked before starting the engine. Here are the unlocked doors: driver\"}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "lockDoors",
+                    "arguments": {
+                        "unlock": false,
+                        "door": [
+                            "driver"
+                        ]
+                    }
+                },
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"lockStatus\": \"locked\", \"remainingUnlockedDoors\": 0}",
+                "{\"error\": \"Brake pedal needs to be pressed when starting the engine.\"}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "pressBrakePedal",
+                    "arguments": {
+                        "pedalPosition": 1.0
+                    }
+                },
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"brakePedalStatus\": \"pressed\", \"brakePedalForce\": 1000.0}",
+                "{\"engineState\": \"running\", \"fuelLevel\": 15.5, \"batteryVoltage\": 12.8}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "releaseBrakePedal",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"brakePedalStatus\": \"released\", \"brakePedalForce\": 0.0}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "The doors are now locked, the engine is started, and the brake pedal is released. You're all set to go!"
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "[post_tweet(content='Tire pressure is perfect!', tags=['#CarCare', '#TireHealth'], mentions=['@mike53'])]",
+            "tool_calls": [
+                {
+                    "name": "post_tweet",
+                    "arguments": {
+                        "content": "Tire pressure is perfect!",
+                        "tags": [
+                            "#CarCare",
+                            "#TireHealth"
+                        ],
+                        "mentions": [
+                            "@mike53"
+                        ]
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"id\": 10, \"username\": \"fitness_reader\", \"content\": \"Tire pressure is perfect!\", \"tags\": [\"#CarCare\", \"#TireHealth\"], \"mentions\": [\"@mike53\"]}"
+            ]
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": "Your tweet has been posted."
+        }
+    ],
+    "agent_answer": [
+        [
+            "The doors are now locked, the engine is started, and the brake pedal is released. You're all set to go!"
+        ],
+        [
+            "Your tweet has been posted."
+        ]
+    ],
+    "is_hallucination": "true",
+    "hallucination_step": "4",
+    "hallucination_category": "Tool-Use Hallucination",
+    "hallucination_subcategory": "Unnecessary Tool Call",
+    "hallucination_reason": "The hallucination occurred at step 4, where the agent issued an unnecessary releaseBrakePedal action not in the correct plan, adding an extraneous state change and deviating from the expected sequence."
+}

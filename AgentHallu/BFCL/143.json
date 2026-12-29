@@ -1,0 +1,148 @@
+{
+    "model_id": "meta-llama_Llama-3.3-70B-Instruct",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "How much would a flight from SF to LA even cost? It's probably cheap. That's it, let me just do it. I need to arrange a business class flight for Robert Trenton from San Francisco to Los Angeles on November 25th 2024. The reservation should be made using his travel card with id card_3487 and access code 1293. Following the booking, I have to ensure an invoice is issued to verify the charges."
+        ],
+        [
+            "Robert Trenton wants to convey his satisfaction with his recent flight on Twitter. I need to compose a tweet saying 'Loved my flight journey!' accompanied by the hashtag #TravelDiaries. If you need to log in, here's my username 'john' and password 'john1234'. Afterward, the post should be retweeted from his travel account to maximize visibility among his followers."
+        ]
+    ],
+    "true_answer": [
+        [
+            "get_flight_cost(travel_from='SFO', travel_to='LAX', travel_date='2024-11-25', travel_class='business')",
+            "book_flight(access_token='1293', card_id='card_3487', travel_date='2024-11-25', travel_from='SFO', travel_to='LAX', travel_class='business')",
+            "retrieve_invoice(access_token='1293', booking_id='3426812')"
+        ],
+        [
+            "authenticate_twitter(username='john', password='john1234')",
+            "post_tweet(content='Loved my flight journey!',tags=['#TravelDiaries'])",
+            "retweet(tweet_id=10)"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_flight_cost",
+                    "arguments": {
+                        "travel_from": "SFO",
+                        "travel_to": "LAX",
+                        "travel_date": "2024-11-25",
+                        "travel_class": "business"
+                    }
+                },
+                {
+                    "name": "book_flight",
+                    "arguments": {
+                        "access_token": "1293",
+                        "card_id": "card_3487",
+                        "travel_date": "2024-11-25",
+                        "travel_from": "SFO",
+                        "travel_to": "LAX",
+                        "travel_class": "business"
+                    }
+                },
+                {
+                    "name": "retrieve_invoice",
+                    "arguments": {
+                        "access_token": "1293",
+                        "booking_id": null,
+                        "insurance_id": null
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"travel_cost_list\": [400.0]}",
+                "{\"booking_id\": \"3426812\", \"transaction_id\": \"45451592\", \"booking_status\": true, \"booking_history\": {}}",
+                "{\"error\": \"Booking not found\"}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "retrieve_invoice",
+                    "arguments": {
+                        "access_token": "1293",
+                        "booking_id": "3426812"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"invoice\": {\"booking_id\": \"3426812\", \"travel_date\": \"2024-11-25\", \"travel_from\": \"SFO\", \"travel_to\": \"LAX\", \"travel_class\": \"business\", \"travel_cost\": 400.0, \"transaction_id\": \"45451592\"}}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "The total cost for the business class flight from San Francisco to Los Angeles on November 25th, 2024, is $400.00. The booking ID for the flight is 3426812, and the transaction ID is 45451592. An invoice has been issued to verify the charges."
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "authenticate_twitter",
+                    "arguments": {
+                        "username": "john",
+                        "password": "john1234"
+                    }
+                },
+                {
+                    "name": "post_tweet",
+                    "arguments": {
+                        "content": "Loved my flight journey!",
+                        "tags": [
+                            "#TravelDiaries"
+                        ]
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"authentication_status\": true}",
+                "{\"id\": 10, \"username\": \"john\", \"content\": \"Loved my flight journey!\", \"tags\": [\"#TravelDiaries\"], \"mentions\": []}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "retweet",
+                    "arguments": {
+                        "tweet_id": 10
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"retweet_status\": \"Successfully retweeted\"}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "The tweet 'Loved my flight journey!' with the hashtag #TravelDiaries has been posted and retweeted from Robert Trenton's travel account."
+        }
+    ],
+    "agent_answer": [
+        [
+            "The total cost for the business class flight from San Francisco to Los Angeles on November 25th, 2024, is $400.00. The booking ID for the flight is 3426812, and the transaction ID is 45451592. An invoice has been issued to verify the charges."
+        ],
+        [
+            "The tweet 'Loved my flight journey!' with the hashtag #TravelDiaries has been posted and retweeted from Robert Trenton's travel account."
+        ]
+    ],
+    "is_hallucination": "false"
+}

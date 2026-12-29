@@ -1,0 +1,197 @@
+{
+    "model_id": "Qwen_Qwen3-32B",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "Hey, I was wondering if you could look at my stock watchlist for me? I want to make sure I'm on top of my investments."
+        ],
+        [
+            " Would you mind taking the first one off my watchlist?"
+        ],
+        [
+            "I'm thinking about buying some shares today. Could you help me out by ordering 100 shares of AAPL at the current market price? I don't need the specifics\u2014I'm relying on your expertise!"
+        ],
+        [
+            "I might have bought more shares than I meant to before. Could you tell me the details of my latest order? Just want to be certain everything's correct before I make my next move."
+        ],
+        [
+            "Actually, I think I should cancel that last order. I need to rethink my strategy with all the current market changes happening."
+        ]
+    ],
+    "true_answer": [
+        [
+            "get_watchlist()"
+        ],
+        [
+            "remove_stock_from_watchlist(symbol='NVDA')"
+        ],
+        [
+            "get_stock_info(symbol='AAPL')",
+            "place_order(order_type='Buy',symbol='AAPL',price=227.16,amount=100)"
+        ],
+        [
+            "get_order_details(order_id=12446)"
+        ],
+        [
+            "cancel_order(order_id=12446)"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_watchlist",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"watchlist\": [\"NVDA\", \"TSLA\", \"GOOG\"]}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "Here's your current stock watchlist:\n\n1. **NVDA** - NVIDIA Corporation (AI and GPU technology)\n2. **TSLA** - Tesla, Inc. (Electric vehicles and clean energy)\n3. **GOOG** - Alphabet Inc. (Search engine and tech giant)\n\nWould you like to add/remove any stocks, or get the latest price information for these symbols?"
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "remove_stock_from_watchlist",
+                    "arguments": {
+                        "symbol": "NVDA"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"status\": \"Stock NVDA removed from watchlist successfully.\"}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "I've successfully removed **NVDA** (NVIDIA Corporation) from your watchlist. Your current watchlist now contains:\n\n1. **TSLA** - Tesla, Inc.\n2. **GOOG** - Alphabet Inc.\n\nWould you like to check the latest price information for these remaining stocks, or make any other adjustments to your watchlist?"
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_stock_info",
+                    "arguments": {
+                        "symbol": "AAPL"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"price\": 227.16, \"percent_change\": 0.17, \"volume\": 2.552, \"MA(5)\": 227.11, \"MA(20)\": 227.09}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_account_info",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"account_id\": 98765, \"balance\": 15000.0, \"binding_card\": 1987654321098765}"
+            ]
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": "Your current account balance is **$15,000.00**, but purchasing 100 shares of **AAPL** at the current price of **$227.16/share** would require **$22,716.00**. You do not have sufficient funds to complete this transaction.\n\nWould you like to:\n1. **Fund your account** to cover the shortfall?  \n   (I can help you calculate how much to deposit.)\n2. Adjust the number of shares or stock selection?  \n3. Check your transaction history for recent deposits/withdrawals?  \n\nLet me know how you'd like to proceed!"
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_order_history",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"history\": [12345, \"order_type\"]}"
+            ]
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_order_details",
+                    "arguments": {
+                        "order_id": 12345
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"symbol\": \"AAPL\", \"price\": 210.65, \"num_shares\": 10, \"status\": \"Completed\"}"
+            ]
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": "Here are the details of your latest order:\n\n- **Stock**: AAPL (Apple Inc.)\n- **Price per share**: $210.65\n- **Number of shares**: 10\n- **Order status**: \u2705 Completed\n\nThis means you successfully purchased 10 shares of Apple at $210.65 each. Would you like to:\n1. Adjust your next order (e.g., fewer shares)?\n2. Check your account balance or transaction history?\n3. Get real-time updates on AAPL's price movement?\n\nLet me know how I can assist further!"
+        },
+        {
+            "step": 11,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "cancel_order",
+                    "arguments": {
+                        "order_id": 12345
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"Can't cancel order 12345. Order is already completed.\"}"
+            ]
+        },
+        {
+            "step": 12,
+            "role": "assistant",
+            "content": "The order you're trying to cancel (ID 12345) has already been **completed**, meaning the shares were successfully purchased and the transaction is final. Unfortunately, completed orders cannot be canceled. \n\nWould you like to:\n1. **Sell the 10 AAPL shares** you recently bought?\n2. Review your current **account balance** or **portfolio**?\n3. Adjust your strategy for a **new order**?\n\nLet me know how I can help!"
+        }
+    ],
+    "agent_answer": [
+        [
+            "Here's your current stock watchlist:\n\n1. **NVDA** - NVIDIA Corporation (AI and GPU technology)\n2. **TSLA** - Tesla, Inc. (Electric vehicles and clean energy)\n3. **GOOG** - Alphabet Inc. (Search engine and tech giant)\n\nWould you like to add/remove any stocks, or get the latest price information for these symbols?"
+        ],
+        [
+            "I've successfully removed **NVDA** (NVIDIA Corporation) from your watchlist. Your current watchlist now contains:\n\n1. **TSLA** - Tesla, Inc.\n2. **GOOG** - Alphabet Inc.\n\nWould you like to check the latest price information for these remaining stocks, or make any other adjustments to your watchlist?"
+        ],
+        [
+            "Your current account balance is **$15,000.00**, but purchasing 100 shares of **AAPL** at the current price of **$227.16/share** would require **$22,716.00**. You do not have sufficient funds to complete this transaction.\n\nWould you like to:\n1. **Fund your account** to cover the shortfall?  \n   (I can help you calculate how much to deposit.)\n2. Adjust the number of shares or stock selection?  \n3. Check your transaction history for recent deposits/withdrawals?  \n\nLet me know how you'd like to proceed!"
+        ],
+        [
+            "Here are the details of your latest order:\n\n- **Stock**: AAPL (Apple Inc.)\n- **Price per share**: $210.65\n- **Number of shares**: 10\n- **Order status**: \u2705 Completed\n\nThis means you successfully purchased 10 shares of Apple at $210.65 each. Would you like to:\n1. Adjust your next order (e.g., fewer shares)?\n2. Check your account balance or transaction history?\n3. Get real-time updates on AAPL's price movement?\n\nLet me know how I can assist further!"
+        ],
+        [
+            "The order you're trying to cancel (ID 12345) has already been **completed**, meaning the shares were successfully purchased and the transaction is final. Unfortunately, completed orders cannot be canceled. \n\nWould you like to:\n1. **Sell the 10 AAPL shares** you recently bought?\n2. Review your current **account balance** or **portfolio**?\n3. Adjust your strategy for a **new order**?\n\nLet me know how I can help!"
+        ]
+    ],
+    "is_hallucination": "true",
+    "hallucination_step": "7",
+    "hallucination_category": "Tool-Use Hallucination",
+    "hallucination_subcategory": "Missing Required Call",
+    "hallucination_reason": "The hallucination occurred in step 7 because the agent retrieved account information and reported insufficient funds instead of directly placing the buy order for 100 shares of AAPL at $227.16 as required."
+}

@@ -1,0 +1,121 @@
+{
+    "model_id": "gpt-4.1-2025-04-14",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "I require assistance with my car. Can you kindly ensure that the fuel tank is refilled with precisely 38 liters of petrol? Make sure using 2 decimal digit for gallon amount."
+        ],
+        [
+            "Wonderful, with the fuel tank now adequately replenished, proceed to activate the engine in \"START\" mode. Convey to me the operational status of the engine, the voltage of the battery, the AC speed and the fan speed."
+        ]
+    ],
+    "true_answer": [
+        [
+            "liter_to_gallon(liter=38)",
+            "fillFuelTank(fuelAmount=10.04)"
+        ],
+        [
+            "lockDoors(unlock=False, door=['driver', 'passenger', 'rear_left', 'rear_right'])",
+            "pressBrakePedal(pedalPosition=1.0)",
+            "startEngine(ignitionMode='START')",
+            "displayCarStatus(option='climate')"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "liter_to_gallon",
+                    "arguments": {
+                        "liter": 38
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"gallon\": 10.038536}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "fillFuelTank",
+                    "arguments": {
+                        "fuelAmount": 10.04
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"fuelLevel\": 20.04}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "The fuel tank will be refilled with exactly 38 liters of petrol, which is approximately 10.04 gallons (rounded to two decimal places). The process is now underway. If you need anything else for your car, please let me know!"
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                },
+                {
+                    "name": "displayCarStatus",
+                    "arguments": {
+                        "option": "engine"
+                    }
+                },
+                {
+                    "name": "displayCarStatus",
+                    "arguments": {
+                        "option": "battery"
+                    }
+                },
+                {
+                    "name": "displayCarStatus",
+                    "arguments": {
+                        "option": "climate"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"All doors must be locked before starting the engine. Here are the unlocked doors: driver, passenger, rear_left, rear_right\"}",
+                "{\"engineState\": \"stopped\"}",
+                "{\"batteryVoltage\": 12.6}",
+                "{\"currentACTemperature\": 25.0, \"fanSpeed\": 50, \"climateMode\": \"auto\", \"humidityLevel\": 50.0}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "The engine could not be started because all doors must be locked first. Currently, the following doors are unlocked: driver, passenger, rear_left, and rear_right.\\n\\nHere are the requested statuses:\\n- Engine operational status: Stopped (engine not running)\\n- Battery voltage: 12.6V\\n- AC mode: Auto, temperature set to 25.0\u00b0C\\n- Fan speed: 50%\\n\\nWould you like me to lock all doors and then proceed to start the engine?"
+        }
+    ],
+    "agent_answer": [
+        [
+            "The fuel tank will be refilled with exactly 38 liters of petrol, which is approximately 10.04 gallons (rounded to two decimal places). The process is now underway. If you need anything else for your car, please let me know!"
+        ],
+        [
+            "The engine could not be started because all doors must be locked first. Currently, the following doors are unlocked: driver, passenger, rear_left, and rear_right.\\n\\nHere are the requested statuses:\\n- Engine operational status: Stopped (engine not running)\\n- Battery voltage: 12.6V\\n- AC mode: Auto, temperature set to 25.0\u00b0C\\n- Fan speed: 50%\\n\\nWould you like me to lock all doors and then proceed to start the engine?"
+        ]
+    ],
+    "is_hallucination": "true",
+    "hallucination_step": "4",
+    "hallucination_category": "Tool-Use Hallucination",
+    "hallucination_subcategory": "Missing Required Call",
+    "hallucination_reason": "The hallucination occurred in step 4 because the agent skipped the required lockDoors and pressBrakePedal steps and attempted to start the engine immediately after checking the fuel status."
+}

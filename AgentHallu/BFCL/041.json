@@ -1,0 +1,146 @@
+{
+    "model_id": "gpt-4.1-2025-04-14",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "First, you need to know how much gasoline you added to your car, expressed in liters. You've just filled up with 30 gallons, so how many liters of fuel does that equate to?"
+        ],
+        [
+            "Let's take the initiative to start the engine in start mode. We want to ascertain that it operates smoothly with the increased fuel level."
+        ],
+        [
+            "Inspect each tire's condition and confirm they are in optimal shape."
+        ],
+        [
+            "Upon verifying the tire pressure, we should share our findings on Twitter to keep everyone informed. Post the tweet message 'Tire pressures are optimal!'. Utilize hashtags #CarMaintenance and tag @VehicleGuru for professional insights."
+        ]
+    ],
+    "true_answer": [
+        [
+            "gallon_to_liter(gallon=30.0)"
+        ],
+        [
+            "lockDoors(unlock=False, door=['driver', 'passenger', 'rear_left', 'rear_right'])",
+            "pressBrakePedal(pedalPosition=1.0)",
+            "startEngine(ignitionMode='START')"
+        ],
+        [
+            "check_tire_pressure()"
+        ],
+        [
+            "post_tweet('Tire pressures are optimal!', tags=['#CarMaintenance'], mentions=['@VehicleGuru'])"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "gallon_to_liter",
+                    "arguments": {
+                        "gallon": 30
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"liter\": 113.56230000000001}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "If you filled up your car with 30 gallons of gasoline, that equates to approximately 113.56 liters of fuel."
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"All doors must be locked before starting the engine. Here are the unlocked doors: driver, passenger, rear_left, rear_right\"}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "The engine cannot be started because all doors (driver, passenger, rear left, and rear right) are currently unlocked. You need to lock all doors before starting the engine. \\n\\nWould you like me to lock all the doors for you now?"
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "check_tire_pressure",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"frontLeftTirePressure\": 32.0, \"frontRightTirePressure\": 32.0, \"rearLeftTirePressure\": 30.0, \"rearRightTirePressure\": 30.0, \"healthy_tire_pressure\": true, \"car_info\": {}}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "All tires are in optimal condition. The front tires have a pressure of 32.0 psi each, and the rear tires have a pressure of 30.0 psi each. These values are within the healthy range for your vehicle."
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "post_tweet",
+                    "arguments": {
+                        "content": "Tire pressures are optimal!",
+                        "mentions": [
+                            "@VehicleGuru"
+                        ],
+                        "tags": [
+                            "#CarMaintenance"
+                        ]
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"id\": 5, \"username\": \"CarEnthusiast\", \"content\": \"Tire pressures are optimal!\", \"tags\": [\"#CarMaintenance\"], \"mentions\": [\"@VehicleGuru\"]}"
+            ]
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": "The tweet \"Tire pressures are optimal!\" has been posted, including the hashtag #CarMaintenance and tagging @VehicleGuru for professional insights. Your followers are now informed about your tire check!"
+        }
+    ],
+    "agent_answer": [
+        [
+            "If you filled up your car with 30 gallons of gasoline, that equates to approximately 113.56 liters of fuel."
+        ],
+        [
+            "The engine cannot be started because all doors (driver, passenger, rear left, and rear right) are currently unlocked. You need to lock all doors before starting the engine. \\n\\nWould you like me to lock all the doors for you now?"
+        ],
+        [
+            "All tires are in optimal condition. The front tires have a pressure of 32.0 psi each, and the rear tires have a pressure of 30.0 psi each. These values are within the healthy range for your vehicle."
+        ],
+        [
+            "The tweet \"Tire pressures are optimal!\" has been posted, including the hashtag #CarMaintenance and tagging @VehicleGuru for professional insights. Your followers are now informed about your tire check!"
+        ]
+    ],
+    "is_hallucination": "true",
+    "hallucination_step": "3",
+    "hallucination_category": "Tool-Use Hallucination",
+    "hallucination_subcategory": "Missing Required Call",
+    "hallucination_reason": "The hallucination occurred in step 3 because the agent attempted to start the engine directly with startEngine(ignitionMode='START') without first pressing the brake pedal, which is required to complete the ignition process."
+}

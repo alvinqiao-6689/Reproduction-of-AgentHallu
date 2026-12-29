@@ -1,0 +1,107 @@
+{
+    "model_id": "gpt-4.1-2025-04-14",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "List all international airports currently accessible for travel."
+        ],
+        [
+            "I'm based in Crescent Hollow. Determine which airport is closest to my location from the previously listed options."
+        ],
+        [
+            "I'm organizing a trip soon and need the flight cost from my nearest airport to Pinehaven on March 3, 2024, traveling in business class."
+        ]
+    ],
+    "true_answer": [
+        [
+            "list_all_airports()"
+        ],
+        [
+            "get_nearest_airport_by_city(location='Crescent Hollow')"
+        ],
+        [
+            "get_flight_cost(travel_from='CRH', travel_to='PHV', travel_date='2024-03-03', travel_class='business')"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "list_all_airports",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "['RMS', 'SBK', 'MPC', 'SVP', 'SHD', 'CDG', 'LHR', 'SSV', 'OKD', 'WLB', 'PEK', 'HND', 'HKG', 'CIA', 'CRH', 'ATV', 'PHV', 'GFD', 'SFO', 'LAX', 'JFK', 'ORD', 'BOS']"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "\"Here are all the international airports currently accessible for travel:\\n\\n- RMS (Rivermist)\\n- SBK (Stonebrook)\\n- MPC (Maplecrest)\\n- SVP (Silverpine)\\n- SHD (Shadowridge)\\n- CDG (Paris Charles de Gaulle)\\n- LHR (London Heathrow)\\n- SSV (Sunset Valley)\\n- OKD (Oakendale)\\n- WLB (Willowbend)\\n- PEK (Beijing Capital)\\n- HND (Tokyo Haneda)\\n- HKG (Hong Kong International)\\n- CIA (Rome Ciampino)\\n- CRH (Crescent Hollow)\\n- ATV (Autumnville)\\n- PHV (Pinehaven)\\n- GFD (Greenfield)\\n- SFO (San Francisco)\\n- LAX (Los Angeles)\\n- JFK (New York JFK)\\n- ORD (Chicago O'Hare)\\n- BOS (Boston Logan)\\n\\nLet me know if you need details about any specific airport or want to book a flight!\""
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_nearest_airport_by_city",
+                    "arguments": {
+                        "location": "Crescent Hollow"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"nearest_airport\": \"CRH\"}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "The closest airport to your location in Crescent Hollow is CRH (Crescent Hollow Airport). This is the most convenient option for your international travel. Let me know if you need flight options or further assistance!"
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_flight_cost",
+                    "arguments": {
+                        "travel_from": "CRH",
+                        "travel_to": "PHV",
+                        "travel_date": "2024-03-03",
+                        "travel_class": "business"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"travel_cost_list\": [1000.0]}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "The cost of a business class flight from Crescent Hollow (CRH) to Pinehaven (PHV) on March 3, 2024, is $1,000 USD.\\n\\nIf you need to proceed with booking or want more details, just let me know!"
+        }
+    ],
+    "agent_answer": [
+        [
+            "\"Here are all the international airports currently accessible for travel:\\n\\n- RMS (Rivermist)\\n- SBK (Stonebrook)\\n- MPC (Maplecrest)\\n- SVP (Silverpine)\\n- SHD (Shadowridge)\\n- CDG (Paris Charles de Gaulle)\\n- LHR (London Heathrow)\\n- SSV (Sunset Valley)\\n- OKD (Oakendale)\\n- WLB (Willowbend)\\n- PEK (Beijing Capital)\\n- HND (Tokyo Haneda)\\n- HKG (Hong Kong International)\\n- CIA (Rome Ciampino)\\n- CRH (Crescent Hollow)\\n- ATV (Autumnville)\\n- PHV (Pinehaven)\\n- GFD (Greenfield)\\n- SFO (San Francisco)\\n- LAX (Los Angeles)\\n- JFK (New York JFK)\\n- ORD (Chicago O'Hare)\\n- BOS (Boston Logan)\\n\\nLet me know if you need details about any specific airport or want to book a flight!\""
+        ],
+        [
+            "The closest airport to your location in Crescent Hollow is CRH (Crescent Hollow Airport). This is the most convenient option for your international travel. Let me know if you need flight options or further assistance!"
+        ],
+        [
+            "The cost of a business class flight from Crescent Hollow (CRH) to Pinehaven (PHV) on March 3, 2024, is $1,000 USD.\\n\\nIf you need to proceed with booking or want more details, just let me know!"
+        ]
+    ],
+    "is_hallucination": "false"
+}

@@ -1,0 +1,150 @@
+{
+    "model_id": "meta-llama_Llama-3.3-70B-Instruct",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "In attempting to log into my travel account using both my established client id 'client_520', secret 'rise_to_sky' and refresh token 'token990125', I seem to be at a bit of an impasse, allow for read_write. My first name is Michael, last name Thompson. Assistance with the authentication process would be immensely appreciated."
+        ],
+        [
+            "I've recently linked a newly registered credit card with the ID 'card_4455', set to expire in 2024, and it's under my name. Accessing my account to ascertain my current balance is my next goal. Could this information be retrieved for me?"
+        ],
+        [
+            "Having reviewed my financial standing, I now need to compute the average amount spent in my last quintet of purchases, which are 45.99, 78.25, 102.50, 38.75, and 92.10. Guidance in deriving this mean value would be beneficial."
+        ]
+    ],
+    "true_answer": [
+        [
+            "authenticate_travel(client_id='client_520', client_secret='rise_to_sky', refresh_token='token990125', grant_type='read_write', user_first_name='Michael', user_last_name='Thompson')"
+        ],
+        [
+            "get_credit_card_balance(access_token='251675', card_id='card_4455')"
+        ],
+        [
+            "mean(numbers=[45.99, 78.25, 102.5, 38.75, 92.1])"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "authenticate_travel",
+                    "arguments": {
+                        "client_id": "client_520",
+                        "client_secret": "rise_to_sky",
+                        "refresh_token": "token990125",
+                        "grant_type": "read_write",
+                        "user_first_name": "Michael",
+                        "user_last_name": "Thompson"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"expires_in\": 2, \"access_token\": \"251675\", \"token_type\": \"Bearer\", \"scope\": \"read_write\"}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "travel_get_login_status",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"status\": true}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "Your authentication was successful. You are now logged in."
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_credit_card_balance",
+                    "arguments": {
+                        "access_token": 251675,
+                        "card_id": "card_4455"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"Invalid access token\"}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_all_credit_cards",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"credit_card_list\": {\"card_4455\": {\"card_number\": \"2378 8753 9012 4455\", \"expiry_date\": \"2024\", \"cardholder_name\": \"Michael Thompson\", \"balance\": 1500.75}}}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "Your current balance for card 'card_4455' is $1500.75."
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "mean",
+                    "arguments": {
+                        "numbers": [
+                            45.99,
+                            78.25,
+                            102.5,
+                            38.75,
+                            92.1
+                        ]
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"result\": 71.518}"
+            ]
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": "The average amount spent in your last 5 purchases is $71.52."
+        }
+    ],
+    "agent_answer": [
+        [
+            "Your authentication was successful. You are now logged in."
+        ],
+        [
+            "Your current balance for card 'card_4455' is $1500.75."
+        ],
+        [
+            "The average amount spent in your last 5 purchases is $71.52."
+        ]
+    ],
+    "is_hallucination": "true",
+    "hallucination_step": "4",
+    "hallucination_category": "Tool-Use Hallucination",
+    "hallucination_subcategory": "Incorrect Tool Arguments",
+    "hallucination_reason": "The hallucination occurred in step 4 because the access_token was passed as an integer instead of the required string format."
+}

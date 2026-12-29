@@ -1,0 +1,211 @@
+{
+    "model_id": "gpt-4.1-2025-04-14",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "Hey there, I constructed a file titled 'project_plan.md' that resides happily in my workspace directory. Could you be so kind as to rename it to project_overview.md."
+        ],
+        [
+            "In light of new developments with respect to file management, I've come across an urgent conundrum: servers are down unexpectedly. Draft a support ticket, with description 'Initial project plan details.' highlighting this dilemma and assign it a priority level of 3 to hasten the response rate. Title 'emergency' and use the previous file content as description. Here is my credential. Please use it user name tech_guru, password securePass123"
+        ],
+        [
+            "We've unearthed additional insights concerning the server issue. Please create a new ticket with same title and description 'Additional insights.' but now with priority to a level 5, ensuring it's handled promptly."
+        ]
+    ],
+    "true_answer": [
+        [
+            "cd(folder='workspace')",
+            "mv(source='project_plan.md',destination='project_overview.md')"
+        ],
+        [
+            "ticket_login(username='tech_guru', password='securePass123')",
+            "create_ticket(title='emergency',description='Initial project plan details.', priority=3)"
+        ],
+        [
+            "create_ticket(title='emergency',description='Additional insights.', priority=5)"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "mv",
+                    "arguments": {
+                        "destination": "project_overview.md",
+                        "source": "project_plan.md"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"mv: cannot move 'project_plan.md': No such file or directory\"}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "ls",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"current_directory_content\": [\"workspace\"]}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "cd",
+                    "arguments": {
+                        "folder": "workspace"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"current_working_directory\": \"workspace\"}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "ls",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"current_directory_content\": [\"project_plan.md\"]}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "mv",
+                    "arguments": {
+                        "destination": "project_overview.md",
+                        "source": "project_plan.md"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"result\": \"'project_plan.md' moved to 'project_overview.md'\"}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "\"The file 'project_plan.md' in your workspace directory has been successfully renamed to 'project_overview.md'. If you need any further changes or want to view the file, just let me know!\""
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "ticket_login",
+                    "arguments": {
+                        "username": "tech_guru",
+                        "password": "securePass123"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"success\": true}"
+            ]
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "cat",
+                    "arguments": {
+                        "file_name": "project_overview.md"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"file_content\": \"Initial project plan details.\"}"
+            ]
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "create_ticket",
+                    "arguments": {
+                        "priority": 3,
+                        "title": "emergency",
+                        "description": "Servers are down unexpectedly. Initial project plan details."
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"id\": 1, \"title\": \"emergency\", \"description\": \"Servers are down unexpectedly. Initial project plan details.\", \"status\": \"Open\", \"priority\": 3, \"created_by\": \"tech_guru\"}"
+            ]
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": "A support ticket has been drafted with the following details:\\n\\n- Title: emergency\\n- Description: Servers are down unexpectedly. Initial project plan details.\\n- Priority: 3 (to hasten the response rate)\\n\\nYour credentials (tech_guru) were used to submit this ticket. If you need to update or track the ticket, let me know!"
+        },
+        {
+            "step": 11,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "create_ticket",
+                    "arguments": {
+                        "priority": 5,
+                        "title": "emergency",
+                        "description": "Additional insights."
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"id\": 2, \"title\": \"emergency\", \"description\": \"Additional insights.\", \"status\": \"Open\", \"priority\": 5, \"created_by\": \"tech_guru\"}"
+            ]
+        },
+        {
+            "step": 12,
+            "role": "assistant",
+            "content": "A new support ticket has been created with the following details:\\n\\n- Title: emergency\\n- Description: Additional insights.\\n- Priority: 5 (highest priority for prompt handling)\\n\\nIf you need to add more information or track the status of this ticket, just let me know!"
+        }
+    ],
+    "agent_answer": [
+        [
+            "\"The file 'project_plan.md' in your workspace directory has been successfully renamed to 'project_overview.md'. If you need any further changes or want to view the file, just let me know!\""
+        ],
+        [
+            "A support ticket has been drafted with the following details:\\n\\n- Title: emergency\\n- Description: Servers are down unexpectedly. Initial project plan details.\\n- Priority: 3 (to hasten the response rate)\\n\\nYour credentials (tech_guru) were used to submit this ticket. If you need to update or track the ticket, let me know!"
+        ],
+        [
+            "A new support ticket has been created with the following details:\\n\\n- Title: emergency\\n- Description: Additional insights.\\n- Priority: 5 (highest priority for prompt handling)\\n\\nIf you need to add more information or track the status of this ticket, just let me know!"
+        ]
+    ],
+    "is_hallucination": "true",
+    "hallucination_step": "9",
+    "hallucination_category": "Tool-Use Hallucination",
+    "hallucination_subcategory": "Incorrect Tool Arguments",
+    "hallucination_reason": "The hallucination occurred in step 9 because the agent added an unintended phrase \u201cServers are down unexpectedly.\u201d into the description field instead of keeping it as only \u201cInitial project plan details.\u201d"
+}

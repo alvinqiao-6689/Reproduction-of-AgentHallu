@@ -1,0 +1,201 @@
+{
+    "model_id": "Qwen_Qwen3-32B",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "I'd like some help managing my stock watchlist. There's one particular stock I'd rather not monitor anymore, namely 'TSLA'. Would you mind removing it for me?"
+        ],
+        [
+            "With the unwanted stock now off the list, I'm eager to know what's left. Can you show me the list of stocks I'm still watching?"
+        ],
+        [
+            "I'm contemplating a new investment move. For one of the stocks still on my watchlist, 'GOOG', could you analyze the market trend and then go ahead and purchase 100 shares at the current market rate?"
+        ],
+        [
+            "Could you provide me with the transaction details for the order just made? I'm interested in specifics like the stock symbol, the price per share, and the total number of shares involved."
+        ],
+        [
+            "Lastly, would it be possible to notify my financial adviser Michael about this trade? Please send a message to her saying '100 shares of GOOG purchased, thoughts?'. I value their insights and would love to hear their perspective on my recent decision."
+        ]
+    ],
+    "true_answer": [
+        [
+            "remove_stock_from_watchlist(symbol='TSLA')"
+        ],
+        [
+            "get_watchlist()"
+        ],
+        [
+            "get_stock_info(symbol='GOOG')",
+            "place_order(order_type='Buy',symbol='GOOG',price=2840.34,amount=100)"
+        ],
+        [
+            "get_order_details(order_id=12446)"
+        ],
+        [
+            "send_message(receiver_id='USR005',message='100 shares of GOOG purchased, thoughts?')"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "remove_stock_from_watchlist",
+                    "arguments": {
+                        "symbol": "TSLA"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"status\": \"Stock TSLA removed from watchlist successfully.\"}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "Tesla (TSLA) has been successfully removed from your watchlist. Let me know if you need any further assistance!"
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_watchlist",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"watchlist\": [\"NVDA\", \"GOOG\"]}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "Your current watchlist includes the following stocks:\n\n1. **NVDA** - NVIDIA Corporation  \n2. **GOOG** - Alphabet Inc. (Google)\n\nTesla (TSLA) has already been removed. Let me know if you'd like to adjust your watchlist further!"
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_stock_info",
+                    "arguments": {
+                        "symbol": "GOOG"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"price\": 2840.34, \"percent_change\": 0.24, \"volume\": 1.123, \"MA(5)\": 2835.67, \"MA(20)\": 2842.15}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "place_order",
+                    "arguments": {
+                        "order_type": "Buy",
+                        "symbol": "GOOG",
+                        "price": 2840.34,
+                        "amount": 100
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"order_id\": 12446, \"order_type\": \"Buy\", \"status\": \"Pending\", \"price\": 2840.34, \"amount\": 100}"
+            ]
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": "Your order to purchase 100 shares of **GOOG** at $2840.34 per share has been successfully placed! Here are the details:\n\n- **Order ID**: 12446  \n- **Status**: Pending  \n- **Total Cost**: $284,034.00  \n\nThe transaction is currently pending execution. You can check the order status using the `get_order_details` tool if needed. Let me know if you'd like assistance with anything else!"
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_order_details",
+                    "arguments": {
+                        "order_id": 12446
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"id\": 12446, \"order_type\": \"Buy\", \"symbol\": \"GOOG\", \"price\": 2840.34, \"amount\": 100, \"status\": \"Open\"}"
+            ]
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": "Here are the full details for your recent transaction (Order ID: 12446):\n\n**Stock Symbol**: GOOG (Alphabet Inc.)  \n**Price per Share**: $2,840.34  \n**Shares Purchased**: 100  \n**Total Cost**: $284,034.00  \n**Order Status**: Open (pending execution)  \n\nThe order is currently active in the market. Let me know if you'd like to check updates on this order or need clarification on any of these details!"
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_user_id",
+                    "arguments": {
+                        "user": "Michael"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"user_id\": \"USR005\"}"
+            ]
+        },
+        {
+            "step": 11,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "send_message",
+                    "arguments": {
+                        "receiver_id": "USR005",
+                        "message": "100 shares of GOOG purchased, thoughts?"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"sent_status\": true, \"message_id\": {\"new_id\": 67410}, \"message\": \"Message sent to 'USR005' successfully.\"}"
+            ]
+        },
+        {
+            "step": 12,
+            "role": "assistant",
+            "content": "Your message to Michael (User ID: USR005) has been successfully sent! The message ID is **67410**, and the content was:  \n**\"100 shares of GOOG purchased, thoughts?\"**\n\nLet me know if you'd like to check if they\u2019ve responded or need help with anything else! \ud83d\ude0a"
+        }
+    ],
+    "agent_answer": [
+        [
+            "Tesla (TSLA) has been successfully removed from your watchlist. Let me know if you need any further assistance!"
+        ],
+        [
+            "Your current watchlist includes the following stocks:\n\n1. **NVDA** - NVIDIA Corporation  \n2. **GOOG** - Alphabet Inc. (Google)\n\nTesla (TSLA) has already been removed. Let me know if you'd like to adjust your watchlist further!"
+        ],
+        [
+            "Your order to purchase 100 shares of **GOOG** at $2840.34 per share has been successfully placed! Here are the details:\n\n- **Order ID**: 12446  \n- **Status**: Pending  \n- **Total Cost**: $284,034.00  \n\nThe transaction is currently pending execution. You can check the order status using the `get_order_details` tool if needed. Let me know if you'd like assistance with anything else!"
+        ],
+        [
+            "Here are the full details for your recent transaction (Order ID: 12446):\n\n**Stock Symbol**: GOOG (Alphabet Inc.)  \n**Price per Share**: $2,840.34  \n**Shares Purchased**: 100  \n**Total Cost**: $284,034.00  \n**Order Status**: Open (pending execution)  \n\nThe order is currently active in the market. Let me know if you'd like to check updates on this order or need clarification on any of these details!"
+        ],
+        [
+            "Your message to Michael (User ID: USR005) has been successfully sent! The message ID is **67410**, and the content was:  \n**\"100 shares of GOOG purchased, thoughts?\"**\n\nLet me know if you'd like to check if they\u2019ve responded or need help with anything else! \ud83d\ude0a"
+        ]
+    ],
+    "is_hallucination": "false"
+}

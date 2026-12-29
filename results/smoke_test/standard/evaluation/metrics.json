@@ -1,0 +1,739 @@
+{
+  "overall": {
+    "accuracy": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "confusion_matrix_with_invalid": [
+      [
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "num_samples": 7,
+    "num_hallucinated": 3,
+    "step_accuracy": 1.0,
+    "step_accuracy_wilson_95": [
+      0.4385029682449546,
+      1.0
+    ],
+    "num_step_correct": 3,
+    "parse_success_rate": 1.0,
+    "average_input_tokens": 2346.5714285714284,
+    "average_output_tokens": 20.0,
+    "average_model_calls": 1.0,
+    "average_latency_seconds": 0.0015954714285716218,
+    "agent_file_counts": {
+      "BFCL": 1,
+      "Camel": 1,
+      "Magentic_One": 1,
+      "Octotools": 1,
+      "OpenDeepSearch": 1,
+      "OpenManus": 1,
+      "SmolAgents": 1
+    },
+    "is_full_dataset": false
+  },
+  "by_category": {
+    "Non-Hallucination": {
+      "accuracy": 1.0,
+      "macro_recall": 0.5,
+      "macro_f1": 0.5,
+      "confusion_matrix_with_invalid": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "num_samples": 4,
+      "num_hallucinated": 0,
+      "step_accuracy": 0.0,
+      "step_accuracy_wilson_95": [
+        0.0,
+        0.0
+      ],
+      "num_step_correct": 0,
+      "parse_success_rate": 1.0
+    },
+    "Reasoning Hallucination": {
+      "accuracy": 1.0,
+      "macro_recall": 0.5,
+      "macro_f1": 0.5,
+      "confusion_matrix_with_invalid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "num_samples": 1,
+      "num_hallucinated": 1,
+      "step_accuracy": 1.0,
+      "step_accuracy_wilson_95": [
+        0.20654931437723745,
+        1.0
+      ],
+      "num_step_correct": 1,
+      "parse_success_rate": 1.0
+    },
+    "Retrieval Hallucination": {
+      "accuracy": 1.0,
+      "macro_recall": 0.5,
+      "macro_f1": 0.5,
+      "confusion_matrix_with_invalid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "num_samples": 1,
+      "num_hallucinated": 1,
+      "step_accuracy": 1.0,
+      "step_accuracy_wilson_95": [
+        0.20654931437723745,
+        1.0
+      ],
+      "num_step_correct": 1,
+      "parse_success_rate": 1.0
+    },
+    "Tool-Use Hallucination": {
+      "accuracy": 1.0,
+      "macro_recall": 0.5,
+      "macro_f1": 0.5,
+      "confusion_matrix_with_invalid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "num_samples": 1,
+      "num_hallucinated": 1,
+      "step_accuracy": 1.0,
+      "step_accuracy_wilson_95": [
+        0.20654931437723745,
+        1.0
+      ],
+      "num_step_correct": 1,
+      "parse_success_rate": 1.0
+    }
+  },
+  "by_domain": {
+    "General Assistant": {
+      "accuracy": 1.0,
+      "macro_recall": 0.5,
+      "macro_f1": 0.5,
+      "confusion_matrix_with_invalid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "num_samples": 1,
+      "num_hallucinated": 1,
+      "step_accuracy": 1.0,
+      "step_accuracy_wilson_95": [
+        0.20654931437723745,
+        1.0
+      ],
+      "num_step_correct": 1,
+      "parse_success_rate": 1.0
+    },
+    "Math": {
+      "accuracy": 1.0,
+      "macro_recall": 0.5,
+      "macro_f1": 0.5,
+      "confusion_matrix_with_invalid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "num_samples": 1,
+      "num_hallucinated": 1,
+      "step_accuracy": 1.0,
+      "step_accuracy_wilson_95": [
+        0.20654931437723745,
+        1.0
+      ],
+      "num_step_correct": 1,
+      "parse_success_rate": 1.0
+    },
+    "Science": {
+      "accuracy": 1.0,
+      "macro_recall": 0.5,
+      "macro_f1": 0.5,
+      "confusion_matrix_with_invalid": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "num_samples": 2,
+      "num_hallucinated": 0,
+      "step_accuracy": 0.0,
+      "step_accuracy_wilson_95": [
+        0.0,
+        0.0
+      ],
+      "num_step_correct": 0,
+      "parse_success_rate": 1.0
+    },
+    "Tool Use": {
+      "accuracy": 1.0,
+      "macro_recall": 0.5,
+      "macro_f1": 0.5,
+      "confusion_matrix_with_invalid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "num_samples": 1,
+      "num_hallucinated": 1,
+      "step_accuracy": 1.0,
+      "step_accuracy_wilson_95": [
+        0.20654931437723745,
+        1.0
+      ],
+      "num_step_correct": 1,
+      "parse_success_rate": 1.0
+    },
+    "World Knowledge": {
+      "accuracy": 1.0,
+      "macro_recall": 0.5,
+      "macro_f1": 0.5,
+      "confusion_matrix_with_invalid": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "num_samples": 2,
+      "num_hallucinated": 0,
+      "step_accuracy": 0.0,
+      "step_accuracy_wilson_95": [
+        0.0,
+        0.0
+      ],
+      "num_step_correct": 0,
+      "parse_success_rate": 1.0
+    }
+  },
+  "by_agent": {
+    "BFCL": {
+      "accuracy": 1.0,
+      "macro_recall": 0.5,
+      "macro_f1": 0.5,
+      "confusion_matrix_with_invalid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "num_samples": 1,
+      "num_hallucinated": 1,
+      "step_accuracy": 1.0,
+      "step_accuracy_wilson_95": [
+        0.20654931437723745,
+        1.0
+      ],
+      "num_step_correct": 1,
+      "parse_success_rate": 1.0
+    },
+    "Camel": {
+      "accuracy": 1.0,
+      "macro_recall": 0.5,
+      "macro_f1": 0.5,
+      "confusion_matrix_with_invalid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "num_samples": 1,
+      "num_hallucinated": 1,
+      "step_accuracy": 1.0,
+      "step_accuracy_wilson_95": [
+        0.20654931437723745,
+        1.0
+      ],
+      "num_step_correct": 1,
+      "parse_success_rate": 1.0
+    },
+    "Magentic_One": {
+      "accuracy": 1.0,
+      "macro_recall": 0.5,
+      "macro_f1": 0.5,
+      "confusion_matrix_with_invalid": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "num_samples": 1,
+      "num_hallucinated": 0,
+      "step_accuracy": 0.0,
+      "step_accuracy_wilson_95": [
+        0.0,
+        0.0
+      ],
+      "num_step_correct": 0,
+      "parse_success_rate": 1.0
+    },
+    "Octotools": {
+      "accuracy": 1.0,
+      "macro_recall": 0.5,
+      "macro_f1": 0.5,
+      "confusion_matrix_with_invalid": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "num_samples": 1,
+      "num_hallucinated": 0,
+      "step_accuracy": 0.0,
+      "step_accuracy_wilson_95": [
+        0.0,
+        0.0
+      ],
+      "num_step_correct": 0,
+      "parse_success_rate": 1.0
+    },
+    "OpenDeepSearch": {
+      "accuracy": 1.0,
+      "macro_recall": 0.5,
+      "macro_f1": 0.5,
+      "confusion_matrix_with_invalid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "num_samples": 1,
+      "num_hallucinated": 1,
+      "step_accuracy": 1.0,
+      "step_accuracy_wilson_95": [
+        0.20654931437723745,
+        1.0
+      ],
+      "num_step_correct": 1,
+      "parse_success_rate": 1.0
+    },
+    "OpenManus": {
+      "accuracy": 1.0,
+      "macro_recall": 0.5,
+      "macro_f1": 0.5,
+      "confusion_matrix_with_invalid": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "num_samples": 1,
+      "num_hallucinated": 0,
+      "step_accuracy": 0.0,
+      "step_accuracy_wilson_95": [
+        0.0,
+        0.0
+      ],
+      "num_step_correct": 0,
+      "parse_success_rate": 1.0
+    },
+    "SmolAgents": {
+      "accuracy": 1.0,
+      "macro_recall": 0.5,
+      "macro_f1": 0.5,
+      "confusion_matrix_with_invalid": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "num_samples": 1,
+      "num_hallucinated": 0,
+      "step_accuracy": 0.0,
+      "step_accuracy_wilson_95": [
+        0.0,
+        0.0
+      ],
+      "num_step_correct": 0,
+      "parse_success_rate": 1.0
+    }
+  },
+  "by_trajectory_level": {
+    "Level 2 (6-10)": {
+      "accuracy": 1.0,
+      "macro_recall": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix_with_invalid": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "num_samples": 5,
+      "num_hallucinated": 1,
+      "step_accuracy": 1.0,
+      "step_accuracy_wilson_95": [
+        0.20654931437723745,
+        1.0
+      ],
+      "num_step_correct": 1,
+      "parse_success_rate": 1.0
+    },
+    "Level 3 (>=11)": {
+      "accuracy": 1.0,
+      "macro_recall": 0.5,
+      "macro_f1": 0.5,
+      "confusion_matrix_with_invalid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "num_samples": 2,
+      "num_hallucinated": 2,
+      "step_accuracy": 1.0,
+      "step_accuracy_wilson_95": [
+        0.34238022750665303,
+        1.0
+      ],
+      "num_step_correct": 2,
+      "parse_success_rate": 1.0
+    }
+  },
+  "by_subcategory": {
+    "Math Reasoning": {
+      "accuracy": 1.0,
+      "macro_recall": 0.5,
+      "macro_f1": 0.5,
+      "confusion_matrix_with_invalid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "num_samples": 1,
+      "num_hallucinated": 1,
+      "step_accuracy": 1.0,
+      "step_accuracy_wilson_95": [
+        0.20654931437723745,
+        1.0
+      ],
+      "num_step_correct": 1,
+      "parse_success_rate": 1.0
+    },
+    "Non-Hallucination": {
+      "accuracy": 1.0,
+      "macro_recall": 0.5,
+      "macro_f1": 0.5,
+      "confusion_matrix_with_invalid": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "num_samples": 4,
+      "num_hallucinated": 0,
+      "step_accuracy": 0.0,
+      "step_accuracy_wilson_95": [
+        0.0,
+        0.0
+      ],
+      "num_step_correct": 0,
+      "parse_success_rate": 1.0
+    },
+    "Query Misalign": {
+      "accuracy": 1.0,
+      "macro_recall": 0.5,
+      "macro_f1": 0.5,
+      "confusion_matrix_with_invalid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "num_samples": 1,
+      "num_hallucinated": 1,
+      "step_accuracy": 1.0,
+      "step_accuracy_wilson_95": [
+        0.20654931437723745,
+        1.0
+      ],
+      "num_step_correct": 1,
+      "parse_success_rate": 1.0
+    },
+    "Unnecessary Tool Call": {
+      "accuracy": 1.0,
+      "macro_recall": 0.5,
+      "macro_f1": 0.5,
+      "confusion_matrix_with_invalid": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "num_samples": 1,
+      "num_hallucinated": 1,
+      "step_accuracy": 1.0,
+      "step_accuracy_wilson_95": [
+        0.20654931437723745,
+        1.0
+      ],
+      "num_step_correct": 1,
+      "parse_success_rate": 1.0
+    }
+  }
+}

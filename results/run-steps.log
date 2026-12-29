@@ -1,0 +1,24 @@
+{
+  "num_samples": 693,
+  "num_hallucinated": 443,
+  "num_non_hallucinated": 250,
+  "validation_errors": []
+}
+读取金标准标签。
+[1] BFCL/000.json: ok
+[2] Camel/000.json: ok
+[3] Magentic_One/000.json: ok
+[4] Octotools/000.json: ok
+[5] OpenDeepSearch/000.json: ok
+[6] OpenManus/000.json: ok
+[7] SmolAgents/000.json: ok
+standard {'completed': 7, 'skipped': 0, 'errors': 0} samples= 7
+[1] BFCL/000.json: ok
+[2] Camel/000.json: ok
+[3] Magentic_One/000.json: ok
+[4] Octotools/000.json: ok
+[5] OpenDeepSearch/000.json: ok
+[6] OpenManus/000.json: ok
+[7] SmolAgents/000.json: ok
+step_by_step {'completed': 7, 'skipped': 0, 'errors': 0} samples= 7
+链路测试完成。

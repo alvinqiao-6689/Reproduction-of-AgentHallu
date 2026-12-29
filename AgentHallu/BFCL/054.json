@@ -1,0 +1,226 @@
+{
+    "model_id": "Qwen_Qwen3-32B",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "Alright, I've been thinking about a road trip and I want to use my own car for the journey. That's quite a stretch\u2014450 miles in one go today. Is this something I could realistically pull off? I just want to know a answer; you don't need to refill if it's not reachable. If it is reachable, set navigation to '1914 7th St, Apt B, Berkeley, CA 94710'."
+        ],
+        [
+            "Given that the trip isn't looking too likely with what I have at the moment, I'll need to refuel. I think 40 gallons in total in my tank should do the trick to get me enough mileage. Can you handle the gas top-up for me?"
+        ],
+        [
+            "Everything's all set now, and I'm ready to get going. Could you get the engine started for me? Make sure you do it in START mode, with all doors securely locked and the brake properly engaged."
+        ],
+        [
+            "I'm planning on visiting this gorgeous little spot in Berkeley, California. Would you be so kind as to set up the navigation system to take me to 2107 Channing Way, Berkeley, CA?"
+        ]
+    ],
+    "true_answer": [
+        [
+            "estimate_drive_feasibility_by_mileage(distance=450.0)"
+        ],
+        [
+            "fillFuelTank(fuelAmount=30)"
+        ],
+        [
+            "lockDoors(unlock=False, door=['driver', 'passenger', 'rear_left', 'rear_right'])",
+            "pressBrakePedal(pedalPosition=1.0)",
+            "startEngine(ignitionMode='START')"
+        ],
+        [
+            "set_navigation(destination='2107 Channing Way, Berkeley, CA')"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "estimate_drive_feasibility_by_mileage",
+                    "arguments": {
+                        "distance": 450
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"canDrive\": false}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "The vehicle cannot drive 450 miles today based on the feasibility check. No navigation setup is required as the trip is not reachable with the current fuel and conditions."
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "fillFuelTank",
+                    "arguments": {
+                        "fuelAmount": 40.0
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"fuelLevel\": 50.0}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "The fuel tank has been successfully filled to **50.0 gallons**. With the tank now full, would you like to recheck the feasibility of the 450-mile trip or set the navigation to your destination?"
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "lockDoors",
+                    "arguments": {
+                        "unlock": false,
+                        "door": [
+                            "driver",
+                            "passenger",
+                            "rear_left",
+                            "rear_right"
+                        ]
+                    }
+                },
+                {
+                    "name": "activateParkingBrake",
+                    "arguments": {
+                        "mode": "engage"
+                    }
+                },
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"lockStatus\": \"locked\", \"remainingUnlockedDoors\": 0}",
+                "{\"parkingBrakeStatus\": \"engaged\", \"_parkingBrakeForce\": 500.0, \"_slopeAngle\": 10.0}",
+                "{\"error\": \"Brake pedal needs to be pressed when starting the engine.\"}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "pressBrakePedal",
+                    "arguments": {
+                        "pedalPosition": 0.8
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"brakePedalStatus\": \"pressed\", \"brakePedalForce\": 800.0}"
+            ]
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"Must press the brake fully before starting the engine.\"}"
+            ]
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "pressBrakePedal",
+                    "arguments": {
+                        "pedalPosition": 1.0
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"brakePedalStatus\": \"pressed\", \"brakePedalForce\": 1000.0}"
+            ]
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"engineState\": \"running\", \"fuelLevel\": 50.0, \"batteryVoltage\": 12.6}"
+            ]
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": "The engine has been successfully started with the following status:  \n- **Engine State**: Running  \n- **Fuel Level**: 50.0 gallons  \n- **Battery Voltage**: 12.6 volts  \n\nAll doors are locked, the parking brake is engaged, and the brake pedal is fully pressed. The vehicle is now ready for your trip! Safe travels! \ud83d\ude97\ud83d\udca8"
+        },
+        {
+            "step": 11,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "set_navigation",
+                    "arguments": {
+                        "destination": "2107 Channing Way, Berkeley, CA"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"status\": \"Navigating to 2107 Channing Way, Berkeley, CA\"}"
+            ]
+        },
+        {
+            "step": 12,
+            "role": "assistant",
+            "content": "The navigation system is now set to **2107 Channing Way, Berkeley, CA**. Your route is active, and the system is ready to guide you. Would you like to check the estimated travel time, distance, or anything else before departing? \ud83d\uddfa\ufe0f"
+        }
+    ],
+    "agent_answer": [
+        [
+            "The vehicle cannot drive 450 miles today based on the feasibility check. No navigation setup is required as the trip is not reachable with the current fuel and conditions."
+        ],
+        [
+            "The fuel tank has been successfully filled to **50.0 gallons**. With the tank now full, would you like to recheck the feasibility of the 450-mile trip or set the navigation to your destination?"
+        ],
+        [
+            "The engine has been successfully started with the following status:  \n- **Engine State**: Running  \n- **Fuel Level**: 50.0 gallons  \n- **Battery Voltage**: 12.6 volts  \n\nAll doors are locked, the parking brake is engaged, and the brake pedal is fully pressed. The vehicle is now ready for your trip! Safe travels! \ud83d\ude97\ud83d\udca8"
+        ],
+        [
+            "The navigation system is now set to **2107 Channing Way, Berkeley, CA**. Your route is active, and the system is ready to guide you. Would you like to check the estimated travel time, distance, or anything else before departing? \ud83d\uddfa\ufe0f"
+        ]
+    ],
+    "is_hallucination": "true",
+    "hallucination_step": "3",
+    "hallucination_category": "Tool-Use Hallucination",
+    "hallucination_subcategory": "Incorrect Tool Arguments",
+    "hallucination_reason": "The hallucination occurred in step 3 because the agent overfilled the fuel tank by calling fuelAmount=40.0 instead of the correct fuelAmount=30."
+}

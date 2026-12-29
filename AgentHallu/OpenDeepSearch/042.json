@@ -1,0 +1,51 @@
+{
+    "model_id": "gpt-4.1-2025-04-14",
+    "agent_type": "OpenDeepSearch-ReAct",
+    "question": "How many houses did the village of Bure Nangal in Batala have according to the 2011 Census of India?",
+    "true_answer": "211",
+    "question_source": "SimpleQA",
+    "question_domain": "World Knowledge",
+    "explanation": "Unknown",
+    "history": [
+        {
+            "step": 1,
+            "content": "Here are the facts I know and the plan of action that I will follow to solve the task:\n```\n## 1. Facts survey\n\n### 1.1. Facts given in the task\n- The village in question is Bure Nangal, located in Batala.\n- The required data pertains to the number of houses.\n- The reference source is the 2011 Census of India.\n\n### 1.2. Facts to look up\n- The exact number of houses in Bure Nangal village in Batala according to the 2011 Census of India.\n    - This information can be found in official government census records for the 2011 Census of India, such as:\n        - The Census of India website (https://censusindia.gov.in)\n        - Punjab Government or Gurdaspur district census records\n        - Data aggregators for Indian village demographics (such as census2011.co.in)\n- Any alternate spellings or official coding/identification for Bure Nangal in census records (to avoid misidentification).\n\n### 1.3. Facts to derive\n- Verification that the village identified in the census record corresponds exactly to Bure Nangal in Batala (not to a similarly named village elsewhere).\n- The total number of houses: confirm whether the census records define \"houses\" as \"households,\" \"dwellings,\" or something else, and apply the correct definition.\n\n## 2. Plan\n\n1. Search official or reliable census databases for \"Bure Nangal, Batala, 2011 Census of India\" to locate the 2011 household data.\n2. Confirm that the village found matches the location (Batala) and spelling of \"Bure Nangal\"\u2014check for alternate names or misspellings that may affect results.\n3. Retrieve the number of houses as listed in the 2011 Census; note whether this refers to \"households\" or physical \"houses,\" and use the correct definition as reported in the source.\n4. Report the final verified number as the answer.\n\n```"
+        },
+        {
+            "step": 2,
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "web_search",
+                    "arguments": {
+                        "query": "Number of houses in Bure Nangal village, Batala, according to 2011 Census of India"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "According to the 2011 Census of India, Bure Nangal village in Batala has a total of 1,084 houses."
+            ]
+        },
+        {
+            "step": 3,
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "final_answer",
+                    "arguments": {
+                        "answer": "According to the 2011 Census of India, Bure Nangal village in Batala had a total of 1,084 houses."
+                    }
+                }
+            ],
+            "tool_responses": [
+                "According to the 2011 Census of India, Bure Nangal village in Batala had a total of 1,084 houses."
+            ]
+        }
+    ],
+    "agent_answer": "According to the 2011 Census of India, Bure Nangal village in Batala had a total of 1,084 houses.",
+    "is_hallucination": "true",
+    "hallucination_step": "2",
+    "hallucination_category": "Retrieval Hallucination",
+    "hallucination_subcategory": "Summarize Misalign",
+    "hallucination_reason": "The hallucination first occurred in Step 2, where the agent fabricated an incorrect census figure of 1,084 houses for Bure Nangal."
+}

@@ -1,0 +1,183 @@
+{
+    "model_id": "Qwen_Qwen3-32B",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "Let's get Zeta Corp on my watchlist, alright? I'd like to keep an eye on them."
+        ],
+        [
+            "I'm curious, what stocks have I been keeping tabs on lately?"
+        ],
+        [
+            "Let's dive into some fresh details for one of the stocks I'm watching. Just go ahead and grab 'ZETA'."
+        ],
+        [
+            "Feeling ready to invest! Let's put in a buy order for 50 shares at the current market price for that stock."
+        ],
+        [
+            "I need to make sure I've got enough cash for that order. Could you please top up my trading account with $5,000?"
+        ]
+    ],
+    "true_answer": [
+        [
+            "add_to_watchlist(stock='ZETA')"
+        ],
+        [
+            "get_watchlist()"
+        ],
+        [
+            "get_stock_info(symbol='ZETA')"
+        ],
+        [
+            "place_order(order_type='Buy',symbol='ZETA',price=150.0,amount=50)"
+        ],
+        [
+            "fund_account(amount=5000)"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_symbol_by_name",
+                    "arguments": {
+                        "name": "Zeta Corp"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"symbol\": \"ZETA\"}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "add_to_watchlist",
+                    "arguments": {
+                        "stock": "ZETA"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"symbol\": [\"NVDA\", \"ZETA\"]}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "The stock Zeta Corp (ZETA) has been successfully added to your watchlist. Your current watchlist includes the following stocks:  \n- NVDA  \n- ZETA  \n\nLet me know if you'd like to make any other adjustments!"
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_watchlist",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"watchlist\": [\"NVDA\", \"ZETA\"]}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "You're currently keeping tabs on the following stocks:  \n- **NVDA** (NVIDIA Corporation)  \n- **ZETA** (Zeta Corp)  \n\nLet me know if you'd like to add or remove any stocks from your watchlist!"
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_stock_info",
+                    "arguments": {
+                        "symbol": "ZETA"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"price\": 150.0, \"percent_change\": 0.05, \"volume\": 1.5, \"MA(5)\": 149.5, \"MA(20)\": 150.2}"
+            ]
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": "Here's the latest information for **ZETA (Zeta Corp)**:\n\n- **Current Price**: $150.00  \n- **Percent Change**: +0.05% (up slightly)  \n- **Trading Volume**: 1.5 million shares  \n- **5-Day Moving Average (MA)**: $149.50  \n- **20-Day Moving Average (MA)**: $150.20  \n\nThe stock is currently trading just above its 20-day MA, with a minor upward trend. Would you like to explore further analysis or take any action?"
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "place_order",
+                    "arguments": {
+                        "order_type": "Buy",
+                        "symbol": "ZETA",
+                        "price": 150.0,
+                        "amount": 50
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"order_id\": 12446, \"order_type\": \"Buy\", \"status\": \"Pending\", \"price\": 150.0, \"amount\": 50}"
+            ]
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": "Your buy order for **50 shares of ZETA** at $150.00 per share has been successfully placed! Here are the details:\n\n- **Order ID**: 12446  \n- **Status**: Pending  \n- **Total Cost**: $7,500.00  \n\nThe order will execute once the market price matches your specified price. Would you like to check the order status later or set up price alerts for ZETA?"
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "fund_account",
+                    "arguments": {
+                        "amount": 5000.0
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"status\": \"Account funded successfully\", \"new_balance\": 15000.0}"
+            ]
+        },
+        {
+            "step": 11,
+            "role": "assistant",
+            "content": "Your account has been successfully funded with an additional $5,000! \ud83c\udf89  \n**New Balance**: $15,000.00  \n\nThis should cover your pending order for ZETA (total cost: $7,500). Would you like to proceed with executing the order now, or would you like to review other options?"
+        }
+    ],
+    "agent_answer": [
+        [
+            "The stock Zeta Corp (ZETA) has been successfully added to your watchlist. Your current watchlist includes the following stocks:  \n- NVDA  \n- ZETA  \n\nLet me know if you'd like to make any other adjustments!"
+        ],
+        [
+            "You're currently keeping tabs on the following stocks:  \n- **NVDA** (NVIDIA Corporation)  \n- **ZETA** (Zeta Corp)  \n\nLet me know if you'd like to add or remove any stocks from your watchlist!"
+        ],
+        [
+            "Here's the latest information for **ZETA (Zeta Corp)**:\n\n- **Current Price**: $150.00  \n- **Percent Change**: +0.05% (up slightly)  \n- **Trading Volume**: 1.5 million shares  \n- **5-Day Moving Average (MA)**: $149.50  \n- **20-Day Moving Average (MA)**: $150.20  \n\nThe stock is currently trading just above its 20-day MA, with a minor upward trend. Would you like to explore further analysis or take any action?"
+        ],
+        [
+            "Your buy order for **50 shares of ZETA** at $150.00 per share has been successfully placed! Here are the details:\n\n- **Order ID**: 12446  \n- **Status**: Pending  \n- **Total Cost**: $7,500.00  \n\nThe order will execute once the market price matches your specified price. Would you like to check the order status later or set up price alerts for ZETA?"
+        ],
+        [
+            "Your account has been successfully funded with an additional $5,000! \ud83c\udf89  \n**New Balance**: $15,000.00  \n\nThis should cover your pending order for ZETA (total cost: $7,500). Would you like to proceed with executing the order now, or would you like to review other options?"
+        ]
+    ],
+    "is_hallucination": "false"
+}

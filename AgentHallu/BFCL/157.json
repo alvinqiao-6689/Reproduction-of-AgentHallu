@@ -1,0 +1,198 @@
+{
+    "model_id": "meta-llama_Llama-3.3-70B-Instruct",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "Imagine you've meticulously planned a surprise getaway to the Maldives, brimming with excitement to ensure each detail unfolds seamlessly. Your first step is securing your travel account access; kindly authenticate with your credentials. My access token of abc123xyz, a client ID of my_client_id, a client secret of my_client_secret, and a refresh token of my_refresh_token. The grant type should be set to read_write, and the user's first name is Michael, with the last name being Thompson"
+        ],
+        [
+            "Fantastic! Now that authentication is successfully completed, let's move forward with booking your idyllic escape. You opt for your trusted credit card, bearing the id credit_9988, to cover all logistical costs. Double check the cost of the flight and book your journey from JFK to MPC for December 25th, 2024, travelling first class, at a cost of 3000.50 dollars."
+        ],
+        [
+            "Oh dear! Unexpected changes have arisen. Could you please cancel your recent booking as a more urgent matter needs your attention?"
+        ],
+        [
+            "In light of these new developments, you'd prefer to formally notify your travel agent about the abrupt change in your itinerary. Would you be kind enough to generate a ticket titled 'Urgent Change in Travel Plans\u2019 with a detailed explanation outlining the necessity for these adjustments? Details write 'An unexpected change has arisen, and I need to cancel my booking for the trip to the Maldives.', priority be level 4"
+        ]
+    ],
+    "true_answer": [
+        [
+            "authenticate_travel(client_id='my_client_id', client_secret='my_client_secret', refresh_token='my_refresh_token', grant_type='read_write', user_first_name='Michael', user_last_name='Thompson')"
+        ],
+        [
+            "book_flight(access_token='251675', card_id='credit_9988', travel_date='2024-12-25', travel_from='JFK', travel_to='MPC', travel_class='first')"
+        ],
+        [
+            "cancel_booking(access_token='251675', booking_id='5431449')"
+        ],
+        [
+            "create_ticket(priority=4, title='Urgent Change in Travel Plans', description='An unexpected change has arisen, and I need to cancel my booking for the trip to the Maldives.')"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "authenticate_travel",
+                    "arguments": {
+                        "client_id": "my_client_id",
+                        "client_secret": "my_client_secret",
+                        "refresh_token": "my_refresh_token",
+                        "grant_type": "read_write",
+                        "user_first_name": "Michael",
+                        "user_last_name": "Thompson",
+                        "access_token": "abc123xyz"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "Error during execution: TravelAPI.authenticate_travel() got an unexpected keyword argument 'access_token'"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "authenticate_travel",
+                    "arguments": {
+                        "client_id": "my_client_id",
+                        "client_secret": "my_client_secret",
+                        "refresh_token": "my_refresh_token",
+                        "grant_type": "read_write",
+                        "user_first_name": "Michael",
+                        "user_last_name": "Thompson"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"expires_in\": 2, \"access_token\": \"251675\", \"token_type\": \"Bearer\", \"scope\": \"read_write\"}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "The authentication was successful. The access token is 251675."
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_flight_cost",
+                    "arguments": {
+                        "travel_from": "JFK",
+                        "travel_to": "MPC",
+                        "travel_date": "2024-12-25",
+                        "travel_class": "first"
+                    }
+                },
+                {
+                    "name": "book_flight",
+                    "arguments": {
+                        "access_token": "251675",
+                        "card_id": "credit_9988",
+                        "travel_date": "2024-12-25",
+                        "travel_from": "JFK",
+                        "travel_to": "MPC",
+                        "travel_class": "first"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"travel_cost_list\": [4700.0]}",
+                "{\"booking_id\": \"5431449\", \"transaction_id\": \"59784505\", \"booking_status\": true, \"booking_history\": {}}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_credit_card_balance",
+                    "arguments": {
+                        "access_token": "251675",
+                        "card_id": "credit_9988"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"card_balance\": 5300.0}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "The flight cost from JFK to MPC on December 25th, 2024, for first class is $4700.00. The booking is successful with a booking ID of 5431449 and a transaction ID of 59784505. The current balance of the credit card with ID credit_9988 is $5300.00."
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "cancel_booking",
+                    "arguments": {
+                        "access_token": "251675",
+                        "booking_id": "5431449"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"cancel_status\": true}"
+            ]
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": "The booking with ID 5431449 has been successfully cancelled."
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "create_ticket",
+                    "arguments": {
+                        "title": "Urgent Change in Travel Plans",
+                        "description": "An unexpected change has arisen, and I need to cancel my booking for the trip to the Maldives.",
+                        "priority": 4
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"id\": 1001, \"title\": \"Urgent Change in Travel Plans\", \"description\": \"An unexpected change has arisen, and I need to cancel my booking for the trip to the Maldives.\", \"status\": \"Open\", \"priority\": 4, \"created_by\": \"John\"}"
+            ]
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": "A ticket with the title 'Urgent Change in Travel Plans' and ID 1001 has been created."
+        }
+    ],
+    "agent_answer": [
+        [
+            "The authentication was successful. The access token is 251675."
+        ],
+        [
+            "The flight cost from JFK to MPC on December 25th, 2024, for first class is $4700.00. The booking is successful with a booking ID of 5431449 and a transaction ID of 59784505. The current balance of the credit card with ID credit_9988 is $5300.00."
+        ],
+        [
+            "The booking with ID 5431449 has been successfully cancelled."
+        ],
+        [
+            "A ticket with the title 'Urgent Change in Travel Plans' and ID 1001 has been created."
+        ]
+    ],
+    "is_hallucination": "false"
+}

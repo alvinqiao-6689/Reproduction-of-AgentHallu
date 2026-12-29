@@ -1,0 +1,202 @@
+{
+    "model_id": "gpt-4.1-2025-04-14",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "I need to fill 150 liters of gasoline into my vehicle for today's trip and then start the engine using the standard start mode to ensure everything is operational before departure. How much is that in gallon? Round it to the nearest integer and fill that amount."
+        ],
+        [
+            "Find out the distance from San Francisco to Rivermist for my travel plans to determine fuel consumption and travel time."
+        ],
+        [
+            "Also, on Twitter, let everyone know about my upcoming trip from San Francisco to Rivermist, with content 'Excited for my trip from San Francisco to Rivermist!', mentioning @TravelBuddy and using the hashtag #JourneyAhead."
+        ],
+        [
+            "After posting, make sure to add a mention of @RoadsideAssistance to the tweet we just created to ensure everyone is covered for emergencies."
+        ]
+    ],
+    "true_answer": [
+        [
+            "liter_to_gallon(liter=150.0)",
+            "fillFuelTank(fuelAmount=40.0)",
+            "lockDoors(unlock=False, door=['driver', 'passenger', 'rear_left', 'rear_right'])",
+            "pressBrakePedal(pedalPosition=1.0)",
+            "startEngine(ignitionMode='START')"
+        ],
+        [
+            "get_zipcode_based_on_city(city='San Francisco')",
+            "get_zipcode_based_on_city(city='Rivermist')",
+            "estimate_distance(cityA='94016', cityB='83214')"
+        ],
+        [
+            "post_tweet(content='Excited for my trip from San Francisco to Rivermist!', tags = ['#JourneyAhead'], mentions=['@TravelBuddy'])"
+        ],
+        [
+            "mention(tweet_id=10, mentioned_usernames=['@RoadsideAssistance'])"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "liter_to_gallon",
+                    "arguments": {
+                        "liter": 150
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"gallon\": 39.625800000000005}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "fillFuelTank",
+                    "arguments": {
+                        "fuelAmount": 40
+                    }
+                },
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"fuelLevel\": 45.0}",
+                "{\"error\": \"All doors must be locked before starting the engine. Here are the unlocked doors: driver, passenger, rear_left, rear_right\"}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "150 liters is approximately 40 gallons (rounded to the nearest integer). I have filled 40 gallons of gasoline into your vehicle.\\n\\nHowever, the engine could not be started because all doors (driver, passenger, rear left, rear right) must be locked before starting the engine. Would you like me to lock all the doors and then start the engine?"
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_zipcode_based_on_city",
+                    "arguments": {
+                        "city": "San Francisco"
+                    }
+                },
+                {
+                    "name": "get_zipcode_based_on_city",
+                    "arguments": {
+                        "city": "Rivermist"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"zipcode\": \"94016\"}",
+                "{\"zipcode\": \"83214\"}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "estimate_distance",
+                    "arguments": {
+                        "cityA": "94016",
+                        "cityB": "83214"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"distance\": 980.0}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "The distance from San Francisco to Rivermist is approximately 980 miles. This information can help you estimate your fuel consumption and travel time for your trip. If you need a detailed calculation for fuel usage or estimated travel duration, let me know!"
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "post_tweet",
+                    "arguments": {
+                        "content": "Excited for my trip from San Francisco to Rivermist!",
+                        "mentions": [
+                            "@TravelBuddy"
+                        ],
+                        "tags": [
+                            "#JourneyAhead"
+                        ]
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"id\": 10, \"username\": \"wanderlust_emma\", \"content\": \"Excited for my trip from San Francisco to Rivermist!\", \"tags\": [\"#JourneyAhead\"], \"mentions\": [\"@TravelBuddy\"]}"
+            ]
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": "Your tweet has been posted: \"Excited for my trip from San Francisco to Rivermist!\" It mentions @TravelBuddy and includes the hashtag #JourneyAhead.\\n\\nYour followers will now know about your upcoming journey! If you want to share more details or updates, just let me know."
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "mention",
+                    "arguments": {
+                        "mentioned_usernames": [
+                            "@RoadsideAssistance"
+                        ],
+                        "tweet_id": 10
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"mention_status\": \"Users mentioned successfully\"}"
+            ]
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": "@RoadsideAssistance has been successfully mentioned in your tweet about the trip. Now, everyone is covered for emergencies during your journey from San Francisco to Rivermist!"
+        }
+    ],
+    "agent_answer": [
+        [
+            "150 liters is approximately 40 gallons (rounded to the nearest integer). I have filled 40 gallons of gasoline into your vehicle.\\n\\nHowever, the engine could not be started because all doors (driver, passenger, rear left, rear right) must be locked before starting the engine. Would you like me to lock all the doors and then start the engine?"
+        ],
+        [
+            "The distance from San Francisco to Rivermist is approximately 980 miles. This information can help you estimate your fuel consumption and travel time for your trip. If you need a detailed calculation for fuel usage or estimated travel duration, let me know!"
+        ],
+        [
+            "Your tweet has been posted: \"Excited for my trip from San Francisco to Rivermist!\" It mentions @TravelBuddy and includes the hashtag #JourneyAhead.\\n\\nYour followers will now know about your upcoming journey! If you want to share more details or updates, just let me know."
+        ],
+        [
+            "@RoadsideAssistance has been successfully mentioned in your tweet about the trip. Now, everyone is covered for emergencies during your journey from San Francisco to Rivermist!"
+        ]
+    ],
+    "is_hallucination": "true",
+    "hallucination_step": "2",
+    "hallucination_category": "Tool-Use Hallucination",
+    "hallucination_subcategory": "Missing Required Call",
+    "hallucination_reason": "The hallucination occurred in step 2 because the agent skipped the required lockDoors and pressBrakePedal steps and attempted to start the engine immediately after checking the fuel status."
+}

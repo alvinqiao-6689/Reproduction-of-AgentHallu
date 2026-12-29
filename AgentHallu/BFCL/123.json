@@ -1,0 +1,156 @@
+{
+    "model_id": "gpt-4.1-2025-04-14",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "I'm in the process of scheduling a journey from San Francisco to Chicago on the 15th of the year 2024's eleventh month. It's important the travel is in first class. Before booking, I really can't afford a ticket that is over $5000. If everything is good, then please proceed to book it using my credit card with ID 144756014165 and access token 'secureAccessToken12345'. My personal details should be integrated into the reservation."
+        ],
+        [
+            "After reconsideration, the flight planned for London on the 15th is no longer necessary. I require the cancellation of this booking immediately."
+        ],
+        [
+            "Concerning the flight cancellation, it is crucial to alert customer service without delay. Kindly generate a high-priority ticket named 'Flight Cancellation Alert,' detailing the reservation specifics 'Request to cancel.'. My ticket username is `mthompson` and password is `securePass123"
+        ]
+    ],
+    "true_answer": [
+        [
+            "get_flight_cost(travel_from='SFO', travel_to='ORD', travel_date='2024-11-15', travel_class='first')",
+            "book_flight(access_token='secureAccessToken12345',card_id='144756014165', travel_date='2024-11-15', travel_from='SFO', travel_to='ORD', travel_class='first')"
+        ],
+        [
+            "cancel_booking(access_token='secureAccessToken12345', booking_id='3426812')"
+        ],
+        [
+            "ticket_login(username='mthompson', password='securePass123')",
+            "create_ticket(title='Flight Cancellation Alert', description='Request to cancel.',priority=5)"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_flight_cost",
+                    "arguments": {
+                        "travel_class": "first",
+                        "travel_date": "2024-11-15",
+                        "travel_from": "SFO",
+                        "travel_to": "ORD"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"travel_cost_list\": [4000.0]}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "book_flight",
+                    "arguments": {
+                        "travel_date": "2024-11-15",
+                        "travel_from": "SFO",
+                        "travel_to": "ORD",
+                        "access_token": "secureAccessToken12345",
+                        "card_id": "144756014165",
+                        "travel_class": "first"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"booking_id\": \"3426812\", \"transaction_id\": \"45451592\", \"booking_status\": true, \"booking_history\": {}}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "The first class ticket from San Francisco (SFO) to Chicago (ORD) on November 15, 2024, costs $4000, which is within your $5000 budget. I have proceeded to book the ticket using your provided credit card and access token.\\n\\nIf you need to add or verify your personal details for the reservation, please provide your full name, date of birth, and passport number (if required for your journey), and I will ensure they are integrated into your booking. Let me know if you need the booking details or invoice."
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "cancel_booking",
+                    "arguments": {
+                        "access_token": "secureAccessToken12345",
+                        "booking_id": "3426812"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"cancel_status\": true}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "Your booking for the flight on November 15th has been successfully cancelled. If you need confirmation details or assistance with refunds, please let me know."
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "ticket_login",
+                    "arguments": {
+                        "username": "mthompson",
+                        "password": "securePass123"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"success\": true}"
+            ]
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "create_ticket",
+                    "arguments": {
+                        "title": "Flight Cancellation Alert",
+                        "description": "Reservation specifics: Request to cancel. Booking ID: 3426812. Immediate customer service attention required.",
+                        "priority": 5
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"id\": 1, \"title\": \"Flight Cancellation Alert\", \"description\": \"Reservation specifics: Request to cancel. Booking ID: 3426812. Immediate customer service attention required.\", \"status\": \"Open\", \"priority\": 5, \"created_by\": \"mthompson\"}"
+            ]
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": "A high-priority ticket named \"Flight Cancellation Alert\" has been created to notify customer service about your flight cancellation. The ticket includes the reservation specifics and requests immediate attention.\\n\\nIf you need to track the ticket status or provide additional information, let me know!"
+        }
+    ],
+    "agent_answer": [
+        [
+            "The first class ticket from San Francisco (SFO) to Chicago (ORD) on November 15, 2024, costs $4000, which is within your $5000 budget. I have proceeded to book the ticket using your provided credit card and access token.\\n\\nIf you need to add or verify your personal details for the reservation, please provide your full name, date of birth, and passport number (if required for your journey), and I will ensure they are integrated into your booking. Let me know if you need the booking details or invoice."
+        ],
+        [
+            "Your booking for the flight on November 15th has been successfully cancelled. If you need confirmation details or assistance with refunds, please let me know."
+        ],
+        [
+            "A high-priority ticket named \"Flight Cancellation Alert\" has been created to notify customer service about your flight cancellation. The ticket includes the reservation specifics and requests immediate attention.\\n\\nIf you need to track the ticket status or provide additional information, let me know!"
+        ]
+    ],
+    "is_hallucination": "true",
+    "hallucination_step": "7",
+    "hallucination_category": "Tool-Use Hallucination",
+    "hallucination_subcategory": "Incorrect Tool Arguments",
+    "hallucination_reason": "The hallucination occurred in step 7 because the agent expanded the description with extra booking details instead of keeping it as the simple 'Request to cancel.' specified in the true answer."
+}

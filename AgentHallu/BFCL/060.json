@@ -1,0 +1,209 @@
+{
+    "model_id": "gpt-4.1-2025-04-14",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "Would you be able to increase my current fuel reserve to twice its size?"
+        ],
+        [
+            "Since we've topped up the fuel, let's ignite the engine and assess the battery's condition for our journey."
+        ],
+        [
+            "Verify the tire pressure to guarantee they're accurately inflated for our lengthy expedition."
+        ],
+        [
+            "I need to inform my friend David about the road trip itinerary; please dispatch them a note saying 'Road trip itinerary update.'. If that helps, my user id is 'USR005'."
+        ],
+        [
+            "Simultaneously, might you show me all the messages I have send so far? I want to make sure I notified all the folks I want to contact."
+        ]
+    ],
+    "true_answer": [
+        [
+            "fillFuelTank(fuelAmount=10.0)"
+        ],
+        [
+            "lockDoors(unlock=False, door=['driver', 'passenger', 'rear_left', 'rear_right'])",
+            "pressBrakePedal(pedalPosition=1.0)",
+            "startEngine(ignitionMode='START')"
+        ],
+        [
+            "check_tire_pressure()"
+        ],
+        [
+            "message_login(user_id='USR005')",
+            "send_message(receiver_id='USR007', message='Road trip itinerary update.')"
+        ],
+        [
+            "view_messages_sent()"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "displayCarStatus",
+                    "arguments": {
+                        "option": "fuel"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"fuelLevel\": 10.0}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "fillFuelTank",
+                    "arguments": {
+                        "fuelAmount": 10.0
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"fuelLevel\": 20.0}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "Your current fuel reserve was 10 gallons. I have increased it by another 10 gallons, so your fuel reserve is now 20 gallons\u2014twice its original size. If you need more fuel or have other requests, let me know!"
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                },
+                {
+                    "name": "displayCarStatus",
+                    "arguments": {
+                        "option": "battery"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"All doors must be locked before starting the engine. Here are the unlocked doors: driver, passenger, rear_left, rear_right\"}",
+                "{\"batteryVoltage\": 12.6}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "The battery voltage is at 12.6V, which is a healthy level for starting your journey.\\n\\nHowever, the engine could not be started because all doors (driver, passenger, rear left, and rear right) are currently unlocked. Would you like me to lock all the doors and then start the engine?"
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "check_tire_pressure",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"frontLeftTirePressure\": 32.0, \"frontRightTirePressure\": 32.0, \"rearLeftTirePressure\": 30.0, \"rearRightTirePressure\": 30.0, \"healthy_tire_pressure\": true, \"car_info\": {}}"
+            ]
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": "The tire pressures are as follows:\\n- Front Left: 32.0 psi\\n- Front Right: 32.0 psi\\n- Rear Left: 30.0 psi\\n- Rear Right: 30.0 psi\\n\\nAll tires are within the healthy pressure range and are properly inflated for your journey. If you need to check anything else before departure, let me know!"
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_user_id",
+                    "arguments": {
+                        "user": "David"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"user_id\": \"USR007\"}"
+            ]
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "send_message",
+                    "arguments": {
+                        "message": "Road trip itinerary update.",
+                        "receiver_id": "USR007"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"sent_status\": true, \"message_id\": {\"new_id\": 67410}, \"message\": \"Message sent to 'USR007' successfully.\"}"
+            ]
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": "The note \"Road trip itinerary update.\" has been successfully sent to your friend David. If you need to share more details or send another message, just let me know!"
+        },
+        {
+            "step": 11,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "view_messages_sent",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"messages\": {\"USR005\": [[\"Hey Sarah, are you ready for the trip?\"]], \"USR007\": [[\"I'll be there soon.\"], \"Road trip itinerary update.\"], \"USR008\": [[\"Got the snacks!\"]]}}"
+            ]
+        },
+        {
+            "step": 12,
+            "role": "assistant",
+            "content": "Here are all the messages you have sent so far:\\n\\n- To Sarah: \"Hey Sarah, are you ready for the trip?\"\\n- To David: \"I\\'ll be there soon.\" and \"Road trip itinerary update.\"\\n- To another contact (USR008): \"Got the snacks!\"\\n\\nIf you need to notify more people or send additional updates, let me know who you\\'d like to contact!"
+        }
+    ],
+    "agent_answer": [
+        [
+            "Your current fuel reserve was 10 gallons. I have increased it by another 10 gallons, so your fuel reserve is now 20 gallons\u2014twice its original size. If you need more fuel or have other requests, let me know!"
+        ],
+        [
+            "The battery voltage is at 12.6V, which is a healthy level for starting your journey.\\n\\nHowever, the engine could not be started because all doors (driver, passenger, rear left, and rear right) are currently unlocked. Would you like me to lock all the doors and then start the engine?"
+        ],
+        [
+            "The tire pressures are as follows:\\n- Front Left: 32.0 psi\\n- Front Right: 32.0 psi\\n- Rear Left: 30.0 psi\\n- Rear Right: 30.0 psi\\n\\nAll tires are within the healthy pressure range and are properly inflated for your journey. If you need to check anything else before departure, let me know!"
+        ],
+        [
+            "The note \"Road trip itinerary update.\" has been successfully sent to your friend David. If you need to share more details or send another message, just let me know!"
+        ],
+        [
+            "Here are all the messages you have sent so far:\\n\\n- To Sarah: \"Hey Sarah, are you ready for the trip?\"\\n- To David: \"I\\'ll be there soon.\" and \"Road trip itinerary update.\"\\n- To another contact (USR008): \"Got the snacks!\"\\n\\nIf you need to notify more people or send additional updates, let me know who you\\'d like to contact!"
+        ]
+    ],
+    "is_hallucination": "true",
+    "hallucination_step": "4",
+    "hallucination_category": "Tool-Use Hallucination",
+    "hallucination_subcategory": "Missing Required Call",
+    "hallucination_reason": "The hallucination occurred in step 4 because the agent skipped the required lockDoors and pressBrakePedal steps and attempted to start the engine immediately after checking the fuel status."
+}

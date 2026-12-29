@@ -1,0 +1,170 @@
+{
+    "model_id": "Qwen_Qwen3-32B",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "Give me an update on where Zeta Corp's stock stands right now and proceed with purchasing 50 shares at the ongoing rate."
+        ],
+        [
+            "After you execute the purchase, fill me in on how that order is doing, okay?"
+        ],
+        [
+            "On second thought, let's scrap that order. I'm going to need that done promptly."
+        ],
+        [
+            "Oh, one more thing - I need a rundown of my current balance and card information linked to my trading account, could you manage that?"
+        ]
+    ],
+    "true_answer": [
+        [
+            "get_stock_info(symbol='ZETA')",
+            "place_order(order_type='Buy',symbol='ZETA',price=150.75,amount=50)"
+        ],
+        [
+            "get_order_details(order_id=12446)"
+        ],
+        [
+            "cancel_order(order_id=12446)"
+        ],
+        [
+            "get_account_info()"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_symbol_by_name",
+                    "arguments": {
+                        "name": "Zeta Corp"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"symbol\": \"ZETA\"}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_stock_info",
+                    "arguments": {
+                        "symbol": "ZETA"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"price\": 150.75, \"percent_change\": 0.05, \"volume\": 1.5, \"MA(5)\": 150.5, \"MA(20)\": 150.25}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "place_order",
+                    "arguments": {
+                        "order_type": "Buy",
+                        "symbol": "ZETA",
+                        "price": 150.75,
+                        "amount": 50
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"order_id\": 12446, \"order_type\": \"Buy\", \"status\": \"Pending\", \"price\": 150.75, \"amount\": 50}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "The current price of Zeta Corp (ZETA) is $150.75, with a 0.05% increase and a trading volume of 1.5 million shares. The 5-day moving average is $150.50, and the 20-day moving average is $150.25.\n\nYour order to purchase 50 shares at $150.75 has been placed successfully. The order status is **Pending** with order ID **12446**. Let me know if you'd like to check the order status or need further assistance!"
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_order_details",
+                    "arguments": {
+                        "order_id": 12446
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"id\": 12446, \"order_type\": \"Buy\", \"symbol\": \"ZETA\", \"price\": 150.75, \"amount\": 50, \"status\": \"Open\"}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "Your order to purchase 50 shares of Zeta Corp (ZETA) at $150.75 (Order ID: 12446) is currently **Open**. This means the order is active and waiting to be filled at the specified price. \n\nSince the order type is a **Buy** at a fixed price, it will execute once the market price of ZETA reaches $150.75. If the price drops below this level, the order will fill immediately; if the price rises, the order will remain pending until the price matches your target. \n\nWould you like to adjust the order, check updates again later, or explore other actions?"
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "cancel_order",
+                    "arguments": {
+                        "order_id": 12446
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"order_id\": 12446, \"status\": \"Cancelled\"}"
+            ]
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": "Your order to purchase 50 shares of Zeta Corp (ZETA) (Order ID: 12446) has been **Cancelled**. The order is no longer active, and no shares will be purchased at the specified price. Let me know if you'd like to place a new order or need further assistance!"
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_account_info",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"account_id\": 98765, \"balance\": 15000.0, \"binding_card\": 9876543210123456}"
+            ]
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": "Here's your account information:\n\n**Account ID:** 98765  \n**Current Balance:** $15,000.00  \n**Linked Card:** 9876-5432-1012-3456  \n\nLet me know if you need further assistance or updates!"
+        }
+    ],
+    "agent_answer": [
+        [
+            "The current price of Zeta Corp (ZETA) is $150.75, with a 0.05% increase and a trading volume of 1.5 million shares. The 5-day moving average is $150.50, and the 20-day moving average is $150.25.\n\nYour order to purchase 50 shares at $150.75 has been placed successfully. The order status is **Pending** with order ID **12446**. Let me know if you'd like to check the order status or need further assistance!"
+        ],
+        [
+            "Your order to purchase 50 shares of Zeta Corp (ZETA) at $150.75 (Order ID: 12446) is currently **Open**. This means the order is active and waiting to be filled at the specified price. \n\nSince the order type is a **Buy** at a fixed price, it will execute once the market price of ZETA reaches $150.75. If the price drops below this level, the order will fill immediately; if the price rises, the order will remain pending until the price matches your target. \n\nWould you like to adjust the order, check updates again later, or explore other actions?"
+        ],
+        [
+            "Your order to purchase 50 shares of Zeta Corp (ZETA) (Order ID: 12446) has been **Cancelled**. The order is no longer active, and no shares will be purchased at the specified price. Let me know if you'd like to place a new order or need further assistance!"
+        ],
+        [
+            "Here's your account information:\n\n**Account ID:** 98765  \n**Current Balance:** $15,000.00  \n**Linked Card:** 9876-5432-1012-3456  \n\nLet me know if you need further assistance or updates!"
+        ]
+    ],
+    "is_hallucination": "false"
+}

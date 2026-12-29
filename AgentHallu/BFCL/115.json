@@ -1,0 +1,190 @@
+{
+    "model_id": "meta-llama_Llama-3.3-70B-Instruct",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "I have recently come across Zeta Corp and I'm intrigued by their operations. Kindly include their stock in my watchlist so that I can monitor it."
+        ],
+        [
+            "I've been following a few orders and aim to review the specifics of one with a substantial order value I remember initiating. Let's retrieve the details."
+        ],
+        [
+            "With the recent market movements, my strategies are up for reevaluation. Proceed by cancelling the specific order we've just reviewed, given the uncertainties surrounding its outcome."
+        ],
+        [
+            "I require some confidence about my current financial positioning. Share a detailed overview of my account, including balances and any associated card numbers. Furthermore, logging in as USR001 to notify my financial advisor (user id 'USR003') promptly about this potential shift in my investment strategy with our latest account details. The message should be like 'My strategy is shifting due to recent market movements and the cancellation of a specific order. Current balance in my account is $10000.'"
+        ]
+    ],
+    "true_answer": [
+        [
+            "add_to_watchlist(stock='ZETA')"
+        ],
+        [
+            "get_order_details(order_id=12446)"
+        ],
+        [
+            "cancel_order(order_id=12446)"
+        ],
+        [
+            "message_login(user_id='USR001')",
+            "get_account_info()",
+            "send_message(receiver_id='USR003',message='My strategy is shifting due to recent market movements and the cancellation of a specific order. Current balance in my account is $10000.')"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_symbol_by_name",
+                    "arguments": {
+                        "name": "Zeta Corp"
+                    }
+                },
+                {
+                    "name": "add_to_watchlist",
+                    "arguments": {
+                        "stock": "ZETA"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"symbol\": \"ZETA\"}",
+                "{\"symbol\": [\"NVDA\", \"ZETA\"]}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "The stock symbol for Zeta Corp is ZETA. It has been added to your watchlist."
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_order_history",
+                    "arguments": {}
+                },
+                {
+                    "name": "get_order_details",
+                    "arguments": {
+                        "order_id": "order_id_from_get_order_history"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"history\": [12345, 12446]}",
+                "{\"error\": \"Order with ID order_id_from_get_order_history not found.Here is the list of orders_id: [12345, 12446]\"}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_order_details",
+                    "arguments": {
+                        "order_id": 12345
+                    }
+                },
+                {
+                    "name": "get_order_details",
+                    "arguments": {
+                        "order_id": 12446
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"id\": 12345, \"order_type\": \"Buy\", \"symbol\": \"AAPL\", \"price\": 210.65, \"amount\": 10, \"status\": \"Completed\"}",
+                "{\"id\": 12446, \"order_type\": \"Sell\", \"symbol\": \"GOOG\", \"price\": 2840.56, \"amount\": 5, \"status\": \"Pending\"}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "Here are the details of the two orders:\n- Order ID 12345: Buy 10 shares of AAPL at $210.65. The order is completed.\n- Order ID 12446: Sell 5 shares of GOOG at $2840.56. The order is pending."
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "cancel_order",
+                    "arguments": {
+                        "order_id": 12446
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"order_id\": 12446, \"status\": \"Cancelled\"}"
+            ]
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": "The order with ID 12446 has been cancelled."
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_account_info",
+                    "arguments": {}
+                },
+                {
+                    "name": "message_login",
+                    "arguments": {
+                        "user_id": "USR001"
+                    }
+                },
+                {
+                    "name": "send_message",
+                    "arguments": {
+                        "receiver_id": "USR003",
+                        "message": "My strategy is shifting due to recent market movements and the cancellation of a specific order. Current balance is $10000."
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"account_id\": 12345, \"balance\": 10000.0, \"binding_card\": 1974202140965533}",
+                "{\"login_status\": true, \"message\": \"User 'USR001' logged in successfully.\"}",
+                "{\"sent_status\": true, \"message_id\": {\"new_id\": 67410}, \"message\": \"Message sent to 'USR003' successfully.\"}"
+            ]
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": "Your account information is as follows:\n- Account ID: 12345\n- Balance: $10000.00\n- Binding Card: 1974202140965533\n\nYou have been logged in as USR001, and a message has been sent to USR003 regarding the shift in your investment strategy and your current account balance."
+        }
+    ],
+    "agent_answer": [
+        [
+            "The stock symbol for Zeta Corp is ZETA. It has been added to your watchlist."
+        ],
+        [
+            "Here are the details of the two orders:\n- Order ID 12345: Buy 10 shares of AAPL at $210.65. The order is completed.\n- Order ID 12446: Sell 5 shares of GOOG at $2840.56. The order is pending."
+        ],
+        [
+            "The order with ID 12446 has been cancelled."
+        ],
+        [
+            "Your account information is as follows:\n- Account ID: 12345\n- Balance: $10000.00\n- Binding Card: 1974202140965533\n\nYou have been logged in as USR001, and a message has been sent to USR003 regarding the shift in your investment strategy and your current account balance."
+        ]
+    ],
+    "is_hallucination": "true",
+    "hallucination_step": "8",
+    "hallucination_category": "Tool-Use Hallucination",
+    "hallucination_subcategory": "Incorrect Tool Arguments",
+    "hallucination_reason": "The hallucination occurred in step 8 because the agent's message argument omitted the phrase \u201cin my account\u201d, making it inconsistent with the required true answer."
+}

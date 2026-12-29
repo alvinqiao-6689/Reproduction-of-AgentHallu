@@ -1,0 +1,62 @@
+{
+  "num_samples": 693,
+  "num_valid_samples": 693,
+  "num_hallucinated": 443,
+  "num_non_hallucinated": 250,
+  "agents": {
+    "BFCL": 164,
+    "Camel": 93,
+    "Magentic_One": 94,
+    "Octotools": 47,
+    "OpenDeepSearch": 100,
+    "OpenManus": 104,
+    "SmolAgents": 91
+  },
+  "labels": {
+    "hallucinated": 443,
+    "non_hallucinated": 250
+  },
+  "categories": {
+    "Human-Interaction Hallucination": 73,
+    "Non-Hallucination": 250,
+    "Planning Hallucination": 67,
+    "Reasoning Hallucination": 118,
+    "Retrieval Hallucination": 82,
+    "Tool-Use Hallucination": 103
+  },
+  "subcategories": {
+    "Context Misalign": 18,
+    "Fact Derive": 37,
+    "Factual Reasoning": 18,
+    "General Reasoning": 18,
+    "Human-Interaction Hallucination": 73,
+    "Incorrect Tool Arguments": 36,
+    "Math Reasoning": 45,
+    "Missing Required Call": 32,
+    "Parallel Call Conflict": 12,
+    "Query Misalign": 18,
+    "Science Reasoning": 37,
+    "Summarize Misalign": 46,
+    "Task Decompose": 30,
+    "Unnecessary Tool Call": 23
+  },
+  "domains": {
+    "General Assistant": 71,
+    "Math": 127,
+    "Science": 147,
+    "Tool Use": 164,
+    "World Knowledge": 184
+  },
+  "trajectory_levels": {
+    "Level 1 (<=5)": 278,
+    "Level 2 (6-10)": 274,
+    "Level 3 (>=11)": 141
+  },
+  "trajectory_steps": {
+    "mean": 7.603174603174603,
+    "min": 3,
+    "max": 43
+  },
+  "validation_errors": [],
+  "sha256": "8a47caba3fb7cdaa68cc01a1b4479f731e970dc749118572dec6a2edd27ed08a"
+}

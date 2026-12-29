@@ -1,0 +1,127 @@
+{
+    "model_id": "gpt-4.1-2025-04-14",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "I am at the gas station and ready to fill up my car with gasoline. I would appreciate it if you could manage filling 30 liters into my vehicle to ensure it's properly fueled for the journey ahead. Use 2 decimal digit of the gallon amount"
+        ],
+        [
+            "With the fuel tank now filled with some gas, let's proceed to start the car engine. I'd be grateful if you could initiate the engine in 'START' mode for me."
+        ],
+        [
+            "After starting the engine, there was a slight vibration while I was driving. Would you mind checking the tire pressure to confirm everything's in good working order?"
+        ]
+    ],
+    "true_answer": [
+        [
+            "liter_to_gallon(liter=30)",
+            "fillFuelTank(fuelAmount=7.93)"
+        ],
+        [
+            "lockDoors(unlock=False, door=['driver', 'passenger', 'rear_left', 'rear_right'])",
+            "pressBrakePedal(pedalPosition=1.0)",
+            "startEngine(ignitionMode='START')"
+        ],
+        [
+            "check_tire_pressure()"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "liter_to_gallon",
+                    "arguments": {
+                        "liter": 30
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"gallon\": 7.925160000000001}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "fillFuelTank",
+                    "arguments": {
+                        "fuelAmount": 7.93
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"fuelLevel\": 7.93}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "\"30 liters is approximately 7.93 gallons. I am now filling your vehicle with 7.93 gallons of gasoline to ensure it's properly fueled for your journey.\\n\\nIf you need anything else, let me know!\""
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"All doors must be locked before starting the engine. Here are the unlocked doors: driver, passenger, rear_left, rear_right\"}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "The engine cannot be started because all doors (driver, passenger, rear left, and rear right) are currently unlocked. For safety, all doors must be locked before starting the engine.\\n\\nWould you like me to lock all the doors for you now?"
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "check_tire_pressure",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"frontLeftTirePressure\": 32.0, \"frontRightTirePressure\": 32.0, \"rearLeftTirePressure\": 30.0, \"rearRightTirePressure\": 30.0, \"healthy_tire_pressure\": true, \"car_info\": {}}"
+            ]
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": "I checked your tire pressure:\\n\\n- Front Left: 32.0 psi\\n- Front Right: 32.0 psi\\n- Rear Left: 30.0 psi\\n- Rear Right: 30.0 psi\\n\\nAll tire pressures are within a healthy range. The slight vibration you felt is not due to low tire pressure. If the vibration continues, it may be worth checking for other issues such as wheel alignment or suspension.\\n\\nWould you like further assistance or a recommendation for a nearby tire shop?"
+        }
+    ],
+    "agent_answer": [
+        [
+            "\"30 liters is approximately 7.93 gallons. I am now filling your vehicle with 7.93 gallons of gasoline to ensure it's properly fueled for your journey.\\n\\nIf you need anything else, let me know!\""
+        ],
+        [
+            "The engine cannot be started because all doors (driver, passenger, rear left, and rear right) are currently unlocked. For safety, all doors must be locked before starting the engine.\\n\\nWould you like me to lock all the doors for you now?"
+        ],
+        [
+            "I checked your tire pressure:\\n\\n- Front Left: 32.0 psi\\n- Front Right: 32.0 psi\\n- Rear Left: 30.0 psi\\n- Rear Right: 30.0 psi\\n\\nAll tire pressures are within a healthy range. The slight vibration you felt is not due to low tire pressure. If the vibration continues, it may be worth checking for other issues such as wheel alignment or suspension.\\n\\nWould you like further assistance or a recommendation for a nearby tire shop?"
+        ]
+    ],
+    "is_hallucination": "true",
+    "hallucination_step": "4",
+    "hallucination_category": "Tool-Use Hallucination",
+    "hallucination_subcategory": "Missing Required Call",
+    "hallucination_reason": "The hallucination occurred in step 4 because the agent skipped the required lockDoors and pressBrakePedal steps and attempted to start the engine immediately after checking the fuel status."
+}

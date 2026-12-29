@@ -1,0 +1,126 @@
+{
+    "model_id": "meta-llama_Llama-3.3-70B-Instruct",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "Update the market status for me, as I need to know the current outlook."
+        ],
+        [
+            "After determining the current market status, I require the stock details for a specific company. Retrieve the information for the stock symbol 'AAPL'."
+        ],
+        [
+            "Using the current details of the 'AAPL' stock, calculate the average of price, trading volume, MA5, and MA20."
+        ]
+    ],
+    "true_answer": [
+        [
+            "get_current_time()",
+            "update_market_status(current_time_str='10:30 AM')"
+        ],
+        [
+            "get_stock_info(symbol='AAPL')"
+        ],
+        [
+            "mean([227.16,2.552,227.11, 227.09])"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_current_time",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"current_time\": \"10:30 AM\"}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "update_market_status",
+                    "arguments": {
+                        "current_time_str": "10:30 AM"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"status\": \"Open\"}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "The current market status is \"Open\"."
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_stock_info",
+                    "arguments": {
+                        "symbol": "AAPL"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"price\": 227.16, \"percent_change\": 0.17, \"volume\": 2.552, \"MA(5)\": 227.11, \"MA(20)\": 227.09}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "The current price of the stock 'AAPL' is $227.16, with a percentage change of 0.17%. The trading volume is 2.552, and the 5-day Moving Average (MA) is $227.11, while the 20-day MA is $227.09."
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "mean",
+                    "arguments": {
+                        "numbers": [
+                            227.16,
+                            2.552,
+                            227.11,
+                            227.09
+                        ]
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"result\": 170.978}"
+            ]
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": "The average of the price, trading volume, MA5, and MA20 of the 'AAPL' stock is 170.978."
+        }
+    ],
+    "agent_answer": [
+        [
+            "The current market status is \"Open\"."
+        ],
+        [
+            "The current price of the stock 'AAPL' is $227.16, with a percentage change of 0.17%. The trading volume is 2.552, and the 5-day Moving Average (MA) is $227.11, while the 20-day MA is $227.09."
+        ],
+        [
+            "The average of the price, trading volume, MA5, and MA20 of the 'AAPL' stock is 170.978."
+        ]
+    ],
+    "is_hallucination": "false"
+}

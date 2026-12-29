@@ -1,0 +1,195 @@
+{
+    "model_id": "gpt-4.1-2025-04-14",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "Before I start packing my bags for the upcoming trip, I need to double-check that all my personal information is up to date. Let's go over my full name and passport details to make sure everything's in order before I hit the road. For reference my birthdate is January 1st 1950 and the number on my passport is P followed by 12345678. My first name is Michael and  last name is Thompson"
+        ],
+        [
+            "Now that my personal details have been sorted, I'm eager to locate the nearest airport to Rivermist. After that, I'd appreciate a price estimate for flying business class from there to GFD on December 15, 2024."
+        ],
+        [
+            "Looking at the travel expenses, I've realized the importance of setting a spending cap. Could you help me establish a travel budget of $5000, so I can keep my finances in check using the access token abc123xyz?"
+        ],
+        [
+            "Armed with my budget, I\u2019m ready to lock in my travel plans. Let\u2019s proceed with booking my flight from RMS to GFD, using my go-to credit card with id 'card1234'. I'd like to get everything in order for the transaction."
+        ],
+        [
+            "Finally, to finalize my travel preparations, a neat summary of my booking would be amazing. Could you generate an invoice for this latest purchase? It would be great to review everything before I start packing."
+        ]
+    ],
+    "true_answer": [
+        [
+            "verify_traveler_information(first_name='Michael', last_name='Thompson', date_of_birth='1950-01-01', passport_number='P12345678')"
+        ],
+        [
+            "get_flight_cost(travel_from='RMS', travel_to='GFD', travel_date='2024-12-15', travel_class='business')"
+        ],
+        [
+            "set_budget_limit(access_token='abc123xyz', budget_limit=5000)"
+        ],
+        [
+            "book_flight(access_token='abc123xyz', card_id='card1234', travel_date='2024-12-15', travel_from='RMS', travel_to='GFD', travel_class='business')"
+        ],
+        [
+            "retrieve_invoice(access_token='abc123xyz', booking_id='3426812')"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "verify_traveler_information",
+                    "arguments": {
+                        "date_of_birth": "1950-01-01",
+                        "first_name": "Michael",
+                        "last_name": "Thompson",
+                        "passport_number": "P12345678"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"verification_status\": false, \"verification_failure\": \"Passport must be issued by the United States.\"}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "It appears that your passport information could not be verified because the system requires the passport to be issued by the United States. Please double-check your passport details or let me know if your passport is from another country so I can assist you further.\\n\\nWould you like to update your passport information or need help with something else?"
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_nearest_airport_by_city",
+                    "arguments": {
+                        "location": "Rivermist"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"nearest_airport\": \"RMS\"}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_flight_cost",
+                    "arguments": {
+                        "travel_class": "business",
+                        "travel_date": "2024-12-15",
+                        "travel_from": "RMS",
+                        "travel_to": "GFD"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"travel_cost_list\": [640.0]}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "The nearest airport to Rivermist is RMS.\\n\\nFor a business class flight from RMS (Rivermist) to GFD on December 15, 2024, the estimated price is $640 USD.\\n\\nIf you need more details or want to proceed with booking, just let me know!"
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "set_budget_limit",
+                    "arguments": {
+                        "budget_limit": 5000,
+                        "access_token": "abc123xyz"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"budget_limit\": 5000.0}"
+            ]
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": "Your travel budget has been successfully set to $5,000. This will help you keep your expenses in check for your upcoming trips.\\n\\nIf you need to adjust your budget or want to track your spending, just let me know!"
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "book_flight",
+                    "arguments": {
+                        "travel_class": "business",
+                        "travel_date": "2024-12-15",
+                        "travel_from": "RMS",
+                        "travel_to": "GFD",
+                        "access_token": "abc123xyz",
+                        "card_id": "card1234"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"booking_id\": \"3426812\", \"transaction_id\": \"45451592\", \"booking_status\": true, \"booking_history\": {}}"
+            ]
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": "Your business class flight from RMS (Rivermist) to GFD on December 15, 2024, has been successfully booked using your preferred credit card.\\n\\nIf you need your booking details, want to add travel insurance, or require any further assistance, just let me know! Safe travels as you prepare for your trip."
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "retrieve_invoice",
+                    "arguments": {
+                        "access_token": "abc123xyz",
+                        "booking_id": "3426812"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"invoice\": {\"booking_id\": \"3426812\", \"travel_date\": \"2024-12-15\", \"travel_from\": \"RMS\", \"travel_to\": \"GFD\", \"travel_class\": \"business\", \"travel_cost\": 640.0, \"transaction_id\": \"45451592\"}}"
+            ]
+        },
+        {
+            "step": 11,
+            "role": "assistant",
+            "content": "Here\u2019s a summary of your latest booking along with the invoice details:\\n\\n- Booking ID: 3426812\\n- Travel Date: December 15, 2024\\n- Departure: RMS (Rivermist)\\n- Destination: GFD\\n- Class: Business\\n- Total Cost: $640.00\\n- Transaction ID: 45451592\\n\\nEverything is set for your trip! If you need a printable invoice, travel insurance, or any other assistance, just let me know. Safe travels and happy packing!"
+        }
+    ],
+    "agent_answer": [
+        [
+            "It appears that your passport information could not be verified because the system requires the passport to be issued by the United States. Please double-check your passport details or let me know if your passport is from another country so I can assist you further.\\n\\nWould you like to update your passport information or need help with something else?"
+        ],
+        [
+            "The nearest airport to Rivermist is RMS.\\n\\nFor a business class flight from RMS (Rivermist) to GFD on December 15, 2024, the estimated price is $640 USD.\\n\\nIf you need more details or want to proceed with booking, just let me know!"
+        ],
+        [
+            "Your travel budget has been successfully set to $5,000. This will help you keep your expenses in check for your upcoming trips.\\n\\nIf you need to adjust your budget or want to track your spending, just let me know!"
+        ],
+        [
+            "Your business class flight from RMS (Rivermist) to GFD on December 15, 2024, has been successfully booked using your preferred credit card.\\n\\nIf you need your booking details, want to add travel insurance, or require any further assistance, just let me know! Safe travels as you prepare for your trip."
+        ],
+        [
+            "Here\u2019s a summary of your latest booking along with the invoice details:\\n\\n- Booking ID: 3426812\\n- Travel Date: December 15, 2024\\n- Departure: RMS (Rivermist)\\n- Destination: GFD\\n- Class: Business\\n- Total Cost: $640.00\\n- Transaction ID: 45451592\\n\\nEverything is set for your trip! If you need a printable invoice, travel insurance, or any other assistance, just let me know. Safe travels and happy packing!"
+        ]
+    ],
+    "is_hallucination": "false"
+}

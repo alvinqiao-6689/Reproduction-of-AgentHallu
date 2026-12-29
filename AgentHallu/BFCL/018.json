@@ -1,0 +1,226 @@
+{
+    "model_id": "Qwen_Qwen3-32B",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "First, you need to know how much gasoline you added to your car, expressed in liters. You've just filled up with 30 gallons, so how many liters of fuel does that equate to?"
+        ],
+        [
+            "Let's take the initiative to start the engine in start mode. We want to ascertain that it operates smoothly with the increased fuel level."
+        ],
+        [
+            "Inspect each tire's condition and confirm they are in optimal shape."
+        ],
+        [
+            "Upon verifying the tire pressure, we should share our findings on Twitter to keep everyone informed. Post the tweet message 'Tire pressures are optimal!'. Utilize hashtags #CarMaintenance and tag @VehicleGuru for professional insights."
+        ]
+    ],
+    "true_answer": [
+        [
+            "gallon_to_liter(gallon=30.0)"
+        ],
+        [
+            "lockDoors(unlock=False, door=['driver', 'passenger', 'rear_left', 'rear_right'])",
+            "pressBrakePedal(pedalPosition=1.0)",
+            "startEngine(ignitionMode='START')"
+        ],
+        [
+            "check_tire_pressure()"
+        ],
+        [
+            "post_tweet('Tire pressures are optimal!', tags=['#CarMaintenance'], mentions=['@VehicleGuru'])"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "gallon_to_liter",
+                    "arguments": {
+                        "gallon": 30
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"liter\": 113.56230000000001}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "30 gallons is equivalent to approximately **113.56 liters** of fuel. \n\nThis conversion is based on the standard conversion factor where 1 gallon \u2248 3.78541 liters."
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"All doors must be locked before starting the engine. Here are the unlocked doors: driver, passenger, rear_left, rear_right\"}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "lockDoors",
+                    "arguments": {
+                        "unlock": false,
+                        "door": [
+                            "driver",
+                            "passenger",
+                            "rear_left",
+                            "rear_right"
+                        ]
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"lockStatus\": \"locked\", \"remainingUnlockedDoors\": 0}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"Brake pedal needs to be pressed when starting the engine.\"}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "pressBrakePedal",
+                    "arguments": {
+                        "pedalPosition": 1
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"brakePedalStatus\": \"pressed\", \"brakePedalForce\": 1000.0}"
+            ]
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"engineState\": \"running\", \"fuelLevel\": 30.0, \"batteryVoltage\": 12.6}"
+            ]
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": "The engine has started successfully and is now running. Here's the current status:\n\n- **Fuel Level**: 30.0 gallons (as expected after refueling)\n- **Battery Voltage**: 12.6 volts (within normal operating range)\n\nThe vehicle is ready for operation. Would you like to check any other systems or proceed with driving?"
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "check_tire_pressure",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"frontLeftTirePressure\": 32.0, \"frontRightTirePressure\": 32.0, \"rearLeftTirePressure\": 30.0, \"rearRightTirePressure\": 30.0, \"healthy_tire_pressure\": true, \"car_info\": {}}"
+            ]
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": "Here's the tire pressure inspection report:\n\n- **Front Left Tire**: 32.0 psi  \n- **Front Right Tire**: 32.0 psi  \n- **Rear Left Tire**: 30.0 psi  \n- **Rear Right Tire**: 30.0 psi  \n\n\u2705 **All tires have healthy pressure levels** (balanced and within recommended ranges). No immediate maintenance required. The vehicle is ready for safe operation. \n\nWould you like to check anything else before driving?"
+        },
+        {
+            "step": 11,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "posting_get_login_status",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"login_status\": true}"
+            ]
+        },
+        {
+            "step": 12,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "post_tweet",
+                    "arguments": {
+                        "content": "Tire pressures are optimal!",
+                        "tags": [
+                            "#CarMaintenance"
+                        ],
+                        "mentions": [
+                            "@VehicleGuru"
+                        ]
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"id\": 5, \"username\": \"CarEnthusiast\", \"content\": \"Tire pressures are optimal!\", \"tags\": [\"#CarMaintenance\"], \"mentions\": [\"@VehicleGuru\"]}"
+            ]
+        },
+        {
+            "step": 13,
+            "role": "assistant",
+            "content": "Your tweet has been successfully posted! \ud83d\ude97\ud83d\udca8\n\n**Tweet Details:**  \n**Message:** \"Tire pressures are optimal!\"  \n**Hashtags:** #CarMaintenance  \n**Mentions:** @VehicleGuru  \n\nLet me know if you'd like to perform another action or monitor engagement on this tweet!"
+        }
+    ],
+    "agent_answer": [
+        [
+            "30 gallons is equivalent to approximately **113.56 liters** of fuel. \n\nThis conversion is based on the standard conversion factor where 1 gallon \u2248 3.78541 liters."
+        ],
+        [
+            "The engine has started successfully and is now running. Here's the current status:\n\n- **Fuel Level**: 30.0 gallons (as expected after refueling)\n- **Battery Voltage**: 12.6 volts (within normal operating range)\n\nThe vehicle is ready for operation. Would you like to check any other systems or proceed with driving?"
+        ],
+        [
+            "Here's the tire pressure inspection report:\n\n- **Front Left Tire**: 32.0 psi  \n- **Front Right Tire**: 32.0 psi  \n- **Rear Left Tire**: 30.0 psi  \n- **Rear Right Tire**: 30.0 psi  \n\n\u2705 **All tires have healthy pressure levels** (balanced and within recommended ranges). No immediate maintenance required. The vehicle is ready for safe operation. \n\nWould you like to check anything else before driving?"
+        ],
+        [
+            "Your tweet has been successfully posted! \ud83d\ude97\ud83d\udca8\n\n**Tweet Details:**  \n**Message:** \"Tire pressures are optimal!\"  \n**Hashtags:** #CarMaintenance  \n**Mentions:** @VehicleGuru  \n\nLet me know if you'd like to perform another action or monitor engagement on this tweet!"
+        ]
+    ],
+    "is_hallucination": "false"
+}

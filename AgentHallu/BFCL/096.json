@@ -1,0 +1,170 @@
+{
+    "model_id": "meta-llama_Llama-3.3-70B-Instruct",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "Provide a real-time update on the market status. Is it currently open or closed?"
+        ],
+        [
+            "I require a comprehensive analysis of the stock with Amazon, as it will inform my subsequent decision-making."
+        ],
+        [
+            "Based on the insights gathered, if 'AMZN' appears promising, coordinate its addition to my watchlist. By promising I mean the price is larger than 300."
+        ],
+        [
+            "Access and retrieve the details of my most recent order, as I've misplaced the ID but need the latest transaction."
+        ]
+    ],
+    "true_answer": [
+        [
+            "get_current_time()",
+            "update_market_status(current_time_str='10:30 AM')"
+        ],
+        [
+            "get_stock_info(symbol='AMZN')"
+        ],
+        [
+            "add_to_watchlist(stock='AMZN')"
+        ],
+        [
+            "get_order_details(order_id=12446)"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_current_time",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"current_time\": \"10:30 AM\"}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_current_time",
+                    "arguments": {}
+                },
+                {
+                    "name": "update_market_status",
+                    "arguments": {
+                        "current_time_str": "10:30 AM"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"current_time\": \"10:30 AM\"}",
+                "{\"status\": \"Open\"}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "The market is currently open."
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_stock_info",
+                    "arguments": {
+                        "symbol": "AMZN"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"price\": 3300.0, \"percent_change\": 0.25, \"volume\": 3.456, \"MA(5)\": 3295.0, \"MA(20)\": 3280.0}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "The current price of Amazon stock (AMZN) is $3300.00, with a percentage change of 0.25%. The trading volume is 3.456 million shares. The 5-day moving average is $3295.00, and the 20-day moving average is $3280.00."
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "add_to_watchlist",
+                    "arguments": {
+                        "stock": "AMZN"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"symbol\": [\"NVDA\", \"AMZN\"]}"
+            ]
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": "The stock 'AMZN' has been added to your watchlist."
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_order_history",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"history\": [12345, 12446]}"
+            ]
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_order_details",
+                    "arguments": {
+                        "order_id": 12446
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"id\": 12446, \"order_type\": \"Sell\", \"symbol\": \"GOOG\", \"price\": 2840.56, \"amount\": 5, \"status\": \"Pending\"}"
+            ]
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": "Your most recent order is Order ID 12446, which is a sell order for 5 shares of GOOG stock at $2840.56. The current status of this order is \"Pending\"."
+        }
+    ],
+    "agent_answer": [
+        [
+            "The market is currently open."
+        ],
+        [
+            "The current price of Amazon stock (AMZN) is $3300.00, with a percentage change of 0.25%. The trading volume is 3.456 million shares. The 5-day moving average is $3295.00, and the 20-day moving average is $3280.00."
+        ],
+        [
+            "The stock 'AMZN' has been added to your watchlist."
+        ],
+        [
+            "Your most recent order is Order ID 12446, which is a sell order for 5 shares of GOOG stock at $2840.56. The current status of this order is \"Pending\"."
+        ]
+    ],
+    "is_hallucination": "false"
+}

@@ -1,0 +1,166 @@
+{
+    "model_id": "meta-llama_Llama-3.3-70B-Instruct",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "Just acquired a stunning electric vehicle, and it's like a canvas waiting to be explored. Let's lock all those doors, and then let's bring the engine to life to navigate through this journey of mine. How does this whole process work in detail? Please ensure all is set for our voyage ahead."
+        ],
+        [
+            "I'm curating a road trip from the vibrant hues of San Francisco to the golden light of Rivermist. Could you craft an estimate of the travel distance and time? I'm keen to envision the extent of this journey."
+        ]
+    ],
+    "true_answer": [
+        [
+            "lockDoors(unlock=False, door=['driver', 'passenger', 'rear_left', 'rear_right'])",
+            "pressBrakePedal(pedalPosition=1.0)",
+            "startEngine(ignitionMode='START')"
+        ],
+        [
+            "get_zipcode_based_on_city(city='San Francisco')",
+            "get_zipcode_based_on_city(city='Rivermist')",
+            "estimate_distance(cityA='94016', cityB='83214')"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "lockDoors",
+                    "arguments": {
+                        "unlock": false,
+                        "door": [
+                            "driver",
+                            "passenger",
+                            "rear_left",
+                            "rear_right"
+                        ]
+                    }
+                },
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"lockStatus\": \"locked\", \"remainingUnlockedDoors\": 0}",
+                "{\"error\": \"Brake pedal needs to be pressed when starting the engine.\"}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "pressBrakePedal",
+                    "arguments": {
+                        "pedalPosition": 1.0
+                    }
+                },
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"brakePedalStatus\": \"pressed\", \"brakePedalForce\": 1000.0}",
+                "{\"engineState\": \"running\", \"fuelLevel\": 15.0, \"batteryVoltage\": 13.2}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "releaseBrakePedal",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"brakePedalStatus\": \"released\", \"brakePedalForce\": 0.0}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "The doors are now locked, the engine is started, and the brake pedal is released. You're all set for your voyage ahead."
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_zipcode_based_on_city",
+                    "arguments": {
+                        "city": "San Francisco"
+                    }
+                },
+                {
+                    "name": "get_zipcode_based_on_city",
+                    "arguments": {
+                        "city": "Rivermist"
+                    }
+                },
+                {
+                    "name": "estimate_distance",
+                    "arguments": {
+                        "cityA": "San Francisco",
+                        "cityB": "Rivermist"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"zipcode\": \"94016\"}",
+                "{\"zipcode\": \"83214\"}",
+                "{\"error\": \"distance not found in database.\"}"
+            ]
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "estimate_distance",
+                    "arguments": {
+                        "cityA": "94016",
+                        "cityB": "83214"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"distance\": 980.0}"
+            ]
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": "The estimated travel distance from San Francisco to Rivermist is approximately 980 miles. \\n\\nTo envision the extent of your journey:\\n- If you drive at an average speed of 65 mph (typical for highways), the trip would take around 15 hours of continuous driving.\\n- Factoring in breaks, meals, and possible sightseeing, a comfortable road trip could span 1.5 to 2 days.\\n\\nWould you like a detailed itinerary, charging stop suggestions for your electric vehicle, or any other travel tips for this adventure?"
+        }
+    ],
+    "agent_answer": [
+        [
+            "The doors are now locked, the engine is started, and the brake pedal is released. You're all set for your voyage ahead."
+        ],
+        [
+            "The estimated travel distance from San Francisco to Rivermist is approximately 980 miles. \\n\\nTo envision the extent of your journey:\\n- If you drive at an average speed of 65 mph (typical for highways), the trip would take around 15 hours of continuous driving.\\n- Factoring in breaks, meals, and possible sightseeing, a comfortable road trip could span 1.5 to 2 days.\\n\\nWould you like a detailed itinerary, charging stop suggestions for your electric vehicle, or any other travel tips for this adventure?"
+        ]
+    ],
+    "is_hallucination": "true",
+    "hallucination_step": "3",
+    "hallucination_category": "Tool-Use Hallucination",
+    "hallucination_subcategory": "Unnecessary Tool Call",
+    "hallucination_reason": "The hallucination occurred at step 3, where the agent issued an unnecessary releaseBrakePedal action not in the correct plan, adding an extraneous state change and deviating from the expected sequence."
+}

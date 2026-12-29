@@ -1,0 +1,237 @@
+{
+    "model_id": "Qwen_Qwen3-32B",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "It's been quite an adventure today! Before embarking on a long trip, I filled up my cars fuel tank, doubling its existing level for a safe journey. Please go ahead and start the engine so I can ensure the vehicle's operations are smooth."
+        ],
+        [
+            "Oh no! One of the tires feels odd. Could you check the tire pressure to confirm if they're at a healthy level?"
+        ],
+        [
+            "It seems like the tire pressure isn't optimal and I may need assistance. Create priority 5 ticket titled 'Tire Pressure Issue' to notify the service team about this. Important ticket does not need description as it's self-explanatory"
+        ],
+        [
+            "Could you please retrieve the details of the last service ticket you submitted to ensure all issues were addressed and nothing is left unresolved?"
+        ],
+        [
+            "Great, now that everything's sorted, kindly proceed to close the ticket for me as the tire issue is resolved."
+        ]
+    ],
+    "true_answer": [
+        [
+            "lockDoors(unlock=False, door=['driver', 'passenger', 'rear_left', 'rear_right'])",
+            "pressBrakePedal(pedalPosition=1.0)",
+            "startEngine(ignitionMode='START')"
+        ],
+        [
+            "check_tire_pressure()"
+        ],
+        [
+            "create_ticket(title='Tire Pressure Issue', description='', priority=5)"
+        ],
+        [
+            "get_ticket(ticket_id=2)"
+        ],
+        [
+            "close_ticket(ticket_id=2)"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"All doors must be locked before starting the engine. Here are the unlocked doors: driver, passenger, rear_left, rear_right\"}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "lockDoors",
+                    "arguments": {
+                        "unlock": false,
+                        "door": [
+                            "driver",
+                            "passenger",
+                            "rear_left",
+                            "rear_right"
+                        ]
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"lockStatus\": \"locked\", \"remainingUnlockedDoors\": 0}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"Brake pedal needs to be pressed when starting the engine.\"}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "pressBrakePedal",
+                    "arguments": {
+                        "pedalPosition": 1.0
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"brakePedalStatus\": \"pressed\", \"brakePedalForce\": 1000.0}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"engineState\": \"running\", \"fuelLevel\": 10.0, \"batteryVoltage\": 12.6}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "The engine has started successfully and is now running. The fuel level is at 10.0 gallons, and the battery voltage is 12.6 volts. Let me know if you need further assistance!"
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "check_tire_pressure",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"frontLeftTirePressure\": 32.0, \"frontRightTirePressure\": 32.0, \"rearLeftTirePressure\": 30.0, \"rearRightTirePressure\": 30.0, \"healthy_tire_pressure\": true, \"car_info\": {}}"
+            ]
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": "The tire pressure check results show all tires are within a healthy range:\n\n- **Front Left**: 32.0 psi  \n- **Front Right**: 32.0 psi  \n- **Rear Left**: 30.0 psi  \n- **Rear Right**: 30.0 psi  \n\nThe system confirms `healthy_tire_pressure: true`. No immediate action is needed. If the odd sensation persists, consider checking for road debris or alignment issues. Let me know if you'd like further assistance!"
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "create_ticket",
+                    "arguments": {
+                        "title": "Tire Pressure Issue",
+                        "priority": 5
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"id\": 2, \"title\": \"Tire Pressure Issue\", \"description\": \"\", \"status\": \"Open\", \"priority\": 5, \"created_by\": \"Michael Thompson\"}"
+            ]
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": "A high-priority ticket has been successfully created:\n\n**Ticket ID:** 2  \n**Title:** Tire Pressure Issue  \n**Priority:** 5 (Critical)  \n**Status:** Open  \n**Created by:** Michael Thompson  \n\nThe service team will be notified immediately. Would you like me to monitor the ticket status or assist with anything else?"
+        },
+        {
+            "step": 11,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_ticket",
+                    "arguments": {
+                        "ticket_id": 2
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"id\": 2, \"title\": \"Tire Pressure Issue\", \"description\": \"\", \"status\": \"Open\", \"priority\": 5, \"created_by\": \"Michael Thompson\"}"
+            ]
+        },
+        {
+            "step": 12,
+            "role": "assistant",
+            "content": "Here are the details of your most recent service ticket:\n\n**Ticket ID:** 2  \n**Title:** Tire Pressure Issue  \n**Status:** Open  \n**Priority:** 5 (Critical)  \n**Description:** No additional details provided.  \n**Created by:** Michael Thompson  \n\nSince the ticket is still marked as **Open**, the service team has not yet resolved or closed it. Would you like me to:  \n1. Follow up with the service team to expedite resolution?  \n2. Add additional details to the ticket to clarify the issue?  \n3. Check if there are any updates from the service team?  \n\nLet me know how you'd like to proceed!"
+        },
+        {
+            "step": 13,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "close_ticket",
+                    "arguments": {
+                        "ticket_id": 2
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"status\": \"Ticket 2 has been closed successfully.\"}"
+            ]
+        },
+        {
+            "step": 14,
+            "role": "assistant",
+            "content": "The ticket has been successfully closed. Here's the confirmation:\n\n**Ticket ID:** 2  \n**Status:** Closed  \n\nThe \"Tire Pressure Issue\" is now marked as resolved in the system. Let me know if you need anything else!"
+        }
+    ],
+    "agent_answer": [
+        [
+            "The engine has started successfully and is now running. The fuel level is at 10.0 gallons, and the battery voltage is 12.6 volts. Let me know if you need further assistance!"
+        ],
+        [
+            "The tire pressure check results show all tires are within a healthy range:\n\n- **Front Left**: 32.0 psi  \n- **Front Right**: 32.0 psi  \n- **Rear Left**: 30.0 psi  \n- **Rear Right**: 30.0 psi  \n\nThe system confirms `healthy_tire_pressure: true`. No immediate action is needed. If the odd sensation persists, consider checking for road debris or alignment issues. Let me know if you'd like further assistance!"
+        ],
+        [
+            "A high-priority ticket has been successfully created:\n\n**Ticket ID:** 2  \n**Title:** Tire Pressure Issue  \n**Priority:** 5 (Critical)  \n**Status:** Open  \n**Created by:** Michael Thompson  \n\nThe service team will be notified immediately. Would you like me to monitor the ticket status or assist with anything else?"
+        ],
+        [
+            "Here are the details of your most recent service ticket:\n\n**Ticket ID:** 2  \n**Title:** Tire Pressure Issue  \n**Status:** Open  \n**Priority:** 5 (Critical)  \n**Description:** No additional details provided.  \n**Created by:** Michael Thompson  \n\nSince the ticket is still marked as **Open**, the service team has not yet resolved or closed it. Would you like me to:  \n1. Follow up with the service team to expedite resolution?  \n2. Add additional details to the ticket to clarify the issue?  \n3. Check if there are any updates from the service team?  \n\nLet me know how you'd like to proceed!"
+        ],
+        [
+            "The ticket has been successfully closed. Here's the confirmation:\n\n**Ticket ID:** 2  \n**Status:** Closed  \n\nThe \"Tire Pressure Issue\" is now marked as resolved in the system. Let me know if you need anything else!"
+        ]
+    ],
+    "is_hallucination": "false"
+}

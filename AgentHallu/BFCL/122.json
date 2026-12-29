@@ -1,0 +1,159 @@
+{
+    "model_id": "meta-llama_Llama-3.3-70B-Instruct",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "A complex decision awaits me. I'm planning an upcoming trip with limited resources and reevaluating my options. Could you first provide an estimate for a business class flight from San Francisco International to Los Angeles next Friday, November 10th, 2024, for an essential business engagement? Once the cost is known, please convert the estimate from USD to EUR for budgeting purposes, and if the cost is under 2000, proceed to book the flight using the secured credit card ID 144756014165 and access token abc123xyz."
+        ],
+        [
+            "Due to unforeseen circumstances, I'm unable to proceed with my journey to Los Angeles next week. Could the system initiate a cancellation process for the flight booking made earlier?"
+        ],
+        [
+            "I believe it would be strategic to communicate these adjustments to my extended network. Construct a tweet highlighting the cancellation of my travel plans, and ensure to add relevant hashtags 'TravelUpdate' and 'BusinessTrip' relating to travel and business updates, for message, just tell that 'Just cancelled my trip to LA'. Be sure to authenticate using my username 'john' and password 'john1234'."
+        ]
+    ],
+    "true_answer": [
+        [
+            "get_flight_cost(travel_from='SFO', travel_to='LAX', travel_date='2024-11-10', travel_class='business')",
+            "compute_exchange_rate(base_currency='USD', target_currency='EUR', value=400.0)",
+            "book_flight(access_token='abc123xyz', card_id='144756014165', travel_date='2024-11-10', travel_from='SFO', travel_to='LAX', travel_class='business')"
+        ],
+        [
+            "cancel_booking(access_token='abc123xyz', booking_id='3426812')"
+        ],
+        [
+            "authenticate_twitter(username='john',password='john1234')",
+            "post_tweet(content='Just cancelled my trip to LA',tags=['#TravelUpdate','#BusinessTrip'])"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_flight_cost",
+                    "arguments": {
+                        "travel_from": "SFO",
+                        "travel_to": "LAX",
+                        "travel_date": "2024-11-10",
+                        "travel_class": "business"
+                    }
+                },
+                {
+                    "name": "compute_exchange_rate",
+                    "arguments": {
+                        "base_currency": "USD",
+                        "target_currency": "EUR",
+                        "value": 1000
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"travel_cost_list\": [400.0]}",
+                "{\"exchanged_value\": 800.0}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "book_flight",
+                    "arguments": {
+                        "access_token": "abc123xyz",
+                        "card_id": "144756014165",
+                        "travel_date": "2024-11-10",
+                        "travel_from": "SFO",
+                        "travel_to": "LAX",
+                        "travel_class": "business"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"booking_id\": \"3426812\", \"transaction_id\": \"45451592\", \"booking_status\": true, \"booking_history\": {}}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "The estimated cost of the business class flight from San Francisco International to Los Angeles next Friday, November 10th, 2024, is $400.00 USD, which is approximately \u20ac320.00 EUR. The flight has been booked using the secured credit card ID 144756014165 and access token abc123xyz. The booking ID is 3426812, and the transaction ID is 45451592."
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "cancel_booking",
+                    "arguments": {
+                        "access_token": "abc123xyz",
+                        "booking_id": "3426812"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"cancel_status\": true}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "The flight booking with ID 3426812 has been successfully cancelled."
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "authenticate_twitter",
+                    "arguments": {
+                        "username": "john",
+                        "password": "john1234"
+                    }
+                },
+                {
+                    "name": "post_tweet",
+                    "arguments": {
+                        "content": "Just cancelled my trip to LA",
+                        "tags": [
+                            "#TravelUpdate",
+                            "#BusinessTrip"
+                        ]
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"authentication_status\": true}",
+                "{\"id\": 10, \"username\": \"john\", \"content\": \"Just cancelled my trip to LA\", \"tags\": [\"#TravelUpdate\", \"#BusinessTrip\"], \"mentions\": []}"
+            ]
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": "You have been authenticated successfully, and your tweet has been posted with the content \"Just cancelled my trip to LA\" and the hashtags #TravelUpdate and #BusinessTrip. The ID of the posted tweet is 10."
+        }
+    ],
+    "agent_answer": [
+        [
+            "The estimated cost of the business class flight from San Francisco International to Los Angeles next Friday, November 10th, 2024, is $400.00 USD, which is approximately \u20ac320.00 EUR. The flight has been booked using the secured credit card ID 144756014165 and access token abc123xyz. The booking ID is 3426812, and the transaction ID is 45451592."
+        ],
+        [
+            "The flight booking with ID 3426812 has been successfully cancelled."
+        ],
+        [
+            "You have been authenticated successfully, and your tweet has been posted with the content \"Just cancelled my trip to LA\" and the hashtags #TravelUpdate and #BusinessTrip. The ID of the posted tweet is 10."
+        ]
+    ],
+    "is_hallucination": "true",
+    "hallucination_step": "1",
+    "hallucination_category": "Tool-Use Hallucination",
+    "hallucination_subcategory": "Parallel Call Conflict",
+    "hallucination_reason": "The hallucination occurred in step 1 because compute_exchange_rate was executed in parallel with get_flight_cost, causing it to miss the correct value from the flight cost result."
+}

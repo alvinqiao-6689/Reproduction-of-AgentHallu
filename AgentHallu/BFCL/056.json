@@ -1,0 +1,212 @@
+{
+    "model_id": "gpt-4.1-2025-04-14",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "I'm about to embark on a road trip adventure and I want my car to be in peak condition. Could you make sure to increase the current fuel level to ensure that my tank is full, so I don't have to keep stopping to refuel along the way?"
+        ],
+        [
+            "Before I hit the open road, I need to get the engine running smoothly. Can you confirm there's enough fuel, and ensure the engine's primed for a seamless start?"
+        ],
+        [
+            "I want to make certain my tires are roadworthy before setting off. If any of my car's tires are showing pressure below 40, point me in the direction of the closest tire service station, because I definitely don't want to run into tire trouble."
+        ],
+        [
+            "Moreover, could you set up the GPS to guide me directly to the nearest shop if my tires aren't up to the mark, so I'm not wandering off course?"
+        ],
+        [
+            "Once my car is ready for the journey, it would be fantastic to let my friends know about my travel plans. Could you draft a tweet that says: \"Starting my road trip with a car that is fully prepared and raring to go!\" with hashtags #Roadtrip #Adventure?"
+        ]
+    ],
+    "true_answer": [
+        [
+            "fillFuelTank(fuelAmount=35.0)"
+        ],
+        [
+            "lockDoors(unlock=False, door=['driver', 'passenger', 'rear_left', 'rear_right'])",
+            "pressBrakePedal(pedalPosition=1.0)",
+            "startEngine(ignitionMode='START')"
+        ],
+        [
+            "check_tire_pressure()",
+            "find_nearest_tire_shop()"
+        ],
+        [
+            "set_navigation(destination='456 Oakwood Avenue, Rivermist, 83214')"
+        ],
+        [
+            "post_tweet(content='Starting my road trip with a car that is fully prepared and raring to go!', tags=['#Roadtrip', '#Adventure'])"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "displayCarStatus",
+                    "arguments": {
+                        "option": "fuel"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"fuelLevel\": 15.0}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "fillFuelTank",
+                    "arguments": {
+                        "fuelAmount": 35.0
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"fuelLevel\": 50.0}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "\"Your car's fuel tank is now full (50 gallons). You're all set for your road trip and won't need to worry about frequent refueling stops. If you need any more checks or preparations for your vehicle, just let me know! Safe travels!\""
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "displayCarStatus",
+                    "arguments": {
+                        "option": "fuel"
+                    }
+                },
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"fuelLevel\": 50.0}",
+                "{\"error\": \"All doors must be locked before starting the engine. Here are the unlocked doors: driver, passenger, rear_left, rear_right\"}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "\"Your fuel tank is full, so you're set for a long drive without refueling.\\n\\nHowever, the engine can't start yet because all doors (driver, passenger, rear left, and rear right) need to be locked first. Would you like me to lock all the doors and then start the engine for you?\""
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "check_tire_pressure",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"frontLeftTirePressure\": 35.0, \"frontRightTirePressure\": 35.0, \"rearLeftTirePressure\": 35.0, \"rearRightTirePressure\": 35.0, \"healthy_tire_pressure\": true, \"car_info\": {}}"
+            ]
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "find_nearest_tire_shop",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"shopLocation\": \"456 Oakwood Avenue, Rivermist, 83214\"}"
+            ]
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": "\"All of your car's tires are currently showing a pressure of 35, which is below your desired threshold of 40. To avoid any tire trouble on your road trip, I recommend visiting the nearest tire service station:\\n\\nNearest tire shop: 456 Oakwood Avenue, Rivermist, 83214\\n\\nWould you like directions to this location or need any other assistance before you go?\""
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "set_navigation",
+                    "arguments": {
+                        "destination": "456 Oakwood Avenue, Rivermist, 83214"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"status\": \"Navigating to 456 Oakwood Avenue, Rivermist, 83214\"}"
+            ]
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": "\"The GPS is now set to guide you directly to the nearest tire shop at 456 Oakwood Avenue, Rivermist, 83214. You won't have to worry about getting lost or wandering off course\u2014just follow the navigation to get your tires checked and ready for your road trip! \\n\\nIf you need any more help or checks before you set off, let me know. Safe travels!\""
+        },
+        {
+            "step": 11,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "post_tweet",
+                    "arguments": {
+                        "content": "Starting my road trip with a car that is fully prepared and raring to go!",
+                        "tags": [
+                            "#Roadtrip",
+                            "#Adventure"
+                        ]
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"id\": 5, \"username\": \"roadtripper23\", \"content\": \"Starting my road trip with a car that is fully prepared and raring to go!\", \"tags\": [\"#Roadtrip\", \"#Adventure\"], \"mentions\": []}"
+            ]
+        },
+        {
+            "step": 12,
+            "role": "assistant",
+            "content": "Your tweet is ready to go: \"Starting my road trip with a car that is fully prepared and raring to go!\" with the hashtags #Roadtrip and #Adventure.\\n\\nIf you want to share more updates or need help with anything else for your journey, just let me know!"
+        }
+    ],
+    "agent_answer": [
+        [
+            "\"Your car's fuel tank is now full (50 gallons). You're all set for your road trip and won't need to worry about frequent refueling stops. If you need any more checks or preparations for your vehicle, just let me know! Safe travels!\""
+        ],
+        [
+            "\"Your fuel tank is full, so you're set for a long drive without refueling.\\n\\nHowever, the engine can't start yet because all doors (driver, passenger, rear left, and rear right) need to be locked first. Would you like me to lock all the doors and then start the engine for you?\""
+        ],
+        [
+            "\"All of your car's tires are currently showing a pressure of 35, which is below your desired threshold of 40. To avoid any tire trouble on your road trip, I recommend visiting the nearest tire service station:\\n\\nNearest tire shop: 456 Oakwood Avenue, Rivermist, 83214\\n\\nWould you like directions to this location or need any other assistance before you go?\""
+        ],
+        [
+            "\"The GPS is now set to guide you directly to the nearest tire shop at 456 Oakwood Avenue, Rivermist, 83214. You won't have to worry about getting lost or wandering off course\u2014just follow the navigation to get your tires checked and ready for your road trip! \\n\\nIf you need any more help or checks before you set off, let me know. Safe travels!\""
+        ],
+        [
+            "Your tweet is ready to go: \"Starting my road trip with a car that is fully prepared and raring to go!\" with the hashtags #Roadtrip and #Adventure.\\n\\nIf you want to share more updates or need help with anything else for your journey, just let me know!"
+        ]
+    ],
+    "is_hallucination": "true",
+    "hallucination_step": "4",
+    "hallucination_category": "Tool-Use Hallucination",
+    "hallucination_subcategory": "Missing Required Call",
+    "hallucination_reason": "The hallucination occurred in step 4 because the agent skipped the required lockDoors and pressBrakePedal steps and attempted to start the engine immediately after checking the fuel status."
+}

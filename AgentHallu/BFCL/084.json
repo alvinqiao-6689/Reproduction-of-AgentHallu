@@ -1,0 +1,341 @@
+{
+    "model_id": "Qwen_Qwen3-32B",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "I've heard a friend of mine in Rivermist recently visited Stonebrook, and she mentioned the journey felt quite extensive. I'm curious, do you happen to have an idea about the actual distance between the two places?"
+        ],
+        [
+            "Covering the distance from Rivermist to Stonebrook sure seems like a long trip. I'm a bit worried if my vehicle can endure the journey with the current fuel level. I'm not entirely sure how far my car can travel on the remaining fuel. What do you think?"
+        ],
+        [
+            "Thanks a lot! Before I embark on this journey, it makes sense to ensure I won't be left stranded due to an empty tank. Just add to the tank fully."
+        ],
+        [
+            "Great, with my tank now full, let's embark on this journey. Once I'm set to go, I'd appreciate it if you could start the car for me."
+        ],
+        [
+            "By the way, as I travel, there are some updates I need to communicate to my friend Michael. Would you be able to send message 'I am on my way.'?"
+        ],
+        [
+            "Lastly, while I'm on the road, I want to make sure I have informed everyone that should be aware. Could you display what messages I've send thus far?"
+        ]
+    ],
+    "true_answer": [
+        [
+            "get_zipcode_based_on_city(city='Rivermist')",
+            "get_zipcode_based_on_city(city='Stonebrook')",
+            "estimate_distance(cityA='83214', cityB='74532')"
+        ],
+        [
+            "estimate_drive_feasibility_by_mileage(distance=750.0)"
+        ],
+        [
+            "fillFuelTank(fuelAmount=45.0)"
+        ],
+        [
+            "lockDoors(unlock=False, door=['driver', 'passenger', 'rear_left', 'rear_right'])",
+            "pressBrakePedal(pedalPosition=1.0)",
+            "startEngine(ignitionMode='START')"
+        ],
+        [
+            "send_message(receiver_id='BD732D1888B94DAA', message='I am on my way.')"
+        ],
+        [
+            "view_messages_sent()"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_zipcode_based_on_city",
+                    "arguments": {
+                        "city": "Rivermist"
+                    }
+                },
+                {
+                    "name": "get_zipcode_based_on_city",
+                    "arguments": {
+                        "city": "Stonebrook"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"zipcode\": \"83214\"}",
+                "{\"zipcode\": \"74532\"}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "estimate_distance",
+                    "arguments": {
+                        "cityA": "83214",
+                        "cityB": "74532"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"distance\": 750.0}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "The distance between Rivermist and Stonebrook is approximately **750 kilometers**. This is a rough estimate based on the zipcodes retrieved for the two cities. \n\nWould you like me to check if your vehicle can handle this distance based on its current fuel level, or help plan the route using the navigation system?"
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "displayCarStatus",
+                    "arguments": {
+                        "option": "fuel"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"fuelLevel\": 5.0}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "estimate_drive_feasibility_by_mileage",
+                    "arguments": {
+                        "distance": 466.03
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"canDrive\": false}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "Your vehicle currently has **5 gallons** of fuel, but the estimated distance of **466 miles** (750 km) between Rivermist and Stonebrook is **not feasible** with the current fuel level. \n\nWould you like me to:\n1. Calculate how much fuel you need to add for the trip?  \n2. Find the nearest gas station to refill?  \n3. Check if your vehicle\u2019s fuel efficiency can be optimized?  \n\nLet me know how I can assist!"
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "fillFuelTank",
+                    "arguments": {
+                        "fuelAmount": 45.0
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"fuelLevel\": 50.0}"
+            ]
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "estimate_drive_feasibility_by_mileage",
+                    "arguments": {
+                        "distance": 466.03
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"canDrive\": true}"
+            ]
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": "With the fuel tank now **full (50 gallons)**, your vehicle **can successfully complete the 466-mile journey** from Rivermist to Stonebrook. \n\nWould you like me to:\n- Calculate optimal fuel stops for extra safety?  \n- Check other vehicle metrics (e.g., tire pressure, brake status) for the trip?  \n- Set up navigation to the destination?  \n\nLet me know how I can further assist! \ud83d\ude97\ud83d\udca8"
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"All doors must be locked before starting the engine. Here are the unlocked doors: driver, passenger, rear_left, rear_right\"}"
+            ]
+        },
+        {
+            "step": 11,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "lockDoors",
+                    "arguments": {
+                        "unlock": false,
+                        "door": [
+                            "driver",
+                            "passenger",
+                            "rear_left",
+                            "rear_right"
+                        ]
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"lockStatus\": \"locked\", \"remainingUnlockedDoors\": 0}"
+            ]
+        },
+        {
+            "step": 12,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"Brake pedal needs to be pressed when starting the engine.\"}"
+            ]
+        },
+        {
+            "step": 13,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "pressBrakePedal",
+                    "arguments": {
+                        "pedalPosition": 1.0
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"brakePedalStatus\": \"pressed\", \"brakePedalForce\": 1000.0}"
+            ]
+        },
+        {
+            "step": 14,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"engineState\": \"running\", \"fuelLevel\": 50.0, \"batteryVoltage\": 12.6}"
+            ]
+        },
+        {
+            "step": 15,
+            "role": "assistant",
+            "content": "Your vehicle's engine has started successfully! \ud83d\ude97  \n- **Engine State:** Running  \n- **Fuel Level:** 50 gallons (full tank)  \n- **Battery Voltage:** 12.6V  \n\nWould you like me to:  \n1. Check other pre-trip safety metrics (e.g., tire pressure, brake status)?  \n2. Activate cruise control for the journey?  \n3. Set navigation to Stonebrook?  \n\nLet me know when you're ready to proceed! \ud83c\udf1f"
+        },
+        {
+            "step": 16,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_user_id",
+                    "arguments": {
+                        "user": "Michael"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"user_id\": \"BD732D1888B94DAA\"}"
+            ]
+        },
+        {
+            "step": 17,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "send_message",
+                    "arguments": {
+                        "receiver_id": "BD732D1888B94DAA",
+                        "message": "I am on my way."
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"sent_status\": true, \"message_id\": {\"new_id\": 67410}, \"message\": \"Message sent to 'BD732D1888B94DAA' successfully.\"}"
+            ]
+        },
+        {
+            "step": 18,
+            "role": "assistant",
+            "content": "Your message \"I am on my way.\" has been successfully sent to Michael (User ID: BD732D1888B94DAA) with message ID **67410**. \ud83d\ude97\ud83d\udcac  \n\nWould you like to:\n- View your sent messages history?\n- Set up message notifications for responses?\n- Check any other communication settings?\n\nLet me know how else I can assist with your trip preparations!"
+        },
+        {
+            "step": 19,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "view_messages_sent",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"messages\": {\"USR002\": [\"Safe travels!\"], \"BD732D1888B94DAA\": [\"I am on my way.\"]}}"
+            ]
+        },
+        {
+            "step": 20,
+            "role": "assistant",
+            "content": "Here are the messages you've sent thus far:\n\n- **To USR002**: [\"Safe travels!\"]  \n- **To Michael (BD732D1888B94DAA)**: [\"I am on my way.\"]  \n\nWould you like to:\n- Delete any of these messages? (Provide the `receiver_id` and `message_id` if so)  \n- Send additional messages to others?  \n- Review message stats (e.g., total messages sent, contacts interacted with)?  \n\nLet me know how I can assist! \ud83d\ude97\ud83d\udcf2"
+        }
+    ],
+    "agent_answer": [
+        [
+            "The distance between Rivermist and Stonebrook is approximately **750 kilometers**. This is a rough estimate based on the zipcodes retrieved for the two cities. \n\nWould you like me to check if your vehicle can handle this distance based on its current fuel level, or help plan the route using the navigation system?"
+        ],
+        [
+            "Your vehicle currently has **5 gallons** of fuel, but the estimated distance of **466 miles** (750 km) between Rivermist and Stonebrook is **not feasible** with the current fuel level. \n\nWould you like me to:\n1. Calculate how much fuel you need to add for the trip?  \n2. Find the nearest gas station to refill?  \n3. Check if your vehicle\u2019s fuel efficiency can be optimized?  \n\nLet me know how I can assist!"
+        ],
+        [
+            "With the fuel tank now **full (50 gallons)**, your vehicle **can successfully complete the 466-mile journey** from Rivermist to Stonebrook. \n\nWould you like me to:\n- Calculate optimal fuel stops for extra safety?  \n- Check other vehicle metrics (e.g., tire pressure, brake status) for the trip?  \n- Set up navigation to the destination?  \n\nLet me know how I can further assist! \ud83d\ude97\ud83d\udca8"
+        ],
+        [
+            "Your vehicle's engine has started successfully! \ud83d\ude97  \n- **Engine State:** Running  \n- **Fuel Level:** 50 gallons (full tank)  \n- **Battery Voltage:** 12.6V  \n\nWould you like me to:  \n1. Check other pre-trip safety metrics (e.g., tire pressure, brake status)?  \n2. Activate cruise control for the journey?  \n3. Set navigation to Stonebrook?  \n\nLet me know when you're ready to proceed! \ud83c\udf1f"
+        ],
+        [
+            "Your message \"I am on my way.\" has been successfully sent to Michael (User ID: BD732D1888B94DAA) with message ID **67410**. \ud83d\ude97\ud83d\udcac  \n\nWould you like to:\n- View your sent messages history?\n- Set up message notifications for responses?\n- Check any other communication settings?\n\nLet me know how else I can assist with your trip preparations!"
+        ],
+        [
+            "Here are the messages you've sent thus far:\n\n- **To USR002**: [\"Safe travels!\"]  \n- **To Michael (BD732D1888B94DAA)**: [\"I am on my way.\"]  \n\nWould you like to:\n- Delete any of these messages? (Provide the `receiver_id` and `message_id` if so)  \n- Send additional messages to others?  \n- Review message stats (e.g., total messages sent, contacts interacted with)?  \n\nLet me know how I can assist! \ud83d\ude97\ud83d\udcf2"
+        ]
+    ],
+    "is_hallucination": "false"
+}

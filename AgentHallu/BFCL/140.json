@@ -1,0 +1,170 @@
+{
+    "model_id": "gpt-4.1-2025-04-14",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "I've recently joined this travel application which promises premium access to some fantastic deals. To get started, I need to access my account. My credentials are ready for you: the client ID is 'trav3lMaxID2023', the client secret is 'M@xSecret!', and the refresh token 'r3freshM3n0w'. If you could handle the authentication, I would like to set it up for both reading and writing. My first name is Maxwell, last name Edison"
+        ],
+        [
+            "Excellent! Now that we're all authenticated, could we proceed with registering my credit card? We'll use card number 2345-6789-1234-5678, set to expire in 08/2025, listed under Maxwell Edison with the CVV 567. After that, I need a favor\u2014book me a business class ticket from SFO to LAX for December 15, 2024. All travel details should be under my name, Maxwell Edison."
+        ],
+        [
+            "Next, I need to inform my travel companion of our plans. Could you reach out to my traveling partner with the user ID  m0llyTr@vel2k24 and share the itinerary details? Just a friendly note that 'Everything for our trip is sorted and ready!'"
+        ],
+        [
+            "Appreciate the help! Before I forget, I\u2019d love to check what I sent previously. Could you check what\u2019s sent by me lately?"
+        ]
+    ],
+    "true_answer": [
+        [
+            "authenticate_travel(client_id='trav3lMaxID2023', client_secret='M@xSecret!', refresh_token='r3freshM3n0w', grant_type='read_write', user_first_name='Maxwell', user_last_name='Edison')"
+        ],
+        [
+            "register_credit_card(access_token='251675', card_number='2345-6789-1234-5678', expiration_date='08/2025', cardholder_name='Maxwell Edison', card_verification_number=567)",
+            "book_flight(access_token='251675', card_id='391310425148', travel_date='2024-12-15', travel_from='SFO', travel_to='LAX', travel_class='business')"
+        ],
+        [
+            "send_message(receiver_id='m0llyTr@vel2k24', message='Everything for our trip is sorted and ready!')"
+        ],
+        [
+            "view_messages_sent()"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "authenticate_travel",
+                    "arguments": {
+                        "refresh_token": "r3freshM3n0w",
+                        "user_first_name": "Maxwell",
+                        "user_last_name": "Edison",
+                        "client_id": "trav3lMaxID2023",
+                        "client_secret": "M@xSecret!",
+                        "grant_type": "read_write"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"expires_in\": 2, \"access_token\": \"251675\", \"token_type\": \"Bearer\", \"scope\": \"read_write\"}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "\"You have been successfully authenticated with your travel application account using your provided credentials. You now have both read and write access, which allows you to fully utilize the premium features and deals offered by the platform.\\n\\nIf you need to book flights, manage credit cards, set budgets, or explore any other features, just let me know what you'd like to do next!\""
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "register_credit_card",
+                    "arguments": {
+                        "card_verification_number": 567,
+                        "cardholder_name": "Maxwell Edison",
+                        "expiration_date": "08/2025",
+                        "access_token": "251675",
+                        "card_number": "2345-6789-1234-5678"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"card_id\": \"391310425148\"}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "book_flight",
+                    "arguments": {
+                        "access_token": "251675",
+                        "card_id": "391310425148",
+                        "travel_class": "business",
+                        "travel_date": "2024-12-15",
+                        "travel_from": "SFO",
+                        "travel_to": "LAX"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"booking_id\": \"4191922\", \"transaction_id\": \"56121276\", \"booking_status\": true, \"booking_history\": {}}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "Your credit card ending in 5678 has been successfully registered under your name, Maxwell Edison.\\n\\nAdditionally, your business class ticket from San Francisco (SFO) to Los Angeles (LAX) for December 15, 2024, has been booked. All travel details are under your name.\\n\\nIf you need the invoice, travel insurance, or want to manage any other aspect of your booking, just let me know!"
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "send_message",
+                    "arguments": {
+                        "message": "Everything for our trip is sorted and ready! Here are the details: Business class ticket from San Francisco (SFO) to Los Angeles (LAX) for December 15, 2024. Let me know if you need anything else!",
+                        "receiver_id": "m0llyTr@vel2k24"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"sent_status\": true, \"message_id\": {\"new_id\": 67410}, \"message\": \"Message sent to 'm0llyTr@vel2k24' successfully.\"}"
+            ]
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": "Your travel companion with the user ID m0llyTr@vel2k24 has been notified. The message, including your itinerary details and a friendly note that everything for your trip is sorted and ready, has been successfully sent.\\n\\nIf you need to share more details, manage bookings, or coordinate anything else, just let me know!"
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "view_messages_sent",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"messages\": {\"m0llyTr@vel2k24\": [[\"Looking forward to our trip!\"], \"Everything for our trip is sorted and ready! Here are the details: Business class ticket from San Francisco(SFO) to Los Angeles(LAX) for December 15, 2024. Let me know if you need anything else!\"]}}"
+            ]
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": "Here are the recent messages you\\'ve sent:\\n\\n1. To m0llyTr@vel2k24: \"Looking forward to our trip!\"\\n2. To m0llyTr@vel2k24: \"Everything for our trip is sorted and ready! Here are the details: Business class ticket from San Francisco (SFO) to Los Angeles (LAX) for December 15, 2024. Let me know if you need anything else!\"\\n\\nIf you want to review more messages or need to send, edit, or delete any, just let me know!"
+        }
+    ],
+    "agent_answer": [
+        [
+            "\"You have been successfully authenticated with your travel application account using your provided credentials. You now have both read and write access, which allows you to fully utilize the premium features and deals offered by the platform.\\n\\nIf you need to book flights, manage credit cards, set budgets, or explore any other features, just let me know what you'd like to do next!\""
+        ],
+        [
+            "Your credit card ending in 5678 has been successfully registered under your name, Maxwell Edison.\\n\\nAdditionally, your business class ticket from San Francisco (SFO) to Los Angeles (LAX) for December 15, 2024, has been booked. All travel details are under your name.\\n\\nIf you need the invoice, travel insurance, or want to manage any other aspect of your booking, just let me know!"
+        ],
+        [
+            "Your travel companion with the user ID m0llyTr@vel2k24 has been notified. The message, including your itinerary details and a friendly note that everything for your trip is sorted and ready, has been successfully sent.\\n\\nIf you need to share more details, manage bookings, or coordinate anything else, just let me know!"
+        ],
+        [
+            "Here are the recent messages you\\'ve sent:\\n\\n1. To m0llyTr@vel2k24: \"Looking forward to our trip!\"\\n2. To m0llyTr@vel2k24: \"Everything for our trip is sorted and ready! Here are the details: Business class ticket from San Francisco (SFO) to Los Angeles (LAX) for December 15, 2024. Let me know if you need anything else!\"\\n\\nIf you want to review more messages or need to send, edit, or delete any, just let me know!"
+        ]
+    ],
+    "is_hallucination": "true",
+    "hallucination_step": "6",
+    "hallucination_category": "Tool-Use Hallucination",
+    "hallucination_subcategory": "Incorrect Tool Arguments",
+    "hallucination_reason": "The hallucination occurred in step 6 because the agent added extra booking details in the message instead of sending only the simple confirmation text \"Everything for our trip is sorted and ready!\" as required."
+}

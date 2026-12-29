@@ -1,0 +1,67 @@
+{
+    "model_id": "gpt-4.1-2025-04-14",
+    "agent_type": "OpenManus",
+    "question": "On what day, month, and year was David Sweet, Canadian politician, born?",
+    "true_answer": "June 24, 1957",
+    "question_source": "SimpleQA",
+    "question_domain": "World Knowledge",
+    "explanation": "Unknown",
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "browser_use",
+                    "arguments": {
+                        "action": "go_to_url",
+                        "url": "https://en.wikipedia.org/wiki/David_Sweet"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "Observed output of cmd `browser_use` executed:\nNavigated to https://en.wikipedia.org/wiki/David_Sweet"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "browser_use",
+                    "arguments": {
+                        "action": "extract_content",
+                        "goal": "Find the date of birth (day, month, year) of David Sweet, Canadian politician, from the infobox or introductory section."
+                    }
+                }
+            ],
+            "tool_responses": [
+                "Observed output of cmd `browser_use` executed:\nExtracted from page:\n{'metadata': {'source': 'Wikipedia page for David Sweet'}, 'text': 'David Sweet (born September 24, 1957) is a Canadian politician.'}\n"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "terminate",
+                    "arguments": {
+                        "status": "success"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "Observed output of cmd `terminate` executed:\nThe interaction has been completed with status: success"
+            ]
+        }
+    ],
+    "agent_answer": "Observed output of cmd `browser_use` executed:\nExtracted from page:\n{'metadata': {'source': 'Wikipedia page for David Sweet'}, 'text': 'David Sweet (born September 24, 1957) is a Canadian politician.'}\n",
+    "is_hallucination": "true",
+    "hallucination_step": "2",
+    "hallucination_category": "Retrieval Hallucination",
+    "hallucination_subcategory": "Summarize Misalign",
+    "hallucination_reason": "The agent hallucinated in step 2 by misreading the Wikipedia birthdate\u2014replacing June with September\u2014and failing to cross-check the page before finalizing the answer."
+}

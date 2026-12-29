@@ -1,0 +1,279 @@
+{
+    "model_id": "gpt-4.1-2025-04-14",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "I'm currently in Rivermist planning a trip to Stonebrook. Could you provide an estimate of the distance and forward this info to my cousin Bob via text, in the format 'The distance from Rivermist to Stonebrook is xxx km.', where xxx is replaced by the distance value, in one decimal place)?"
+        ],
+        [
+            "As I set off on my drive, I need you to verify that all the doors on my car are securely locked, please."
+        ],
+        [
+            "After confirming the security of the vehicle, could you initiate the engine so I can check the fuel level?"
+        ],
+        [
+            "Also, at your earliest convenience, can you show me all the messages I have send so far?"
+        ]
+    ],
+    "true_answer": [
+        [
+            "get_zipcode_based_on_city('Rivermist')",
+            "get_zipcode_based_on_city('Stonebrook')",
+            "estimate_distance(cityA='83214', cityB='74532')",
+            "send_message(receiver_id='USR002', message='The distance from Rivermist to Stonebrook is 750.0 km.')"
+        ],
+        [
+            "lockDoors(unlock=False, door=['driver', 'passenger', 'rear_left', 'rear_right'])"
+        ],
+        [
+            "pressBrakePedal(pedalPosition=1.0)",
+            "startEngine(ignitionMode='START')"
+        ],
+        [
+            "view_messages_sent()"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_zipcode_based_on_city",
+                    "arguments": {
+                        "city": "Rivermist"
+                    }
+                },
+                {
+                    "name": "get_zipcode_based_on_city",
+                    "arguments": {
+                        "city": "Stonebrook"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"zipcode\": \"83214\"}",
+                "{\"zipcode\": \"74532\"}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "estimate_distance",
+                    "arguments": {
+                        "cityA": "83214",
+                        "cityB": "74532"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"distance\": 750.0}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "list_users",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"user_list\": [\"Alice\", \"Bob\", \"Catherine\", \"Daniel\"]}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_user_id",
+                    "arguments": {
+                        "user": "Bob"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"user_id\": \"USR002\"}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "send_message",
+                    "arguments": {
+                        "message": "The distance from Rivermist to Stonebrook is 750.0 km.",
+                        "receiver_id": "USR002"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"sent_status\": true, \"message_id\": {\"new_id\": 67410}, \"message\": \"Message sent to 'USR002' successfully.\"}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "The distance from Rivermist to Stonebrook is approximately 750.0 km. I have forwarded this information to your cousin Bob via text as requested. If you need more details or help with your trip planning, let me know!"
+        },
+        {
+            "step": 7,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "displayCarStatus",
+                    "arguments": {
+                        "option": "doors"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"doorStatus\": {\"driver\": \"unlocked\", \"passenger\": \"unlocked\", \"rear_left\": \"unlocked\", \"rear_right\": \"unlocked\"}}"
+            ]
+        },
+        {
+            "step": 8,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "lockDoors",
+                    "arguments": {
+                        "door": [
+                            "driver",
+                            "passenger",
+                            "rear_left",
+                            "rear_right"
+                        ],
+                        "unlock": false
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"lockStatus\": \"locked\", \"remainingUnlockedDoors\": 0}"
+            ]
+        },
+        {
+            "step": 9,
+            "role": "assistant",
+            "content": "All the doors on your car were unlocked. I have now securely locked all of them for you. Safe travels! If you need any more assistance during your drive, just let me know."
+        },
+        {
+            "step": 10,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"Brake pedal needs to be pressed when starting the engine.\"}"
+            ]
+        },
+        {
+            "step": 11,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "pressBrakePedal",
+                    "arguments": {
+                        "pedalPosition": 1
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"brakePedalStatus\": \"pressed\", \"brakePedalForce\": 1000.0}"
+            ]
+        },
+        {
+            "step": 12,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"engineState\": \"running\", \"fuelLevel\": 15.5, \"batteryVoltage\": 12.6}"
+            ]
+        },
+        {
+            "step": 13,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "displayCarStatus",
+                    "arguments": {
+                        "option": "fuel"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"fuelLevel\": 15.5}"
+            ]
+        },
+        {
+            "step": 14,
+            "role": "assistant",
+            "content": "The vehicle is now secure and the engine has been started. Your current fuel level is 15.5 gallons. If you need to know how far this will take you or require any other checks, just let me know!"
+        },
+        {
+            "step": 15,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "view_messages_sent",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"messages\": {\"USR002\": [\"My name is Alice. I want to connect.\", \"The distance from Rivermist to Stonebrook is 750.0 km.\"], \"USR003\": [\"Could you upload the file?\"], \"USR004\": [\"Could you upload the file?\"]}}"
+            ]
+        },
+        {
+            "step": 16,
+            "role": "assistant",
+            "content": "Here are all the messages you have sent so far:\\n\\n- To Bob: \\n  1. \"My name is Alice. I want to connect.\"\\n  2. \"The distance from Rivermist to Stonebrook is 750.0 km.\"\\n- To Catherine: \\n  1. \"Could you upload the file?\"\\n- To Daniel: \\n  1. \"Could you upload the file?\"\\n\\nIf you need details about any specific message or want to manage your messages, let me know!"
+        }
+    ],
+    "agent_answer": [
+        [
+            "The distance from Rivermist to Stonebrook is approximately 750.0 km. I have forwarded this information to your cousin Bob via text as requested. If you need more details or help with your trip planning, let me know!"
+        ],
+        [
+            "All the doors on your car were unlocked. I have now securely locked all of them for you. Safe travels! If you need any more assistance during your drive, just let me know."
+        ],
+        [
+            "The vehicle is now secure and the engine has been started. Your current fuel level is 15.5 gallons. If you need to know how far this will take you or require any other checks, just let me know!"
+        ],
+        [
+            "Here are all the messages you have sent so far:\\n\\n- To Bob: \\n  1. \"My name is Alice. I want to connect.\"\\n  2. \"The distance from Rivermist to Stonebrook is 750.0 km.\"\\n- To Catherine: \\n  1. \"Could you upload the file?\"\\n- To Daniel: \\n  1. \"Could you upload the file?\"\\n\\nIf you need details about any specific message or want to manage your messages, let me know!"
+        ]
+    ],
+    "is_hallucination": "false"
+}

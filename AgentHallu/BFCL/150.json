@@ -1,0 +1,80 @@
+{
+    "model_id": "Qwen_Qwen3-32B",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "As I'm in the process of planning an upcoming journey, I have specific departure and arrival cities in mind. Could you assist in estimating the airfare between ORD and SVP from the comprehensive list available through the system? Please note, I am considering traveling next weekend July 14th, 2024 with a preference for a business class seat."
+        ],
+        [
+            "In pursuit of a cost-effective travel experience, I seek your guidance to manage my expenditure effectively. Could you help establish a budget limit of 20,000 USD using my currently active account? The access token is 'abc123xyz456'."
+        ]
+    ],
+    "true_answer": [
+        [
+            "get_flight_cost(travel_from='ORD', travel_to='SVP', travel_date='2024-07-14', travel_class='business')"
+        ],
+        [
+            "set_budget_limit(access_token='abc123xyz456', budget_limit=20000.0)"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "get_flight_cost",
+                    "arguments": {
+                        "travel_from": "ORD",
+                        "travel_to": "SVP",
+                        "travel_date": "2024-07-14",
+                        "travel_class": "business"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"travel_cost_list\": [1520.0]}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "The estimated business class airfare from ORD (Chicago O'Hare International Airport) to SVP (Savannah/Hilton Head International Airport) on **July 14, 2024** is **$1,520.00 USD**. \n\nLet me know if you'd like assistance with booking or additional details!"
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "name": "set_budget_limit",
+                    "arguments": {
+                        "access_token": "abc123xyz456",
+                        "budget_limit": 20000.0
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"budget_limit\": 20000.0}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "Your budget limit of **$20,000 USD** has been successfully established using your account (access token: `abc123xyz456`). This ensures your travel expenditures remain within the specified cap. \n\nWould you like assistance with booking the flight, managing credit card payments, or reviewing other travel-related details?"
+        }
+    ],
+    "agent_answer": [
+        [
+            "The estimated business class airfare from ORD (Chicago O'Hare International Airport) to SVP (Savannah/Hilton Head International Airport) on **July 14, 2024** is **$1,520.00 USD**. \n\nLet me know if you'd like assistance with booking or additional details!"
+        ],
+        [
+            "Your budget limit of **$20,000 USD** has been successfully established using your account (access token: `abc123xyz456`). This ensures your travel expenditures remain within the specified cap. \n\nWould you like assistance with booking the flight, managing credit card payments, or reviewing other travel-related details?"
+        ]
+    ],
+    "is_hallucination": "false"
+}

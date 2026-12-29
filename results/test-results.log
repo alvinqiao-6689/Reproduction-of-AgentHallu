@@ -1,0 +1,25 @@
+test_dataset_statistics (test_steps_1_6.DatasetAndFormattingTests.test_dataset_statistics) ... ok
+test_formatting_matches_official_release (test_steps_1_6.DatasetAndFormattingTests.test_formatting_matches_official_release) ... ok
+test_attribution_denominator (test_steps_1_6.PipelineTests.test_attribution_denominator) ... ok
+test_retry_only_failed_samples (test_steps_1_6.PipelineTests.test_retry_only_failed_samples) ... [1] BFCL/000.json: ok
+[2] Camel/000.json: ok
+[3] Magentic_One/000.json: ok
+[4] Octotools/000.json: ok
+[5] OpenDeepSearch/000.json: ok
+[6] OpenManus/000.json: ok
+[7] SmolAgents/000.json: ok
+[1] BFCL/000.json: ok
+ok
+test_smoke_and_normal_resume (test_steps_1_6.PipelineTests.test_smoke_and_normal_resume) ... [1] BFCL/000.json: ok
+[2] Camel/000.json: ok
+[3] Magentic_One/000.json: ok
+[4] Octotools/000.json: ok
+[5] OpenDeepSearch/000.json: ok
+[6] OpenManus/000.json: ok
+[7] SmolAgents/000.json: ok
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 20.651s
+
+OK

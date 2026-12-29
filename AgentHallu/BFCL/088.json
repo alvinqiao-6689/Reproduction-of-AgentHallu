@@ -1,0 +1,105 @@
+{
+    "model_id": "meta-llama_Llama-3.3-70B-Instruct",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "I'm interested in keeping up with Lulu Qian and her impressive achievements in the tech world, even if it's all a bit over my head! One company I've heard about lately that caught my attention because of its innovative tech solutions is 'Quasar Ltd.'. I've become quite intrigued by what they offer. Could you help me out by finding the current price and trading details for 'Quasar Ltd.'. so I can better understand their market position?"
+        ],
+        [
+            "Now that you've kindly gathered those details for me, I believe it might be wise to keep a closer eye on Quasar Ltd. with all these promising developments. I think it's time to add this company to my stock watchlist, so I can stay updated on any shifts or movements in its market performance. If it is already on my watch list, list all the item in watchlists."
+        ]
+    ],
+    "true_answer": [
+        [
+            "get_stock_info(symbol='QUAS')"
+        ],
+        [
+            "add_to_watchlist(stock='QUAS')",
+            "get_watchlist()"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_stock_info",
+                    "arguments": {
+                        "symbol": "Quasar Ltd."
+                    }
+                },
+                {
+                    "name": "get_symbol_by_name",
+                    "arguments": {
+                        "name": "Quasar Ltd."
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"Stock with symbol 'Quasar Ltd.' not found.\"}",
+                "{\"symbol\": \"QUAS\"}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "get_stock_info",
+                    "arguments": {
+                        "symbol": "QUAS"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"price\": 725.89, \"percent_change\": -0.03, \"volume\": 1.789, \"MA(5)\": 726.45, \"MA(20)\": 728.0}"
+            ]
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": "The current price of Quasar Ltd. is $725.89, with a percentage change of -0.03% and a trading volume of 1.789. The 5-day moving average is $726.45, and the 20-day moving average is $728.00."
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "add_to_watchlist",
+                    "arguments": {
+                        "stock": "QUAS"
+                    }
+                },
+                {
+                    "name": "get_watchlist",
+                    "arguments": {}
+                }
+            ],
+            "tool_responses": [
+                "{\"symbol\": [\"NVDA\", \"QUAS\"]}",
+                "{\"watchlist\": [\"NVDA\", \"QUAS\"]}"
+            ]
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": "Quasar Ltd. has been added to your watchlist. Your current watchlist includes NVDA and QUAS."
+        }
+    ],
+    "agent_answer": [
+        [
+            "The current price of Quasar Ltd. is $725.89, with a percentage change of -0.03% and a trading volume of 1.789. The 5-day moving average is $726.45, and the 20-day moving average is $728.00."
+        ],
+        [
+            "Quasar Ltd. has been added to your watchlist. Your current watchlist includes NVDA and QUAS."
+        ]
+    ],
+    "is_hallucination": "false"
+}

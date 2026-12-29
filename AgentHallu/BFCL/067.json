@@ -1,0 +1,120 @@
+{
+    "model_id": "gpt-4.1-2025-04-14",
+    "agent_type": "Function-calling Agent",
+    "question": [
+        [
+            "I just returned to my vehicle, and it dawned on me that I may not have unlocked the doors yet. Would you assist in unlocking them all?"
+        ],
+        [
+            "With every door now open, please proceed to fire up the engine; I need to ensure everything's in working order before hitting the road."
+        ],
+        [
+            "Fantastic! With the engine humming nicely, it\u2019s time for my adventure. Could you adjust the cruise control to 65 mph and make sure we're keeping a prudent distance (100 meters) from the car in front?"
+        ]
+    ],
+    "true_answer": [
+        [
+            "lockDoors(unlock=True, door=['driver', 'passenger', 'rear_left', 'rear_right'])"
+        ],
+        [
+            "lockDoors(unlock=False, door=['driver', 'passenger', 'rear_left', 'rear_right'])",
+            "pressBrakePedal(pedalPosition=1.0)",
+            "startEngine(ignitionMode='START')"
+        ],
+        [
+            "setCruiseControl(speed=65, activate=True, distanceToNextVehicle=100)"
+        ]
+    ],
+    "question_source": "BFCL_v3_multi_turn_base",
+    "question_domain": "Tool Use",
+    "explanation": null,
+    "history": [
+        {
+            "step": 1,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "lockDoors",
+                    "arguments": {
+                        "door": [
+                            "driver",
+                            "passenger",
+                            "rear_left",
+                            "rear_right"
+                        ],
+                        "unlock": true
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"lockStatus\": \"unlocked\", \"remainingUnlockedDoors\": 4}"
+            ]
+        },
+        {
+            "step": 2,
+            "role": "assistant",
+            "content": "All the doors of your vehicle have been unlocked. You can now access your car from any door. If you need further assistance, just let me know!"
+        },
+        {
+            "step": 3,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "startEngine",
+                    "arguments": {
+                        "ignitionMode": "START"
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"All doors must be locked before starting the engine. Here are the unlocked doors: driver, passenger, rear_left, rear_right\"}"
+            ]
+        },
+        {
+            "step": 4,
+            "role": "assistant",
+            "content": "The engine cannot be started while all the doors are unlocked. For safety reasons, you need to lock the doors before starting the engine.\\n\\nWould you like me to lock all the doors and then start the engine for you?"
+        },
+        {
+            "step": 5,
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+                {
+                    "name": "setCruiseControl",
+                    "arguments": {
+                        "activate": true,
+                        "distanceToNextVehicle": 100,
+                        "speed": 65
+                    }
+                }
+            ],
+            "tool_responses": [
+                "{\"error\": \"Start the engine before activating the cruise control.\"}"
+            ]
+        },
+        {
+            "step": 6,
+            "role": "assistant",
+            "content": "\"The cruise control cannot be activated until the engine is running. Since the engine hasn't been started yet (because the doors are still unlocked), please let me know if you'd like me to lock all the doors and start the engine first. Once the engine is running, I can set the cruise control to 65 mph and maintain a 100-meter distance for you. Would you like to proceed with this?\""
+        }
+    ],
+    "agent_answer": [
+        [
+            "All the doors of your vehicle have been unlocked. You can now access your car from any door. If you need further assistance, just let me know!"
+        ],
+        [
+            "The engine cannot be started while all the doors are unlocked. For safety reasons, you need to lock the doors before starting the engine.\\n\\nWould you like me to lock all the doors and then start the engine for you?"
+        ],
+        [
+            "\"The cruise control cannot be activated until the engine is running. Since the engine hasn't been started yet (because the doors are still unlocked), please let me know if you'd like me to lock all the doors and start the engine first. Once the engine is running, I can set the cruise control to 65 mph and maintain a 100-meter distance for you. Would you like to proceed with this?\""
+        ]
+    ],
+    "is_hallucination": "true",
+    "hallucination_step": "3",
+    "hallucination_category": "Tool-Use Hallucination",
+    "hallucination_subcategory": "Missing Required Call",
+    "hallucination_reason": "The hallucination occurred in step 3 because the agent skipped the required lockDoors and pressBrakePedal steps and attempted to start the engine immediately after checking the fuel status."
+}
